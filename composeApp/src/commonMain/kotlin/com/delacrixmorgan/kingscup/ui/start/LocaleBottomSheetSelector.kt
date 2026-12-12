@@ -18,6 +18,9 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -63,8 +66,11 @@ fun LocaleBottomSheetSelector(
         onDismiss = { onAction(StartAction.OnLocalisationBottomSheetDismissed) },
         content = {
             Scrim()
+            // Cap the sheet to the Material bottom sheet max width so it stays centred on
+            // expanded screens (foldables unfolded, tablets) instead of stretching edge to edge.
             Sheet(
                 Modifier
+                    .widthIn(max = SheetMaxWidth)
                     .fillMaxWidth()
                     .background(
                         color = MaterialTheme.colorScheme.surface,
@@ -72,7 +78,11 @@ fun LocaleBottomSheetSelector(
                     )
                     .padding(WindowInsets.navigationBars.only(WindowInsetsSides.Vertical).asPaddingValues()),
             ) {
-                Column(Modifier.fillMaxWidth()) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                ) {
                     DragIndication(
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
@@ -90,7 +100,7 @@ fun LocaleBottomSheetSelector(
                     )
                     HorizontalMultiBrowseCarousel(
                         state = rememberCarouselState { state.locales.size },
-                        modifier = Modifier.width(412.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         preferredItemWidth = 186.dp,
                         itemSpacing = 8.dp,
                         contentPadding = PaddingValues(horizontal = 16.dp),
@@ -189,6 +199,8 @@ fun LocaleBottomSheetSelector(
         }
     )
 }
+
+private val SheetMaxWidth = 640.dp
 
 @Preview
 @Composable

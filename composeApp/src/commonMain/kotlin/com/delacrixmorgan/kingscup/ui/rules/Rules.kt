@@ -67,7 +67,9 @@ fun RulesScreen(
         content = { innerPadding ->
             LazyVerticalGrid(
                 modifier = Modifier.padding(innerPadding),
-                columns = GridCells.Fixed(2),
+                // Adaptive columns: 2 on phones and folded cover screens, more as the screen widens
+                // (e.g. unfolded foldables, tablets) so cards keep a consistent size instead of stretching.
+                columns = GridCells.Adaptive(minSize = MinCardWidth),
                 contentPadding = PaddingValues(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -125,18 +127,43 @@ fun RulesScreen(
     )
 }
 
+private val MinCardWidth = 140.dp
+
 @OptIn(ExperimentalUuidApi::class)
+private fun previewState() = RulesUiState(
+    cards = Card.RankType.entries.mapNotNull { rank ->
+        rank.defaultRule()?.let { Card(uuid = Uuid.random().toString(), suit = Card.SuitType.Spade, rank = rank, rule = it) }
+    }
+)
+
 @Preview
 @Composable
 private fun Preview() {
     AppTheme {
-        RulesScreen(
-            state = RulesUiState(
-                cards = Card.RankType.entries.mapNotNull { rank ->
-                    rank.defaultRule()?.let { Card(uuid = Uuid.random().toString(), suit = Card.SuitType.Spade, rank = rank, rule = it) }
-                }
-            ),
-            onAction = {}
-        )
+        RulesScreen(state = previewState(), onAction = {})
+    }
+}
+
+@Preview(widthDp = 344, heightDp = 882)
+@Composable
+private fun FoldedPreview() {
+    AppTheme {
+        RulesScreen(state = previewState(), onAction = {})
+    }
+}
+
+@Preview(widthDp = 673, heightDp = 841)
+@Composable
+private fun UnfoldedPreview() {
+    AppTheme {
+        RulesScreen(state = previewState(), onAction = {})
+    }
+}
+
+@Preview(widthDp = 841, heightDp = 701)
+@Composable
+private fun ExpandedPreview() {
+    AppTheme {
+        RulesScreen(state = previewState(), onAction = {})
     }
 }
