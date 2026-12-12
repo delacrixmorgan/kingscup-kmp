@@ -7,6 +7,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -24,7 +27,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -32,6 +34,9 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.delacrixmorgan.kingscup.theme.AppTheme
+import com.delacrixmorgan.kingscup.ui.adaptive.FoldablePreviews
+import com.delacrixmorgan.kingscup.ui.adaptive.HingeSplitLayout
+import com.delacrixmorgan.kingscup.ui.adaptive.currentWindowLayout
 import kingscup.composeapp.generated.resources.Res
 import kingscup.composeapp.generated.resources.loading_title
 import kotlinx.coroutines.delay
@@ -51,22 +56,40 @@ fun LoadingScreen(
     haptic: HapticFeedback = LocalHapticFeedback.current
 ) {
     val scale = remember { Animatable(0F) }
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            LoadingIndicator(
-                modifier = Modifier.size(128.dp)
-                    .graphicsLayer(
-                        scaleX = scale.value,
-                        scaleY = scale.value,
-                    ),
-                color = MaterialTheme.colorScheme.secondaryContainer
-            )
-            Text(
-                text = stringResource(Res.string.loading_title),
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                style = MaterialTheme.typography.headlineLarge,
-                textAlign = TextAlign.Center
-            )
+    val indicator = @Composable {
+        LoadingIndicator(
+            modifier = Modifier.size(128.dp)
+                .graphicsLayer(
+                    scaleX = scale.value,
+                    scaleY = scale.value,
+                ),
+            color = MaterialTheme.colorScheme.secondaryContainer
+        )
+    }
+    val title = @Composable {
+        Text(
+            text = stringResource(Res.string.loading_title),
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            style = MaterialTheme.typography.headlineLarge,
+            textAlign = TextAlign.Center
+        )
+    }
+    val hinge = currentWindowLayout().separatingHinge
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .windowInsetsPadding(WindowInsets.safeDrawing),
+        contentAlignment = Alignment.Center
+    ) {
+        if (hinge != null) {
+            // Half-opened: keep the indicator and the title off the fold.
+            HingeSplitLayout(hinge = hinge, modifier = Modifier.fillMaxSize(), first = { indicator() }, second = { title() })
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                indicator()
+                title()
+            }
         }
     }
     NavigationBackHandler(
@@ -92,7 +115,7 @@ fun LoadingScreen(
     }
 }
 
-@Preview
+@FoldablePreviews
 @Composable
 private fun Preview() {
     AppTheme {

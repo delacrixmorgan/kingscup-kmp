@@ -1,6 +1,7 @@
 package com.delacrixmorgan.kingscup.nav
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -18,8 +19,12 @@ import com.delacrixmorgan.kingscup.ui.support.SupportRoot
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun AppNavHost(navHostController: NavHostController = rememberNavController()) {
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+    navHostController: NavHostController = rememberNavController(),
+) {
     NavHost(
+        modifier = modifier,
         navController = navHostController,
         startDestination = Routes.Start,
     ) {

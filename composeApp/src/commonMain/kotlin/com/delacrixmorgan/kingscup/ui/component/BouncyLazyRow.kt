@@ -40,6 +40,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.delacrixmorgan.kingscup.data.card.model.Card
@@ -59,12 +61,14 @@ fun BouncyLazyRow(
     modifier: Modifier = Modifier,
     state: LazyListState,
     cards: List<Card>,
+    cardWidth: Dp = 180.dp,
     animateBounce: Boolean = false,
     onItemClicked: (Int) -> Unit,
     haptic: HapticFeedback = LocalHapticFeedback.current,
 ) {
-    val cardWidth = 180.dp
-    val offsetX = remember { Animatable(if (animateBounce) 0F else 1_000F) }
+    // Slide in from just past the right edge of the window, whatever its width.
+    val startOffsetX = LocalWindowInfo.current.containerSize.width.toFloat()
+    val offsetX = remember { Animatable(if (animateBounce) 0F else startOffsetX) }
 
     LaunchedEffect(animateBounce) {
         if (!animateBounce) {

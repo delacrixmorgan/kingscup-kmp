@@ -35,12 +35,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.delacrixmorgan.kingscup.data.card.model.Card
 import com.delacrixmorgan.kingscup.theme.AppTheme
+import com.delacrixmorgan.kingscup.ui.adaptive.FoldablePreviews
 import com.delacrixmorgan.kingscup.ui.component.AppBar
 import com.delacrixmorgan.kingscup.ui.component.AppScaffold
 import com.delacrixmorgan.kingscup.ui.component.NavigationBackIcon
 import com.delacrixmorgan.kingscup.ui.extensions.defaultRule
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -136,33 +136,9 @@ private fun previewState() = RulesUiState(
     }
 )
 
-@Preview
+@FoldablePreviews
 @Composable
 private fun Preview() {
-    AppTheme {
-        RulesScreen(state = previewState(), onAction = {})
-    }
-}
-
-@Preview(widthDp = 344, heightDp = 882)
-@Composable
-private fun FoldedPreview() {
-    AppTheme {
-        RulesScreen(state = previewState(), onAction = {})
-    }
-}
-
-@Preview(widthDp = 673, heightDp = 841)
-@Composable
-private fun UnfoldedPreview() {
-    AppTheme {
-        RulesScreen(state = previewState(), onAction = {})
-    }
-}
-
-@Preview(widthDp = 841, heightDp = 701)
-@Composable
-private fun ExpandedPreview() {
     AppTheme {
         RulesScreen(state = previewState(), onAction = {})
     }

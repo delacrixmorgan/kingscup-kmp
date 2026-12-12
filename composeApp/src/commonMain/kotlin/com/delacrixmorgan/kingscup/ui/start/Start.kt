@@ -3,15 +3,28 @@ package com.delacrixmorgan.kingscup.ui.start
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalDensity
+import com.delacrixmorgan.kingscup.ui.adaptive.FoldablePreviews
+import com.delacrixmorgan.kingscup.ui.adaptive.HingeSplitLayout
+import com.delacrixmorgan.kingscup.ui.adaptive.currentWindowLayout
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,7 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -64,70 +76,7 @@ fun StartScreen(
 ) {
     val localeHelper = rememberLocaleHelper()
     BoxBackground {
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = WindowInsets.systemBars.asPaddingValues().calculateBottomPadding()),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Image(
-                modifier = Modifier.widthIn(max = 100.dp),
-                painter = painterResource(Res.drawable.img_logo),
-                contentDescription = null
-            )
-            Spacer(Modifier.height(36.dp))
-
-            Text(
-                stringResource(Res.string.app_name),
-                style = MaterialTheme.typography.displayMedium,
-                color = MaterialTheme.colorScheme.onPrimaryFixed
-            )
-            Spacer(Modifier.height(24.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                SmallFloatingActionButton(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    shape = CircleShape,
-                    onClick = { onAction(StartAction.OnSupportClicked) },
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_favorite),
-                        contentDescription = "Support"
-                    )
-                }
-
-                LargeFloatingActionButton(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    shape = CircleShape,
-                    onClick = { onAction(StartAction.OnSetupClicked) },
-                ) {
-                    Icon(
-                        modifier = Modifier.size(40.dp),
-                        painter = painterResource(Res.drawable.ic_arrow_forward),
-                        contentDescription = "Setup game"
-                    )
-                }
-
-                SmallFloatingActionButton(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    shape = CircleShape,
-                    onClick = { onAction(StartAction.OnLocalisationClicked) },
-                ) {
-                    Icon(
-                        painter = painterResource(Res.drawable.ic_public),
-                        contentDescription = "Change Language"
-                    )
-                }
-            }
-            Spacer(Modifier.height(220.dp))
-        }
+        StartContent(onAction)
     }
 
     val sheetState = rememberModalBottomSheetState(initialDetent = Hidden)
@@ -159,7 +108,144 @@ fun StartScreen(
     }
 }
 
-@Preview
+/** BoxBackground splits the screen 2.12 : 1, so the colour boundary sits this share of the height above the bottom. */
+private const val BackgroundBoundaryFraction = 1F / 3.12F
+private val LargeFabSize = 96.dp
+private val ShortWindowHeight = 600.dp
+
+@Composable
+private fun BoxScope.StartContent(onAction: (StartAction) -> Unit) {
+    val windowLayout = currentWindowLayout()
+    val density = LocalDensity.current
+    val topInset = with(density) { WindowInsets.safeDrawing.getTop(this).toDp() }
+    val bottomInset = with(density) { WindowInsets.safeDrawing.getBottom(this).toDp() }
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top))
+    ) {
+        // This box is padded at the top only, so it reaches the bottom of the screen and the screen is
+        // maxHeight + topInset tall. Measured from the bottom, the large button sits on the colour boundary.
+        val boundaryFromBottom = (maxHeight + topInset) * BackgroundBoundaryFraction
+        val actionsBottomSpace = (boundaryFromBottom - LargeFabSize / 2).coerceAtLeast(bottomInset + 16.dp)
+        val hinge = windowLayout.separatingHinge
+        // Short windows (landscape, cover screens) put the logo beside the title to save height.
+        val isShortWindow = maxHeight < ShortWindowHeight
+
+        if (hinge != null && hinge.isVertical) {
+            // Book posture: keep the title and the Play button off the fold.
+            HingeSplitLayout(
+                hinge = hinge,
+                modifier = Modifier.fillMaxSize(),
+                first = {
+                    StartHeader(
+                        compact = false,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = boundaryFromBottom + 24.dp)
+                    )
+                },
+                second = {
+                    StartActions(onAction, Modifier.align(Alignment.BottomCenter).padding(bottom = actionsBottomSpace))
+                }
+            )
+        } else {
+            // Scrolls instead of pushing the logo off the top on very short windows.
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight),
+                verticalArrangement = Arrangement.Bottom,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                StartHeader(compact = isShortWindow)
+                Spacer(Modifier.height(24.dp))
+                StartActions(onAction)
+                Spacer(Modifier.height(actionsBottomSpace))
+            }
+        }
+    }
+}
+
+@Composable
+private fun StartHeader(compact: Boolean, modifier: Modifier = Modifier) {
+    val title = @Composable {
+        Text(
+            stringResource(Res.string.app_name),
+            style = MaterialTheme.typography.displayMedium,
+            color = MaterialTheme.colorScheme.onPrimaryFixed
+        )
+    }
+    if (compact) {
+        Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+            Image(
+                modifier = Modifier.widthIn(max = 64.dp),
+                painter = painterResource(Res.drawable.img_logo),
+                contentDescription = null
+            )
+            Spacer(Modifier.width(16.dp))
+            title()
+        }
+    } else {
+        Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+            Image(
+                modifier = Modifier.widthIn(max = 100.dp),
+                painter = painterResource(Res.drawable.img_logo),
+                contentDescription = null
+            )
+            Spacer(Modifier.height(36.dp))
+            title()
+        }
+    }
+}
+
+@Composable
+private fun StartActions(onAction: (StartAction) -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        // Capped so the side buttons stay close to Play on wide screens.
+        modifier = modifier.widthIn(max = 360.dp).fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        SmallFloatingActionButton(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            shape = CircleShape,
+            onClick = { onAction(StartAction.OnSupportClicked) },
+        ) {
+            Icon(
+                painter = painterResource(Res.drawable.ic_favorite),
+                contentDescription = "Support"
+            )
+        }
+
+        LargeFloatingActionButton(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            shape = CircleShape,
+            onClick = { onAction(StartAction.OnSetupClicked) },
+        ) {
+            Icon(
+                modifier = Modifier.size(40.dp),
+                painter = painterResource(Res.drawable.ic_arrow_forward),
+                contentDescription = "Setup game"
+            )
+        }
+
+        SmallFloatingActionButton(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            shape = CircleShape,
+            onClick = { onAction(StartAction.OnLocalisationClicked) },
+        ) {
+            Icon(
+                painter = painterResource(Res.drawable.ic_public),
+                contentDescription = "Change Language"
+            )
+        }
+    }
+}
+
+@FoldablePreviews
 @Composable
 private fun Preview() {
     AppTheme {

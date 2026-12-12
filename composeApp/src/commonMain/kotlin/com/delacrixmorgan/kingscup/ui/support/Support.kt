@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -31,7 +32,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -40,6 +40,8 @@ import androidx.navigation.NavHostController
 import com.delacrixmorgan.kingscup.rateUsStoreLink
 import com.delacrixmorgan.kingscup.theme.AppTheme
 import com.delacrixmorgan.kingscup.theme.appListItemColors
+import com.delacrixmorgan.kingscup.ui.adaptive.FoldablePreviews
+import com.delacrixmorgan.kingscup.ui.component.ResponsiveColumn
 import com.delacrixmorgan.kingscup.ui.component.AppBar
 import com.delacrixmorgan.kingscup.ui.component.AppScaffold
 import com.delacrixmorgan.kingscup.ui.component.NavigationBackIcon
@@ -81,11 +83,14 @@ fun SupportScreen(
             )
         },
         content = { innerPadding ->
-            Column(Modifier.padding(innerPadding)) {
+            // Capped width and scrolling, so the list stays readable on wide screens and nothing is
+            // clipped on short ones. The version label still sits at the bottom when there is room.
+            ResponsiveColumn(Modifier.padding(innerPadding)) {
                 PortfolioSection(state)
                 Spacer(Modifier.height(16.dp))
 
                 DetailsSection(onAction)
+                Spacer(Modifier.height(16.dp))
                 Spacer(Modifier.weight(1F))
 
                 Text(
@@ -124,7 +129,7 @@ private fun PortfolioSection(
 ) {
     HorizontalMultiBrowseCarousel(
         state = rememberCarouselState { state.portfolio.size },
-        modifier = Modifier.width(412.dp),
+        modifier = Modifier.fillMaxWidth(),
         preferredItemWidth = 186.dp,
         itemSpacing = 8.dp,
         contentPadding = PaddingValues(horizontal = 16.dp),
@@ -211,7 +216,7 @@ private fun DetailsSection(
     }
 }
 
-@Preview
+@FoldablePreviews
 @Composable
 private fun Preview() {
     AppTheme {

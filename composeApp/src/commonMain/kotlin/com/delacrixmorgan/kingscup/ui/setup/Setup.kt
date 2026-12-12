@@ -3,7 +3,11 @@ package com.delacrixmorgan.kingscup.ui.setup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -35,13 +39,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.delacrixmorgan.kingscup.data.preferences.model.ThemePreference
 import com.delacrixmorgan.kingscup.theme.AppTheme
 import com.delacrixmorgan.kingscup.theme.appListItemColors
+import com.delacrixmorgan.kingscup.ui.adaptive.FoldablePreviews
+import com.delacrixmorgan.kingscup.ui.adaptive.currentWindowLayout
+import com.delacrixmorgan.kingscup.ui.component.ResponsiveColumn
 import com.delacrixmorgan.kingscup.ui.component.AppBar
 import com.delacrixmorgan.kingscup.ui.component.AppScaffold
 import com.delacrixmorgan.kingscup.ui.component.NavigationBackIcon
@@ -86,30 +92,51 @@ fun SetupScreen(
             )
         },
         content = { innerPadding ->
-            Column(Modifier.padding(innerPadding)) {
-                ToggleSection(state, onAction)
-                Spacer(Modifier.weight(1F))
-                val size = ButtonDefaults.ExtraLargeContainerHeight
-                Button(
-                    modifier = Modifier
-                        .heightIn(size)
-                        .padding(horizontal = 16.dp)
-                        .align(Alignment.CenterHorizontally),
-                    contentPadding = ButtonDefaults.contentPaddingFor(size),
-                    onClick = { onAction(SetupAction.OnStartClicked) }
-                ) {
-                    Icon(
-                        modifier = Modifier.size(ButtonDefaults.iconSizeFor(size)),
-                        contentDescription = null,
-                        painter = painterResource(Res.drawable.ic_play_arrow)
-                    )
-                    Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
-                    Text(stringResource(Res.string.setup_buttonPlay), style = ButtonDefaults.textStyleFor(size))
+            val windowLayout = currentWindowLayout()
+            val contentModifier = Modifier.fillMaxSize().padding(innerPadding)
+            if (windowLayout.prefersSideBySide) {
+                // Wide or short landscape windows: settings on one side, Play always visible on the other.
+                Row(contentModifier) {
+                    ResponsiveColumn(Modifier.weight(1F)) {
+                        ToggleSection(state, onAction)
+                        Spacer(Modifier.height(16.dp))
+                    }
+                    Box(Modifier.weight(1F).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                        PlayButton(onAction)
+                    }
                 }
-                Spacer(Modifier.height(32.dp))
+            } else {
+                ResponsiveColumn(contentModifier) {
+                    ToggleSection(state, onAction)
+                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.weight(1F))
+                    PlayButton(onAction, Modifier.align(Alignment.CenterHorizontally))
+                    Spacer(Modifier.height(32.dp))
+                }
             }
         }
     )
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun PlayButton(onAction: (SetupAction) -> Unit, modifier: Modifier = Modifier) {
+    val size = ButtonDefaults.ExtraLargeContainerHeight
+    Button(
+        modifier = modifier
+            .heightIn(size)
+            .padding(horizontal = 16.dp),
+        contentPadding = ButtonDefaults.contentPaddingFor(size),
+        onClick = { onAction(SetupAction.OnStartClicked) }
+    ) {
+        Icon(
+            modifier = Modifier.size(ButtonDefaults.iconSizeFor(size)),
+            contentDescription = null,
+            painter = painterResource(Res.drawable.ic_play_arrow)
+        )
+        Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
+        Text(stringResource(Res.string.setup_buttonPlay), style = ButtonDefaults.textStyleFor(size))
+    }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -192,7 +219,7 @@ private fun ToggleSection(
     }
 }
 
-@Preview
+@FoldablePreviews
 @Composable
 private fun Preview() {
     AppTheme {

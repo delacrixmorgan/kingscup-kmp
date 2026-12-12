@@ -6,5 +6,5 @@ import com.delacrixmorgan.kingscup.nav.AppNavHost
 
 @Composable
 fun App(modifier: Modifier = Modifier) {
-    AppNavHost()
+    AppNavHost(modifier = modifier)
 }

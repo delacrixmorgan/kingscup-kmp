@@ -29,42 +29,60 @@ import androidx.compose.ui.tooling.preview.Preview
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
+/**
+ * Two columns of joker tabs at the start and end of the board.
+ *
+ * A column that is attached ([attachedStart], [attachedEnd]) sits flush against the screen edge with
+ * one flat side. A detached column, for example when the board is narrower than the screen or ends
+ * at a fold, floats inside the board and is rounded on every side instead.
+ */
 @Composable
 fun JokerList(
     jokers: List<Card>,
-    onJokerClicked: (Card) -> Unit
+    onJokerClicked: (Card) -> Unit,
+    attachedStart: Boolean = true,
+    attachedEnd: Boolean = true,
 ) {
     Box(Modifier.fillMaxWidth()) {
         Column(
             Modifier.align(Alignment.CenterStart).padding(vertical = 32.dp),
             verticalArrangement = Arrangement.spacedBy(32.dp)
         ) {
-            JokerStartItem(Modifier.weight(1F), joker = jokers.getOrNull(0), onJokerClicked = onJokerClicked)
-            JokerStartItem(Modifier.weight(1F), joker = jokers.getOrNull(1), onJokerClicked = onJokerClicked)
+            JokerItem(Modifier.weight(1F), JokerSide.Start, attachedStart, jokers.getOrNull(0), onJokerClicked)
+            JokerItem(Modifier.weight(1F), JokerSide.Start, attachedStart, jokers.getOrNull(1), onJokerClicked)
         }
         Column(
             Modifier.align(Alignment.CenterEnd).padding(vertical = 32.dp),
             verticalArrangement = Arrangement.spacedBy(32.dp)
         ) {
-            JokerEndItem(Modifier.weight(1F), joker = jokers.getOrNull(2), onJokerClicked = onJokerClicked)
-            JokerEndItem(Modifier.weight(1F), joker = jokers.getOrNull(3), onJokerClicked = onJokerClicked)
+            JokerItem(Modifier.weight(1F), JokerSide.End, attachedEnd, jokers.getOrNull(2), onJokerClicked)
+            JokerItem(Modifier.weight(1F), JokerSide.End, attachedEnd, jokers.getOrNull(3), onJokerClicked)
         }
     }
 }
 
+private enum class JokerSide { Start, End }
+
 @Composable
-private fun JokerStartItem(
+private fun JokerItem(
     modifier: Modifier,
-    joker: Card? = null,
+    side: JokerSide,
+    attached: Boolean,
+    joker: Card?,
     onJokerClicked: (Card) -> Unit,
     haptic: HapticFeedback = LocalHapticFeedback.current
 ) {
-    val shape = RoundedCornerShape(
-        topStart = 0.dp,
-        bottomStart = 0.dp,
-        topEnd = 12.dp,
-        bottomEnd = 12.dp
-    )
+    val shape = when {
+        !attached -> RoundedCornerShape(12.dp)
+        side == JokerSide.Start -> RoundedCornerShape(topStart = 0.dp, bottomStart = 0.dp, topEnd = 12.dp, bottomEnd = 12.dp)
+        else -> RoundedCornerShape(topStart = 12.dp, bottomStart = 12.dp, topEnd = 0.dp, bottomEnd = 0.dp)
+    }
+    // Push the flat dashed edge just past the screen edge so only the rounded side shows.
+    val emptyOffset = when {
+        !attached -> 0.dp
+        side == JokerSide.Start -> (-2).dp
+        else -> 2.dp
+    }
     Box(
         modifier
             .width(52.dp)
@@ -80,51 +98,7 @@ private fun JokerStartItem(
                         }
                 } else {
                     Modifier
-                        .offset((-2).dp)
-                        .dashedBorder(MaterialTheme.colorScheme.secondaryContainer, shape)
-                }
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        if (joker != null) {
-            Text(
-                text = stringResource(joker.rule.emoji),
-                style = MaterialTheme.typography.displaySmall,
-                textAlign = TextAlign.Center
-            )
-        }
-    }
-}
-
-@Composable
-private fun JokerEndItem(
-    modifier: Modifier,
-    joker: Card? = null,
-    onJokerClicked: (Card) -> Unit,
-    haptic: HapticFeedback = LocalHapticFeedback.current
-) {
-    val shape = RoundedCornerShape(
-        topStart = 12.dp,
-        bottomStart = 12.dp,
-        topEnd = 0.dp,
-        bottomEnd = 0.dp
-    )
-    Box(
-        modifier
-            .width(52.dp)
-            .then(
-                if (joker != null) {
-                    Modifier
-                        .bounceClickEffect()
-                        .background(MaterialTheme.colorScheme.secondaryContainer, shape)
-                        .clip(shape)
-                        .clickable {
-                            haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
-                            onJokerClicked(joker)
-                        }
-                } else {
-                    Modifier
-                        .offset(2.dp)
+                        .offset(emptyOffset)
                         .dashedBorder(MaterialTheme.colorScheme.secondaryContainer, shape)
                 }
             ),

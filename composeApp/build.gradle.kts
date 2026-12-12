@@ -45,6 +45,8 @@ kotlin {
 
             // Material 3 decoupled from composeBOM (https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.9.0-beta01)
             implementation(libs.material3)
+            implementation(libs.material3.adaptive)
+            implementation(libs.material3.adaptive.navigation.suite)
             implementation(libs.compose.ui)
             implementation(libs.compose.components.resources)
             implementation(libs.compose.ui.tooling.preview)

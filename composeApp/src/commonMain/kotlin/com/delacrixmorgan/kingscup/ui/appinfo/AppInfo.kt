@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -25,6 +24,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.delacrixmorgan.kingscup.theme.AppTheme
 import com.delacrixmorgan.kingscup.theme.appListItemColors
+import com.delacrixmorgan.kingscup.ui.adaptive.FoldablePreviews
+import com.delacrixmorgan.kingscup.ui.component.ResponsiveColumn
 import com.delacrixmorgan.kingscup.ui.component.AppBar
 import com.delacrixmorgan.kingscup.ui.component.AppScaffold
 import com.delacrixmorgan.kingscup.ui.component.NavigationBackIcon
@@ -65,7 +66,7 @@ fun AppInfoScreen(
             )
         },
         content = { innerPadding ->
-            Column(Modifier.padding(innerPadding)) {
+            ResponsiveColumn(Modifier.padding(innerPadding)) {
                 Column(
                     Modifier
                         .padding(horizontal = 16.dp)
@@ -114,7 +115,7 @@ fun AppInfoScreen(
     }
 }
 
-@Preview
+@FoldablePreviews
 @Composable
 private fun Preview() {
     AppTheme {

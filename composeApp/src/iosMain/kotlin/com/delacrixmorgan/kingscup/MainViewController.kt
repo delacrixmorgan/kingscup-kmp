@@ -1,14 +1,10 @@
 package com.delacrixmorgan.kingscup
 
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.displayCutout
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeUIViewController
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -27,12 +23,9 @@ fun MainViewController() = ComposeUIViewController {
     val theme = remember { mutableStateOf(ThemePreference.Default) }
 
     AppTheme(skin.value, theme.value) {
-        Scaffold {
-            val insetModifier = Modifier
-                .windowInsetsPadding(WindowInsets.displayCutout)
-                .consumeWindowInsets(it)
-            App(insetModifier)
-        }
+        // Each screen pads itself with WindowInsets.safeDrawing (system bars and display cutouts),
+        // so backgrounds still draw edge to edge.
+        Surface(color = MaterialTheme.colorScheme.background) { App() }
     }
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(LocalLifecycleOwner.current) {

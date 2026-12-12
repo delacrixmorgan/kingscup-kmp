@@ -3,8 +3,8 @@ package com.delacrixmorgan.kingscup.ui.styleguide
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
@@ -45,61 +45,64 @@ import org.jetbrains.compose.resources.stringResource
 fun StyleGuideRoot(themeViewModel: ThemeViewModel, navHostController: NavHostController) {
     val scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val styleNavController = rememberNavController()
-    Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            AppBar(
-                title = stringResource(Res.string.styleGuide_title),
-                navigationIcon = { NavigationBackIcon { navHostController.navigateUp() } },
-                scrollBehavior = scrollBehavior
-            )
-        },
-        bottomBar = { BottomNavigationBar(styleNavController) }
-    ) { innerPadding ->
-        NavHost(
-            navController = styleNavController,
-            startDestination = DashboardBottomNavItem.Color.route
-        ) {
-            composable<StyleGuideRoutes.Color> { ColorScreen(Modifier.padding(innerPadding)) }
-            composable<StyleGuideRoutes.Font> { FontScreen(Modifier.padding(innerPadding)) }
-            composable<StyleGuideRoutes.Theme> {
-                ThemeScreen(
-                    modifier = Modifier.padding(innerPadding),
-                    state = themeViewModel.state.collectAsStateWithLifecycle().value,
-                    onAction = { themeViewModel.onAction(it) }
+    // A bottom bar on phones, a navigation rail on unfolded foldables and tablets.
+    NavigationSuiteScaffold(
+        navigationItems = { StyleGuideNavigationItems(styleNavController) }
+    ) {
+        Scaffold(
+            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            topBar = {
+                AppBar(
+                    title = stringResource(Res.string.styleGuide_title),
+                    navigationIcon = { NavigationBackIcon { navHostController.navigateUp() } },
+                    scrollBehavior = scrollBehavior
                 )
+            },
+        ) { innerPadding ->
+            NavHost(
+                navController = styleNavController,
+                startDestination = DashboardBottomNavItem.Color.route
+            ) {
+                composable<StyleGuideRoutes.Color> { ColorScreen(Modifier.padding(innerPadding)) }
+                composable<StyleGuideRoutes.Font> { FontScreen(Modifier.padding(innerPadding)) }
+                composable<StyleGuideRoutes.Theme> {
+                    ThemeScreen(
+                        modifier = Modifier.padding(innerPadding),
+                        state = themeViewModel.state.collectAsStateWithLifecycle().value,
+                        onAction = { themeViewModel.onAction(it) }
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun BottomNavigationBar(
+private fun StyleGuideNavigationItems(
     navHostController: NavHostController,
     haptic: HapticFeedback = LocalHapticFeedback.current,
 ) {
     val navBackStackEntry by navHostController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    NavigationBar {
-        DashboardBottomNavItem.entries.forEach { navItem ->
-            val selected by remember(currentRoute) {
-                derivedStateOf { currentRoute == navItem.route::class.qualifiedName }
-            }
-            NavigationBarItem(
-                icon = { Icon(painter = painterResource(navItem.icon), contentDescription = navItem.title) },
-                selected = selected,
-                onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
-                    if (selected) return@NavigationBarItem
-                    navHostController.navigate(navItem.route) {
-                        popUpTo(navHostController.graph.findStartDestination().id)
-                        launchSingleTop = true
-                        restoreState = true
-                    }
-                }
-            )
+    DashboardBottomNavItem.entries.forEach { navItem ->
+        val selected by remember(currentRoute) {
+            derivedStateOf { currentRoute == navItem.route::class.qualifiedName }
         }
+        NavigationSuiteItem(
+            selected = selected,
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
+                if (selected) return@NavigationSuiteItem
+                navHostController.navigate(navItem.route) {
+                    popUpTo(navHostController.graph.findStartDestination().id)
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            },
+            icon = { Icon(painter = painterResource(navItem.icon), contentDescription = navItem.title) },
+            label = null,
+        )
     }
 }
 

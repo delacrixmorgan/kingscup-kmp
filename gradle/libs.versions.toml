@@ -19,6 +19,7 @@ koinBoM = "4.2.2" # https://github.com/InsertKoinIO/koin/releases
 compottie = "2.4.0"
 confetti-kit = "0.9.0"
 material3 = "1.13.0"
+material3-adaptive = "1.3.0" # https://mvnrepository.com/artifact/org.jetbrains.compose.material3.adaptive/adaptive
 
 [libraries]
 androidx-datastore-preference = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore-preference" }
@@ -43,6 +44,8 @@ koin-composeVM = { module = "io.insert-koin:koin-compose-viewmodel", version.ref
 compottie = { module = "io.github.alexzhirkevich:compottie", version.ref = "compottie" }
 confetti-kit = { module = "io.github.vinceglb:confettikit", version.ref = "confetti-kit" }
 material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
+material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "material3-adaptive" }
+material3-adaptive-navigation-suite = { module = "org.jetbrains.compose.material3:material3-adaptive-navigation-suite", version.ref = "material3" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
