@@ -73,8 +73,8 @@ android {
         applicationId = "com.delacrixmorgan.kingscup"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 79
-        versionName = "2026.3"
+        versionCode = 80
+        versionName = "2026.4"
     }
     packaging {
         resources {
