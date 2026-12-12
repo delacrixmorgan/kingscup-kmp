@@ -1,6 +1,14 @@
 package com.delacrixmorgan.kingscup.ui.card
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -75,68 +83,11 @@ fun CardScreen(
             )
         },
         content = { innerPadding ->
-            Column(Modifier.padding(innerPadding)) {
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .aspectRatio(1F)
-                        .background(color = MaterialTheme.colorScheme.secondaryContainer, shape = state.suit.getMaterialShape()),
-                    contentAlignment = Alignment.Center
-                ) {
-                    state.emoji?.let { AnimatedEmoji(stringResource(it)) }
-                }
-                Spacer(Modifier.height(16.dp))
-
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    state.label?.let {
-                        Text(
-                            text = stringResource(it),
-                            style = MaterialTheme.typography.displaySmall,
-                            textAlign = TextAlign.Center,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    state.description?.let {
-                        Text(
-                            text = stringResource(it),
-                            style = MaterialTheme.typography.titleLargeEmphasized,
-                            textAlign = TextAlign.Center,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    Spacer(Modifier.weight(1F))
-                    val size = ButtonDefaults.ExtraLargeContainerHeight
-                    Button(
-                        modifier = Modifier
-                            .heightIn(size)
-                            .padding(horizontal = 16.dp)
-                            .align(Alignment.CenterHorizontally)
-                            .bounceClickEffect(),
-                        contentPadding = ButtonDefaults.contentPaddingFor(size),
-                        enabled = state.closeButtonEnabled,
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
-                            onAction(CardAction.OnCloseScreen)
-                        },
-                    ) {
-                        Icon(
-                            painter = painterResource(if (!state.hasGameEnded) Res.drawable.ic_done else Res.drawable.ic_local_drink),
-                            modifier = Modifier.size(ButtonDefaults.iconSizeFor(size)),
-                            contentDescription = null
-                        )
-                        Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
-                        Text(
-                            text = if (!state.hasGameEnded) stringResource(Res.string.card_buttonDone) else stringResource(Res.string.card_buttonGameOver),
-                            style = ButtonDefaults.textStyleFor(size)
-                        )
-                    }
-                    Spacer(Modifier.height(32.dp))
+            BoxWithConstraints(Modifier.fillMaxSize().padding(innerPadding)) {
+                if (maxWidth >= ExpandedLayoutMinWidth) {
+                    CardTwoPaneLayout(state = state, onAction = onAction, haptic = haptic)
+                } else {
+                    CardSinglePaneLayout(state = state, onAction = onAction, haptic = haptic)
                 }
             }
         }
@@ -146,9 +97,168 @@ fun CardScreen(
     }
 }
 
+private val ExpandedLayoutMinWidth = 600.dp
+private val MaxCardSize = 480.dp
+private val MaxContentWidth = 480.dp
+
+@Composable
+private fun CardSinglePaneLayout(
+    state: CardUiState,
+    onAction: (CardAction) -> Unit,
+    haptic: HapticFeedback,
+) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        CardFace(
+            state = state,
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .widthIn(max = MaxCardSize)
+                .fillMaxWidth()
+                .aspectRatio(1F)
+        )
+        Spacer(Modifier.height(16.dp))
+        CardDetails(
+            state = state,
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .widthIn(max = MaxContentWidth)
+                .fillMaxWidth()
+        )
+        Spacer(Modifier.weight(1F))
+        CardCloseButton(state = state, onAction = onAction, haptic = haptic)
+        Spacer(Modifier.height(32.dp))
+    }
+}
+
+@Composable
+private fun CardTwoPaneLayout(
+    state: CardUiState,
+    onAction: (CardAction) -> Unit,
+    haptic: HapticFeedback,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 24.dp, vertical = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(24.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier.weight(1F).fillMaxHeight(),
+            contentAlignment = Alignment.Center
+        ) {
+            // Largest square that fits the pane, so the card never stretches past the screen height.
+            CardFace(state = state, modifier = Modifier.aspectRatio(1F))
+        }
+        Column(
+            modifier = Modifier
+                .weight(1F)
+                .fillMaxHeight()
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            CardDetails(state = state, modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth())
+            Spacer(Modifier.height(32.dp))
+            CardCloseButton(state = state, onAction = onAction, haptic = haptic)
+        }
+    }
+}
+
+@Composable
+private fun CardFace(state: CardUiState, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.background(
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            shape = state.suit.getMaterialShape()
+        ),
+        contentAlignment = Alignment.Center
+    ) {
+        state.emoji?.let { AnimatedEmoji(stringResource(it)) }
+    }
+}
+
+@Composable
+private fun CardDetails(state: CardUiState, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        state.label?.let {
+            Text(
+                text = stringResource(it),
+                style = MaterialTheme.typography.displaySmall,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        state.description?.let {
+            Text(
+                text = stringResource(it),
+                style = MaterialTheme.typography.titleLargeEmphasized,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun CardCloseButton(
+    state: CardUiState,
+    onAction: (CardAction) -> Unit,
+    haptic: HapticFeedback,
+) {
+    val size = ButtonDefaults.ExtraLargeContainerHeight
+    Button(
+        modifier = Modifier
+            .heightIn(size)
+            .padding(horizontal = 16.dp)
+            .bounceClickEffect(),
+        contentPadding = ButtonDefaults.contentPaddingFor(size),
+        enabled = state.closeButtonEnabled,
+        onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
+            onAction(CardAction.OnCloseScreen)
+        },
+    ) {
+        Icon(
+            painter = painterResource(if (!state.hasGameEnded) Res.drawable.ic_done else Res.drawable.ic_local_drink),
+            modifier = Modifier.size(ButtonDefaults.iconSizeFor(size)),
+            contentDescription = null
+        )
+        Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
+        Text(
+            text = if (!state.hasGameEnded) stringResource(Res.string.card_buttonDone) else stringResource(Res.string.card_buttonGameOver),
+            style = ButtonDefaults.textStyleFor(size)
+        )
+    }
+}
+
 @Preview
 @Composable
 private fun Preview() {
+    AppTheme {
+        CardScreen(
+            state = CardUiState(
+                suit = Card.SuitType.Joker,
+                rank = "K",
+                emoji = Res.string.rules_kingEmoji,
+                label = Res.string.rules_kingLabel,
+                description = Res.string.rules_kingDescription,
+            ),
+            onAction = {}
+        )
+    }
+}
+
+@Preview(widthDp = 841, heightDp = 701)
+@Composable
+private fun ExpandedPreview() {
     AppTheme {
         CardScreen(
             state = CardUiState(
