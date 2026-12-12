@@ -16,12 +16,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.compose.ui.tooling.preview.Preview
 import com.delacrixmorgan.kingscup.theme.AppTheme
 import com.delacrixmorgan.kingscup.ui.card.CardViewModel
@@ -30,12 +31,14 @@ import com.delacrixmorgan.kingscup.ui.component.BouncyLazyRow
 import com.delacrixmorgan.kingscup.ui.component.CrownList
 import com.delacrixmorgan.kingscup.ui.component.NavigationPauseIcon
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun BoardRoot(viewModel: BoardViewModel, navHostController: NavHostController) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     BoardScreen(state = state, onAction = { viewModel.onAction(navHostController, it) })
-    BackHandler { viewModel.onAction(navHostController, BoardAction.OnPauseClicked) }
+    NavigationBackHandler(
+        state = rememberNavigationEventState(currentInfo = NavigationEventInfo.None),
+        onBackCompleted = { viewModel.onAction(navHostController, BoardAction.OnPauseClicked) },
+    )
 
     val onCardDismissed = navHostController.currentBackStackEntry
         ?.savedStateHandle

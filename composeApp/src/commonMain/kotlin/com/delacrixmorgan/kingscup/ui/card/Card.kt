@@ -12,24 +12,24 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.delacrixmorgan.kingscup.data.card.model.Card
 import com.delacrixmorgan.kingscup.theme.AppTheme
 import com.delacrixmorgan.kingscup.ui.component.AnimatedEmoji
@@ -39,7 +39,6 @@ import com.delacrixmorgan.kingscup.ui.component.Confetti
 import com.delacrixmorgan.kingscup.ui.component.NavigationBackIcon
 import com.delacrixmorgan.kingscup.ui.component.bounceClickEffect
 import com.delacrixmorgan.kingscup.ui.extensions.getMaterialShape
-import androidx.compose.ui.tooling.preview.Preview
 import kingscup.composeapp.generated.resources.Res
 import kingscup.composeapp.generated.resources.card_buttonDone
 import kingscup.composeapp.generated.resources.card_buttonGameOver
@@ -51,15 +50,16 @@ import kingscup.composeapp.generated.resources.rules_kingLabel
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun CardRoot(viewModel: CardViewModel, navHostController: NavHostController) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     CardScreen(state = state, onAction = { viewModel.onAction(navHostController, it) })
-    BackHandler { viewModel.onAction(navHostController, CardAction.OnCloseScreen) }
+    NavigationBackHandler(
+        state = rememberNavigationEventState(currentInfo = NavigationEventInfo.None),
+        onBackCompleted = { viewModel.onAction(navHostController, CardAction.OnCloseScreen) },
+    )
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun CardScreen(
     state: CardUiState,
