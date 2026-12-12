@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.5.0"
-agp = "9.3.3"
+agp = "9.5.3"
 android-compileSdk = "37"
 android-compileSdkMinor = "1"
 android-minSdk = "24"
@@ -17,7 +17,7 @@ composables-core = "1.49.9"
 koinBoM = "4.2.2" # https://github.com/InsertKoinIO/koin/releases
 compottie = "2.4.0"
 confetti-kit = "0.9.0"
-material3 = "1.12.0-alpha03"
+material3 = "1.13.0"
 
 [libraries]
 androidx-datastore-preference = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore-preference" }
