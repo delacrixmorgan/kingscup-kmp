@@ -8,6 +8,7 @@ import org.koin.android.ext.koin.androidLogger
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
+        configureCrashlytics()
         initKoin {
             androidContext(this@App)
             androidLogger()

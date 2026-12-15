@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 kotlin {
@@ -37,6 +39,9 @@ kotlin {
             implementation(libs.compottie)
             implementation(libs.composables.core)
             implementation(libs.confetti.kit)
+
+            // Firebase
+            implementation(libs.gitlive.firebase.crashlytics)
 
             // Compose
             implementation(project.dependencies.platform(libs.compose.bom))
@@ -82,8 +87,13 @@ android {
         }
     }
     buildTypes {
+        // Crashlytics collection is read from the manifest on first launch; the runtime toggle only applies from the next launch.
+        getByName("debug") {
+            manifestPlaceholders["crashlyticsEnabled"] = false
+        }
         getByName("release") {
             isMinifyEnabled = false
+            manifestPlaceholders["crashlyticsEnabled"] = true
         }
     }
     compileOptions {

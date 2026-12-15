@@ -21,6 +21,10 @@ confetti-kit = "0.9.0"
 material3 = "1.13.0"
 material3-adaptive = "1.3.0" # https://mvnrepository.com/artifact/org.jetbrains.compose.material3.adaptive/adaptive
 
+gitliveFirebase = "3.0.0" # https://github.com/GitLiveApp/firebase-kotlin-sdk/releases
+google-services = "4.6.0" # https://developers.google.com/android/guides/releases
+firebase-crashlytics-plugin = "3.0.8" # https://firebase.google.com/support/release-notes/android
+
 [libraries]
 androidx-datastore-preference = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore-preference" }
 androidx-lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
@@ -47,6 +51,8 @@ material3 = { module = "org.jetbrains.compose.material3:material3", version.ref 
 material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "material3-adaptive" }
 material3-adaptive-navigation-suite = { module = "org.jetbrains.compose.material3:material3-adaptive-navigation-suite", version.ref = "material3" }
 
+gitlive-firebase-crashlytics = { module = "dev.gitlive:firebase-crashlytics", version.ref = "gitliveFirebase" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
@@ -55,3 +61,6 @@ kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref 
 
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+
+google-services = { id = "com.google.gms.google-services", version.ref = "google-services" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebase-crashlytics-plugin" }
