@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>King's Cup Online – Free Drinking Card Game (Ring of Fire)</title>
+<meta name="description" content="Play King's Cup, also known as Ring of Fire, free in your browser. Draw a card, follow the rule, and whoever draws the last King drinks the cup. No sign-up, works offline.">
+<link rel="canonical" href="https://delacrixmorgan.github.io/kingscup-kmp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="King's Cup">
+<meta property="og:url" content="https://delacrixmorgan.github.io/kingscup-kmp/">
+<meta property="og:title" content="King's Cup - No Beverages Included!">
+<meta property="og:description" content="Draw a card, follow the rule. Whoever draws the last King finishes the cup. Free, no sign-up, works offline.">
+<meta property="og:image" content="https://delacrixmorgan.github.io/kingscup-kmp/assets/icons/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="King's Cup logo, a golden crown on a red cup">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="i18n/en.json" as="fetch" type="application/json" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "King's Cup",
+  "alternateName": ["Ring of Fire", "Kings", "Circle of Death"],
+  "url": "https://delacrixmorgan.github.io/kingscup-kmp/",
+  "description": "The party drinking card game. Draw a card, follow the rule, and whoever draws the last King drinks the cup.",
+  "image": "https://delacrixmorgan.github.io/kingscup-kmp/assets/icons/og-image.png",
+  "applicationCategory": "GameApplication",
+  "genre": "Party drinking game",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Delacrix Morgan", "url": "https://github.com/delacrixmorgan" },
+  "sameAs": ["https://play.google.com/store/apps/details?id=com.delacrixmorgan.kingscup"]
+}
+</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E1730">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="King's Cup">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/league-spartan-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/lato-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+<script data-goatcounter="https://delacrixmorgan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 461 603">
+      <path fill="#FCC70A" d="M0 50 76 103 62 150Q101 178 140 150L104 103 150 0 212 77 183 128Q230 162 278 128L249 77 311 0 357 103 321 150Q360 178 399 150L385 103 461 50 386 258Q230 228 75 258Z"/>
+      <path fill="#FCC70A" d="M77 268Q230 238 384 268L379 288Q230 260 82 288Z"/>
+      <path fill="#D24D43" d="M89 300Q230 274 372 300L302 603H159Z"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-drink" viewBox="0 0 24 24"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></symbol>
+    <symbol id="crown-full" viewBox="0 0 40 34"><path d="M5 26 2 6l11 9 7-12 7 12 11-9-3 20z"/><rect x="5" y="29" width="30" height="4" rx="1.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="King's Cup">
+      <svg class="brand-logo" aria-hidden="true"><use href="#logo"/></svg>
+      <span data-i18n="app_name">King's Cup</span>
+    </a>
+    <div class="actions">
+      <button class="btn-pill only-mobile" id="rulesBtn" type="button">
+        <svg class="i" aria-hidden="true"><use href="#i-book"/></svg>
+        <span data-i18n="setup_rulesLabel">Rules</span>
+      </button>
+      <button class="btn-icon only-desktop" id="undoBtn" type="button" data-i18n-aria="web_undo" aria-label="Undo last card" disabled>
+        <svg class="i" aria-hidden="true"><use href="#i-undo"/></svg>
+      </button>
+      <button class="btn-icon btn-icon--solid" id="settingsBtn" type="button" data-i18n-aria="web_settings" aria-label="Settings">
+        <svg class="i" aria-hidden="true"><use href="#i-settings"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="board" id="board">
+    <div class="backdrop only-desktop" aria-hidden="true">
+      <svg class="shape shape--top" viewBox="1203 0 1009 537">
+        <polygon class="shape-lit" points="1430,0 1967,537 1967,0"/>
+        <polygon class="shape-shade" points="1967,0 1967,537 2504,0"/>
+        <polygon class="shape-lit" points="1203,0 1645,442 1645,0"/>
+        <polygon class="shape-shade" points="1645,0 1645,442 2087,0"/>
+      </svg>
+      <svg class="shape shape--bottom" viewBox="0 1050 1086 609">
+        <polygon class="shape-lit" points="570,1143 54,1659 570,1659"/>
+        <polygon class="shape-shade" points="570,1143 1086,1659 570,1659"/>
+        <polygon class="shape-lit" points="250,1050 -359,1659 250,1659"/>
+        <polygon class="shape-shade" points="250,1050 859,1659 250,1659"/>
+      </svg>
+    </div>
+
+    <section class="status" id="status" aria-live="polite">
+      <div class="kings only-mobile" id="kingsPill">
+        <span class="crowns" aria-hidden="true"></span>
+        <span class="kings-text"></span>
+      </div>
+      <p class="eyebrow only-desktop" id="eyebrow"></p>
+      <h1 class="taunt" id="taunt"></h1>
+      <p class="count" id="count"><span class="count-pre"></span><span class="count-num" id="countNum"></span><span class="count-post"></span></p>
+      <p class="hint only-desktop" id="hint"></p>
+      <div class="over-actions only-desktop" id="overActions" hidden>
+        <button class="btn-primary" id="againBtn" type="button">
+          <svg class="i" aria-hidden="true"><use href="#i-restart"/></svg>
+          <span data-i18n="board_buttonNewGame">One More Game</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="table" id="table">
+      <div class="ring" id="ring"></div>
+      <div class="cup" id="cup">
+        <div class="cup-inner">
+          <svg class="cup-svg" id="cupSvg" viewBox="0 0 461 603" aria-hidden="true">
+            <defs><clipPath id="cupClip"><path d="M89 300Q230 274 372 300L302 603H159Z"/></clipPath></defs>
+            <path class="cup-crown" d="M0 50 76 103 62 150Q101 178 140 150L104 103 150 0 212 77 183 128Q230 162 278 128L249 77 311 0 357 103 321 150Q360 178 399 150L385 103 461 50 386 258Q230 228 75 258Z"/>
+            <path class="cup-crown" d="M77 268Q230 238 384 268L379 288Q230 260 82 288Z"/>
+            <path class="cup-glass" d="M89 300Q230 274 372 300L302 603H159Z"/>
+            <g clip-path="url(#cupClip)">
+              <g class="cup-liquid"><path class="cup-wave" d="M0 14Q57.5 0 115 14T230 14T345 14T460 14T575 14T690 14T805 14T920 14V420H0Z"/></g>
+            </g>
+            <path class="cup-rim" d="M89 300Q230 274 372 300L302 603H159Z"/>
+          </svg>
+          <span class="cup-title only-desktop" data-i18n="app_name">King's Cup</span>
+          <span class="cup-count only-desktop" id="cupCount"></span>
+          <span class="crowns" aria-hidden="true"></span>
+          <span class="kings-text"></span>
+        </div>
+      </div>
+      <div class="deck only-mobile" id="deck">
+        <span class="deck-layer" aria-hidden="true"></span>
+        <span class="deck-layer" aria-hidden="true"></span>
+        <button class="deck-top" id="deckTop" type="button" data-i18n-aria="web_drawCard" aria-label="Draw a card">
+          <svg aria-hidden="true"><use href="#logo"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <aside class="house" id="house" aria-labelledby="houseTitle">
+      <h2 class="house-title" id="houseTitle" data-i18n="web_houseRules">House rules</h2>
+      <ul class="house-list" id="houseList"></ul>
+      <p class="house-off" id="houseOff" data-i18n="web_jokersOff" hidden>Jokers are off. Turn them on in Settings.</p>
+    </aside>
+
+    <section class="panel panel--chart only-desktop" id="chartPanel" aria-labelledby="chartTitle">
+      <h2 class="panel-heading">
+        <button class="panel-head chart-head" id="chartBtn" type="button" aria-haspopup="dialog">
+          <svg class="panel-logo" aria-hidden="true"><use href="#logo"/></svg>
+          <span class="chart-title" id="chartTitle" data-i18n="web_cardRules">Card rules</span>
+          <span class="chart-open" aria-hidden="true"><svg class="i i-chevron"><use href="#i-chevron"/></svg></span>
+        </button>
+      </h2>
+      <div class="panel-body">
+        <p class="chart-king" data-rank="K">
+          <span class="mini mini--king" aria-hidden="true"><b>K</b><svg viewBox="0 0 40 34"><use href="#crown-full"/></svg></span>
+          <span class="chart-king-text" data-i18n="rules_kingDescription">Set a new rule. Fill the King's Cup!</span>
+        </p>
+        <ul class="chart" id="chartList"></ul>
+      </div>
+    </section>
+
+    <details class="panel panel--how only-desktop" id="howPanel" data-phase="setup" open>
+      <summary class="panel-head how-title">
+        <svg class="panel-logo" aria-hidden="true"><use href="#logo"/></svg>
+        <span data-i18n="web_howToPlay">How to play</span>
+        <svg class="i" aria-hidden="true"><use href="#i-down"/></svg>
+      </summary>
+      <ol class="panel-body how-body">
+        <li class="how-step how-step--setup">
+          <span class="how-num" aria-hidden="true"><b>1</b><svg class="i how-check"><use href="#i-check"/></svg></span>
+          <div class="how-text">
+            <h3 data-i18n="web_howToPlaySetup">Setup</h3>
+            <p data-i18n-rich="web_howToPlaySetup1">Place an empty cup in the middle, henceforth it shall be known as the <strong>King's Cup</strong>.</p>
+            <p data-i18n-rich="web_howToPlaySetup2">Lay the playing cards as a circle around the <strong>King's Cup</strong>.</p>
+            <p data-i18n-rich="web_howToPlaySetup3">Whoever <strong>broke</strong> the circle while picking a card, shall have a drink!</p>
+          </div>
+        </li>
+        <li class="how-step how-step--play">
+          <span class="how-num" aria-hidden="true"><b>2</b><svg class="i how-check"><use href="#i-check"/></svg></span>
+          <div class="how-text">
+            <h3 data-i18n="web_howToPlayPlay">Play</h3>
+            <p data-i18n-rich="web_howToPlayPlay1">Person who doesn't have a <strong>cup</strong> in their hand starts!</p>
+            <p data-i18n-rich="web_howToPlayPlay2">Pick a card and, depending on the rank, do what it says on the <strong>chart</strong>.</p>
+            <p data-i18n-rich="web_howToPlayPlay3">Whenever a <strong>King</strong> card is drawn, you may fill (anything) into the <strong>King's Cup</strong>!</p>
+          </div>
+        </li>
+        <li class="how-step how-step--end">
+          <span class="how-num" aria-hidden="true"><b>3</b><svg class="i how-check"><use href="#i-check"/></svg></span>
+          <div class="how-text">
+            <h3 data-i18n="web_howToPlayEnd">End</h3>
+            <p data-i18n-rich="web_howToPlayEnd1">Game ends when the last <strong>King</strong> is drawn, and that person has to finish the <strong>King's Cup</strong>!</p>
+          </div>
+        </li>
+      </ol>
+    </details>
+  </main>
+
+  <div class="dock only-mobile">
+    <button class="btn-draw" id="drawBtn" type="button"></button>
+  </div>
+</div>
+
+<dialog class="card-dialog" id="cardDialog" aria-labelledby="faceTitle" aria-describedby="faceDesc">
+  <div class="card-scrim" id="cardScrim"></div>
+  <div class="card-stage">
+    <div class="card-meta" id="cardMeta">
+      <span class="meta-progress">
+        <span class="meta-label" id="metaLabel"></span>
+        <span class="meta-bar" aria-hidden="true"><i id="metaBar"></i></span>
+      </span>
+      <span class="meta-kings" id="metaKings" role="img"><span class="meta-crowns" id="metaCrowns"></span></span>
+    </div>
+    <article class="face" id="face" tabindex="-1" autofocus>
+      <div class="face-back" aria-hidden="true"><svg><use href="#logo"/></svg></div>
+      <div class="face-front">
+        <header class="face-top">
+          <span class="face-rank" id="faceRank"></span>
+          <span class="face-progress" id="faceProgress"></span>
+          <button class="face-close" id="faceClose" type="button" data-i18n-aria="web_close" aria-label="Close">
+            <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </header>
+        <span class="corner corner--start" aria-hidden="true"><b></b><i></i></span>
+        <span class="corner corner--end" aria-hidden="true"><b></b><i></i></span>
+        <div class="face-content">
+          <p class="face-badge" id="faceBadge" hidden></p>
+          <div class="face-art" id="faceArt"><span class="face-emoji" id="faceEmoji"></span><div class="face-lottie" id="faceLottie"></div></div>
+          <h2 class="face-title" id="faceTitle" data-reveal></h2>
+          <p class="face-desc" id="faceDesc" data-reveal></p>
+        </div>
+      </div>
+    </article>
+    <div class="face-actions" id="faceActions">
+      <button class="btn-done" id="doneBtn" type="button">
+        <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+        <span id="doneLabel"></span>
+      </button>
+      <p class="swipe-hint only-mobile" data-i18n="web_swipeHint">Swipe the card away when you're done</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <h2 id="settingsTitle" data-i18n="web_settings">Settings</h2>
+      <button class="btn-icon" type="button" data-close data-i18n-aria="web_close" aria-label="Close">
+        <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <section>
+        <div class="group">
+          <div class="row">
+            <div class="row-main">
+              <div class="row-label" id="jokersLabel" data-i18n="setup_jokersLabel">Jokers</div>
+              <div class="row-desc" data-i18n="setup_jokersDescription">Spice things up a bit</div>
+            </div>
+            <button class="switch" id="jokersSwitch" type="button" role="switch" aria-checked="true" aria-labelledby="jokersLabel"></button>
+          </div>
+          <p class="row-note" id="jokersNote" data-i18n="web_nextGame" hidden>Takes effect when you start a new game.</p>
+          <button class="row" id="settingsRules" type="button">
+            <svg class="i" aria-hidden="true"><use href="#i-book"/></svg>
+            <span class="row-main">
+              <span class="row-label" data-i18n="setup_rulesLabel">Rules</span>
+              <span class="row-desc" data-i18n="setup_rulesDescription">Refresh your memory</span>
+            </span>
+            <svg class="i i-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="row row--accent" id="settingsNewGame" type="button">
+            <svg class="i" aria-hidden="true"><use href="#i-restart"/></svg>
+            <span class="row-main"><span class="row-label" data-i18n="web_newGame">New game</span></span>
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <label class="group-title" for="langSelect" data-i18n="web_language">Language</label>
+        <div class="select-wrap">
+          <select class="select" id="langSelect"></select>
+          <svg class="i" aria-hidden="true"><use href="#i-down"/></svg>
+        </div>
+        <div class="group">
+          <a class="row" id="translationLink" href="mailto:delacrixmorgan@gmail.com?subject=King's%20Cup%20-%20Translation%20Request&amp;body=Hi%20Morgan%2C%0A%0AI'd%20love%20to%20help%20translate%20King's%20Cup%20into%20my%20language.%0A%0ALanguage%3A%0AMy%20name%20for%20the%20credits%3A%0A%0ACheers%21">
+            <svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>
+            <span class="row-main">
+              <span class="row-label" data-i18n="web_requestTranslation">Request Translation</span>
+              <span class="row-desc" data-i18n="web_requestTranslationDescription">Help bring King's Cup to your language</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h3 class="group-title" data-i18n="web_about">About</h3>
+        <div class="group">
+          <a class="row" id="feedbackLink" href="mailto:delacrixmorgan@gmail.com?subject=King's%20Cup%20-%20Web%20Feedback">
+            <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span class="row-main row-label" data-i18n="support_sendFeedbackLabel">Send Feedback</span>
+          </a>
+          <a class="row" href="https://play.google.com/store/apps/details?id=com.delacrixmorgan.kingscup" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="row-main row-label" data-i18n="web_getApp">Get the Android app</span>
+          </a>
+          <a class="row" href="https://github.com/delacrixmorgan/kingscup-kmp" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span class="row-main row-label" data-i18n="appInfo_sourceCodeLabel">Source Code</span>
+          </a>
+          <a class="row" href="https://github.com/delacrixmorgan/kingscup-kmp/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span class="row-main row-label" data-i18n="support_privacyPolicyLabel">Privacy Policy</span>
+          </a>
+          <button class="row" id="settingsCredits" type="button" aria-haspopup="dialog">
+            <svg class="i" aria-hidden="true"><use href="#i-heart"/></svg><span class="row-main row-label" data-i18n="web_credits">Credits</span>
+            <svg class="i i-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+      </section>
+      <p class="fineprint">King's Cup by <a href="https://github.com/delacrixmorgan" target="_blank" rel="noopener">Delacrix Morgan</a></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet sheet--wide" id="rulesDialog" aria-labelledby="rulesTitle">
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <h2 id="rulesTitle" data-i18n="setup_rulesLabel">Rules</h2>
+      <button class="btn-icon" type="button" data-close data-i18n-aria="web_close" aria-label="Close">
+        <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <section>
+        <h3 class="group-title" data-i18n="web_cardRules">Card rules</h3>
+        <ul class="rules-grid" id="cardRulesList">
+<li class="rule" style="--i: 0;"><div class="rule-card" aria-hidden="true"><b>K</b><span>🌟</span></div><div class="rule-text"><p class="rule-label">K · King's Cup</p><p class="rule-desc">Set a new rule. Fill the King's Cup!</p></div></li>
+<li class="rule" style="--i: 1;"><div class="rule-card" aria-hidden="true"><b>Q</b><span>❓</span></div><div class="rule-text"><p class="rule-label">Q · Question Master</p><p class="rule-desc">Ask a player a question. They must respond with another question to the next person. First to fail, drink!</p></div></li>
+<li class="rule" style="--i: 2;"><div class="rule-card" aria-hidden="true"><b>J</b><span>🤔</span></div><div class="rule-text"><p class="rule-label">J · Never Have I Ever</p><p class="rule-desc">Complete the sentence, Never have I ever.. Anyone who has, drink!</p></div></li>
+<li class="rule" style="--i: 3;"><div class="rule-card" aria-hidden="true"><b>10</b><span>🔮</span></div><div class="rule-text"><p class="rule-label">10 · Categories</p><p class="rule-desc">Choose a category. Say something that fits until whoever can't think of any, drink!</p></div></li>
+<li class="rule" style="--i: 4;"><div class="rule-card" aria-hidden="true"><b>9</b><span>🐍</span></div><div class="rule-text"><p class="rule-label">9 · Snake Eyes</p><p class="rule-desc">Nobody can make eye contact with you. If caught, drink!</p></div></li>
+<li class="rule" style="--i: 5;"><div class="rule-card" aria-hidden="true"><b>8</b><span>🫶</span></div><div class="rule-text"><p class="rule-label">8 · Mate</p><p class="rule-desc">Choose a partner and drink whenever that player drinks!</p></div></li>
+<li class="rule" style="--i: 6;"><div class="rule-card" aria-hidden="true"><b>7</b><span>☝🏻</span></div><div class="rule-text"><p class="rule-label">7 · Heaven</p><p class="rule-desc">Everyone reach for the sky with both hands. Last player drinks!</p></div></li>
+<li class="rule" style="--i: 7;"><div class="rule-card" aria-hidden="true"><b>6</b><span>💃</span></div><div class="rule-text"><p class="rule-label">6 · Chicks</p><p class="rule-desc">All ladies drink!</p></div></li>
+<li class="rule" style="--i: 8;"><div class="rule-card" aria-hidden="true"><b>5</b><span>🤠</span></div><div class="rule-text"><p class="rule-label">5 · Dudes</p><p class="rule-desc">All guys drink!</p></div></li>
+<li class="rule" style="--i: 9;"><div class="rule-card" aria-hidden="true"><b>4</b><span>👍</span></div><div class="rule-text"><p class="rule-label">4 · Thumb Master</p><p class="rule-desc">Place your thumb on the table. Last to do so, drinks!</p></div></li>
+<li class="rule" style="--i: 10;"><div class="rule-card" aria-hidden="true"><b>3</b><span>👊</span></div><div class="rule-text"><p class="rule-label">3 · Me</p><p class="rule-desc">Only you. Drink!</p></div></li>
+<li class="rule" style="--i: 11;"><div class="rule-card" aria-hidden="true"><b>2</b><span>🤝</span></div><div class="rule-text"><p class="rule-label">2 · You</p><p class="rule-desc">Choose a mate And drink together!</p></div></li>
+<li class="rule" style="--i: 12;"><div class="rule-card" aria-hidden="true"><b>A</b><span>🌊</span></div><div class="rule-text"><p class="rule-label">A · Waterfall</p><p class="rule-desc">Everyone starts drinking until the person who drew the card has stopped.</p></div></li>
+</ul>
+      </section>
+      <section>
+        <h3 class="group-title" data-i18n="web_jokerRules">Joker rules</h3>
+        <p class="rules-note" data-i18n="web_jokerRulesNote">With Jokers on, 4 of these are shuffled into the deck. Once drawn, a Joker stays in play until the game ends.</p>
+        <ul class="rules-grid" id="jokerRulesList">
+<li class="rule" style="--i: 13;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>😈</span></div><div class="rule-text"><p class="rule-label">Viking Rule</p><p class="rule-desc">Whenever you make a “wiggly Viking horns” everyone has to paddle like they’re on a boat!
+
+Last person to do so, drinks!</p></div></li>
+<li class="rule" style="--i: 14;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>😱</span></div><div class="rule-text"><p class="rule-label">No First Names Rule</p><p class="rule-desc">It’s Bond, James Bond.
+Oops! Just call me Bond, godammit.</p></div></li>
+<li class="rule" style="--i: 15;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>🫵</span></div><div class="rule-text"><p class="rule-label">No Pointing Rule</p><p class="rule-desc">If you point at someone, you drink!</p></div></li>
+<li class="rule" style="--i: 16;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>🦖</span></div><div class="rule-text"><p class="rule-label">T-Rex's Arms Rule</p><p class="rule-desc">Feeling thirsty? Drink only with your best T-Rex’s arms.</p></div></li>
+<li class="rule" style="--i: 17;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>🤓</span></div><div class="rule-text"><p class="rule-label">Billy Rule</p><p class="rule-desc">Now, everyone must be called Billy. Be like Billy.</p></div></li>
+<li class="rule" style="--i: 18;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>🥴</span></div><div class="rule-text"><p class="rule-label">“I will tell you what” Rule</p><p class="rule-desc">Must say this phrase before you speak!</p></div></li>
+<li class="rule" style="--i: 19;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>🤳</span></div><div class="rule-text"><p class="rule-label">No Phone Rule</p><p class="rule-desc">If you touch your phone, or someone else’s phone. Drink!</p></div></li>
+<li class="rule" style="--i: 20;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>🤬</span></div><div class="rule-text"><p class="rule-label">No Swearing Rule</p><p class="rule-desc">“Won’t somebody please think of the children!?”</p></div></li>
+<li class="rule" style="--i: 21;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>📷</span></div><div class="rule-text"><p class="rule-label">Photographer Rule</p><p class="rule-desc">Count loudly 3, 2, 1 and take a photo. If you are not in the photo, drink!</p></div></li>
+<li class="rule" style="--i: 22;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>🤣</span></div><div class="rule-text"><p class="rule-label">Last One Laughing Rule</p><p class="rule-desc">When someone laughs, everyone else has to laugh. Last to join, drinks!</p></div></li>
+<li class="rule" style="--i: 23;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>✋🏻</span></div><div class="rule-text"><p class="rule-label">Left Hand Rule</p><p class="rule-desc">Drink only with your left hand!</p></div></li>
+<li class="rule" style="--i: 24;"><div class="rule-card rule-card--joker" aria-hidden="true"><span>☣️</span></div><div class="rule-text"><p class="rule-label">Toilet Rule</p><p class="rule-desc">Before anyone goes to pee pee or poo poo, everyone has to drink!</p></div></li>
+</ul>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet sheet--wide" id="creditsDialog" aria-labelledby="creditsTitle">
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <h2 id="creditsTitle" data-i18n="web_credits">Credits</h2>
+      <button class="btn-icon" type="button" data-close data-i18n-aria="web_close" aria-label="Close">
+        <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <section>
+        <h3 class="group-title" data-i18n="web_translations">Translations</h3>
+        <p class="rules-note" data-i18n="web_translationsNote">Thanks to the community, King's Cup speaks all these languages.</p>
+        <ul class="rules-grid" id="creditsList"></ul>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="alert" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+  <h2 id="confirmTitle" data-i18n="web_newGameTitle">Start a new game?</h2>
+  <p id="confirmBody" data-i18n="web_newGameBody">The deck gets reshuffled and this round is lost.</p>
+  <div class="alert-actions">
+    <button class="btn-secondary" type="button" data-close data-i18n="web_cancel">Cancel</button>
+    <button class="btn-primary" id="confirmShuffle" type="button">
+      <svg class="i" aria-hidden="true"><use href="#i-restart"/></svg><span data-i18n="web_shuffle">Shuffle</span>
+    </button>
+  </div>
+</dialog>
+
+<noscript><p style="padding:24px;font-family:system-ui">King's Cup needs JavaScript to shuffle the deck.</p></noscript>
+</body>
+</html>
