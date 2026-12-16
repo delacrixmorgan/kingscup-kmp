@@ -47,5 +47,12 @@
   "web_requestTranslation": "Request Translation",
   "web_requestTranslationDescription": "Help bring King's Cup to your language",
   "web_translations": "Translations",
-  "web_translationsNote": "Thanks to the community, King's Cup speaks all these languages."
+  "web_translationsNote": "Thanks to the community, King's Cup speaks all these languages.",
+  "web_accessibility": "Accessibility",
+  "web_textSize": "Text size",
+  "web_textSizeDescription": "Bigger words, easier reading",
+  "web_textSizeDefault": "Default",
+  "web_textSizeLarge": "Large",
+  "web_textSizeLarger": "Larger",
+  "web_textSizeLargest": "Largest"
 }

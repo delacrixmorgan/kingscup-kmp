@@ -7,8 +7,14 @@ import { confetti, flash, shake, vibrate, reducedMotion, wait, GOLD, PARTY } fro
 const $ = (id) => document.getElementById(id);
 const desktopQuery = matchMedia('(min-width: 900px) and (min-height: 560px)');
 const isDesktop = () => desktopQuery.matches;
-/** Desktop screens too small to keep how-to-play open next to the ring. */
-const compactQuery = matchMedia('(max-width: 1099px), (max-height: 899px)');
+/**
+ * Desktop screens too small to keep how-to-play open next to the ring: under 1100 × 900, and
+ * proportionally more with a bigger text size, since bigger text makes the panels bigger too.
+ */
+const isCompact = () => {
+  const scale = TEXT_SIZES[settings.textSize] ?? 1;
+  return innerWidth < 1100 * scale || innerHeight < 900 * scale;
+};
 
 const rootStyle = getComputedStyle(document.documentElement);
 const SPRING = rootStyle.getPropertyValue('--spring').trim() || 'ease-out';
@@ -47,10 +53,18 @@ const el = {
 // ---------- Settings ----------
 const SETTINGS_KEY = 'kingscup.settings.v1';
 const settings = (() => {
-  const defaults = { lang: null, jokers: true };
+  const defaults = { lang: null, jokers: true, textSize: 'default' };
   try { return { ...defaults, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; } catch { return defaults; }
 })();
 const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* blocked */ } };
+
+/** Settings → Accessibility → Text size: how much every text size in app.css is multiplied by (its --fs). */
+const TEXT_SIZES = { default: 1, large: 1.15, larger: 1.3, largest: 1.5 };
+function applyTextSize() {
+  if (!(settings.textSize in TEXT_SIZES)) settings.textSize = 'default';
+  document.documentElement.style.setProperty('--fs', String(TEXT_SIZES[settings.textSize]));
+}
+applyTextSize();
 
 const game = new Game();
 const ringEls = new Map();
@@ -717,6 +731,7 @@ function syncSettingsUI() {
   $('jokersSwitch').setAttribute('aria-checked', String(settings.jokers));
   $('jokersNote').hidden = !(game.state && game.drawn > 0 && !game.over && settings.jokers !== game.state.hasJokers);
   $('langSelect').value = i18n.lang();
+  document.querySelector(`#textSize input[value="${settings.textSize}"]`).checked = true;
 }
 
 function populateLanguages() {
@@ -809,7 +824,7 @@ async function setLanguage(code) {
 function howRect() {
   const panel = el.howPanel.getBoundingClientRect();
   const at = (height) => ({ left: panel.left, right: panel.right, bottom: panel.bottom, top: panel.bottom - height });
-  if (compactQuery.matches) return at(el.howSummary.getBoundingClientRect().height);
+  if (isCompact()) return at(el.howSummary.getBoundingClientRect().height);
   // Folded on a big screen, it still holds its open space, so folding it moves nothing else.
   return el.howPanel.open || !howOpenHeight ? panel : at(howOpenHeight);
 }
@@ -825,7 +840,7 @@ function matchPanelHeights() {
   const { chartPanel: chart, howPanel: how } = el;
   chart.style.minHeight = '';
   how.style.minHeight = '';
-  if (compactQuery.matches) return;
+  if (isCompact()) return;
   if (how.open) howOpenHeight = how.offsetHeight;
   const height = Math.max(chart.offsetHeight, howOpenHeight);
   chart.style.minHeight = `${height}px`;
@@ -913,8 +928,15 @@ let howAnim = null;
 const layoutObserver = new ResizeObserver(() => { if (!howAnim) layoutDesktop(); });
 [el.board, el.chartPanel, el.howPanel].forEach((node) => layoutObserver.observe(node));
 desktopQuery.addEventListener('change', layoutDesktop);
-const syncHowPanel = () => { el.howPanel.open = !compactQuery.matches; };
-compactQuery.addEventListener('change', syncHowPanel);
+/** Opens how-to-play on big screens and folds it on compact ones, only when the screen crosses between them. */
+let wasCompact = null;
+function syncHowPanel() {
+  const compact = isCompact();
+  if (compact === wasCompact) return;
+  wasCompact = compact;
+  el.howPanel.open = !compact;
+}
+addEventListener('resize', syncHowPanel);
 syncHowPanel();
 
 /**
@@ -1083,6 +1105,14 @@ $('jokersSwitch').addEventListener('click', () => {
   syncSettingsUI();
 });
 $('langSelect').addEventListener('change', (e) => setLanguage(e.target.value));
+$('textSize').addEventListener('change', (e) => {
+  settings.textSize = e.target.value;
+  saveSettings();
+  applyTextSize();
+  syncHowPanel();
+  // The corner panels refit on their own; the house rule notes need placing again at their new height.
+  requestAnimationFrame(layoutDesktop);
+});
 
 // ---------- Start ----------
 function intro() {

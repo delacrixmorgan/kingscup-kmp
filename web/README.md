@@ -14,7 +14,7 @@ __a) A Whole Table on Your Desktop__ 🖥️
 
 On a big screen (900 × 560 and up) the cards swirl in a ring around the King's Cup, just like a real game night. Click any card you like, or press Space and let fate decide. Jokers stick their house rules onto the table as tilted notes, so nobody can pretend they forgot.
 
-The card chart and how to play sit in the bottom corners. Tap the chart to open every rule, with the last drawn card marked. Below 1100 × 900, how to play folds down to its title to make room.
+The card chart and how to play sit in the bottom corners. Tap the chart to open every rule, with the last drawn card marked. Below 1100 × 900 (or a bit bigger with a larger text size), how to play folds down to its title to make room.
 
 __b) One Deck in Your Pocket__ 📱
 
@@ -23,6 +23,8 @@ On your phone it's one deck and one big "Draw a card" button. Swipe the card awa
 __c) Picks Up Where You Left Off__ 💾
 
 Settings, the rules and "new game" pop open as overlays. Your progress and settings are saved in the browser, so a refresh **WON'T** save anyone from the King's Cup.
+
+Squinting at the screen after a few rounds? **Settings → Accessibility → Text size** makes every word bigger, in four steps.
 
 __d) Every Language the App Speaks__ 🌏
 

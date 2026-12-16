@@ -1,6 +1,6 @@
 // Offline support: everything the game needs is cached on first visit.
 // Bump VERSION whenever you deploy changes so returning players get the new files.
-const VERSION = 'kingscup-web-11';
+const VERSION = 'kingscup-web-12';
 
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
