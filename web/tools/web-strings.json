@@ -54,5 +54,9 @@
   "web_textSizeDefault": "Default",
   "web_textSizeLarge": "Large",
   "web_textSizeLarger": "Larger",
-  "web_textSizeLargest": "Largest"
+  "web_textSizeLargest": "Largest",
+  "web_install": "Install King's Cup",
+  "web_installDescription": "Opens full screen and plays offline",
+  "web_installStepsIos": "Tap Share, then Add to Home Screen.",
+  "web_installStepsMac": "In the menu bar, choose File, then Add to Dock."
 }

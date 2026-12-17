@@ -1114,6 +1114,47 @@ $('textSize').addEventListener('change', (e) => {
   requestAnimationFrame(layoutDesktop);
 });
 
+// ---------- Install ----------
+// Chromium browsers hand over an install prompt; Safari has none, so it gets the steps to follow instead.
+const standaloneQuery = matchMedia('(display-mode: standalone)');
+const isInstalled = () => standaloneQuery.matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const isMacSafari = !isIOS && /Macintosh/.test(ua) && Number(ua.match(/Version\/(\d+)[\d.]* Safari/)?.[1]) >= 17;
+const installStepsKey = isIOS ? 'web_installStepsIos' : isMacSafari ? 'web_installStepsMac' : null;
+let installPrompt = null;
+
+function syncInstallUI() {
+  $('installSection').hidden = isInstalled() || !(installPrompt || installStepsKey);
+}
+
+if (installStepsKey) {
+  $('installSteps').dataset.i18n = installStepsKey;
+  $('installRow').setAttribute('aria-expanded', 'false');
+  $('installRow').setAttribute('aria-controls', 'installSteps');
+}
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); // No mini-infobar over the game: Settings offers the install instead.
+  installPrompt = e;
+  syncInstallUI();
+});
+addEventListener('appinstalled', () => { installPrompt = null; syncInstallUI(); });
+standaloneQuery.addEventListener('change', syncInstallUI);
+$('installRow').addEventListener('click', async () => {
+  if (installPrompt) {
+    // A prompt works once. If it is dismissed, the browser sends a fresh one when it is ready to offer again.
+    const prompt = installPrompt;
+    installPrompt = null;
+    await prompt.prompt().catch(() => {});
+    syncInstallUI();
+    return;
+  }
+  const steps = $('installSteps');
+  steps.hidden = !steps.hidden;
+  $('installRow').setAttribute('aria-expanded', String(!steps.hidden));
+});
+syncInstallUI();
+
 // ---------- Start ----------
 function intro() {
   if (reducedMotion()) return;

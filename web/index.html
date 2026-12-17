@@ -71,6 +71,7 @@
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
     <symbol id="i-drink" viewBox="0 0 24 24"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></symbol>
     <symbol id="crown-full" viewBox="0 0 40 34"><path d="M5 26 2 6l11 9 7-12 7 12 11-9-3 20z"/><rect x="5" y="29" width="30" height="4" rx="1.5"/></symbol>
@@ -329,6 +330,19 @@
               <label class="seg" style="--aa: 26px;"><input type="radio" name="textSize" value="largest"><span class="seg-aa" aria-hidden="true">Aa</span><span class="seg-name" data-i18n="web_textSizeLargest">Largest</span></label>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="installSection" hidden>
+        <div class="group">
+          <button class="row" id="installRow" type="button">
+            <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+            <span class="row-main">
+              <span class="row-label" data-i18n="web_install">Install King's Cup</span>
+              <span class="row-desc" data-i18n="web_installDescription">Opens full screen and plays offline</span>
+            </span>
+          </button>
+          <p class="row-note" id="installSteps" hidden></p>
         </div>
       </section>
 

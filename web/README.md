@@ -30,6 +30,10 @@ __d) Every Language the App Speaks__ 🌏
 
 All the translations from the community come along for the ride, straight from the app's strings.
 
+__e) Right on Your Home Screen__ 📲
+
+Install it like an app: **Settings → Install King's Cup**. Chrome and Edge ask right away; on an iPhone or iPad it's **Share → Add to Home Screen**, and on a Mac in Safari it's **File → Add to Dock**. It opens full screen and, after the first visit, plays without a connection, so a dead bar Wi-Fi **WON'T** end the round.
+
 ## Screenshots
 
 ![Desktop Card](/screenshots/web_2_desktop_card.png?raw=true "Desktop Card")
@@ -75,6 +79,9 @@ Web-only strings live in `tools/web-strings.json` (English). Other languages fal
 | `js/main.js` | Rendering, card flip, celebrations, settings, credits |
 | `js/fx.js` | Confetti, flash, shake, haptics |
 | `js/i18n.js` | Language loading and detection |
+| `manifest.webmanifest` | Name, icons and screenshots for installing it as an app |
+| `sw.js` | Service worker: caches every file so it plays offline |
+| `assets/screenshots/` | The install sheet's screenshots, JPEG copies of `/screenshots/web_*.png` |
 | `assets/lottie/` | The app's animated emoji, played with `vendor/lottie_light.min.js` (lottie-web 5.12.2, MIT) |
 
 ## License
