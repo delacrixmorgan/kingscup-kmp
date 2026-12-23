@@ -15,7 +15,7 @@ actual val platform: Platform by lazy { Platform.Android }
 actual val environment: Environment by lazy { if (BuildConfig.DEBUG) Environment.Debug else Environment.Release }
 //actual val environment: Environment by lazy { Environment.Release }
 
-actual val rateUsStoreLink: String by lazy { "https://play.google.com/store/apps/details?id=com.delacrixmorgan.kingscup.android" }
+actual val rateUsStoreLink: String by lazy { "https://play.google.com/store/apps/details?id=com.delacrixmorgan.kingscup" }
 
 actual fun platformModule(): Module = module {
     single(named(LocalDataStore.Preferences.name)) { dataStore(get(), LocalDataStore.Preferences.path) }
