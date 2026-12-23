@@ -20,6 +20,8 @@
 	<string>1</string>
 	<key>Configuration</key>
 	<string>$(CONFIGURATION)</string>
+	<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
+	<string>$(ANALYTICS_COLLECTION_ENABLED)</string>
 	<key>FirebaseCrashlyticsCollectionEnabled</key>
 	<string>$(CRASHLYTICS_COLLECTION_ENABLED)</string>
 	<key>LSRequiresIPhoneOS</key>
@@ -64,10 +66,12 @@
         <string>fr</string>
         <string>de</string>
         <string>el</string>
+        <string>he</string>
         <string>hu</string>
         <string>id</string>
         <string>it</string>
         <string>ja</string>
+        <string>ko</string>
         <string>lo</string>
         <string>fa</string>
         <string>pl</string>

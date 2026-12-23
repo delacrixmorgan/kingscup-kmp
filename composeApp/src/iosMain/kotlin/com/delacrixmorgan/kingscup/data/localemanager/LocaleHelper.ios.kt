@@ -16,8 +16,12 @@ actual class LocaleHelper {
 
     actual fun getSystemLanguage(): LocalePreference {
         val preferred = NSLocale.preferredLanguages.firstOrNull() as? String ?: return LocalePreference.Default
-        val code = preferred.substringBefore("-")
-        return LocalePreference.entries.firstOrNull { it.code == code } ?: LocalePreference.Default
+        return LocalePreference.fromLanguageTag(preferred) ?: LocalePreference.Default
+    }
+
+    // A language picked for this app in Settings comes first here, iOS doesn't tell apps the device's own one.
+    actual fun getDeviceLanguageTag(): String {
+        return NSLocale.preferredLanguages.firstOrNull() as? String ?: ""
     }
 
     actual fun openAppSettings() {

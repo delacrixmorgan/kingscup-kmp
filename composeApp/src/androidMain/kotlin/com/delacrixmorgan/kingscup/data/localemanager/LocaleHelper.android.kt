@@ -10,7 +10,9 @@ import android.provider.Settings
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.LocaleManagerCompat
 import androidx.core.os.ConfigurationCompat
 import androidx.core.os.LocaleListCompat
 import com.delacrixmorgan.kingscup.data.preferences.model.LocalePreference
@@ -20,7 +22,14 @@ actual class LocaleHelper(private val context: Context) {
 
     actual fun getSystemLanguage(): LocalePreference {
         val locale = ConfigurationCompat.getLocales(context.resources.configuration)[0]
-        return LocalePreference.entries.firstOrNull { it.code == locale?.language } ?: LocalePreference.Default
+        // Not toLanguageTag(): older Android versions report Indonesian as "in" and Hebrew as "iw", which Compose
+        // resources don't find either, so the app is in English there.
+        return locale?.let { LocalePreference.fromLanguageTag("${it.language}-${it.country}") } ?: LocalePreference.Default
+    }
+
+    // The app's own configuration reports the language picked in the app, so this asks the system instead.
+    actual fun getDeviceLanguageTag(): String {
+        return LocaleManagerCompat.getSystemLocales(context)[0]?.toLanguageTag().orEmpty()
     }
 
     actual fun setLanguage(languageCode: String) {
@@ -44,5 +53,6 @@ actual class LocaleHelper(private val context: Context) {
 @Composable
 actual fun rememberLocaleHelper(): LocaleHelper {
     val context = LocalContext.current
-    return remember { LocaleHelper(context) }
+    val configuration = LocalConfiguration.current // Changes with the language, as the activity isn't recreated
+    return remember(context, configuration) { LocaleHelper(context) }
 }

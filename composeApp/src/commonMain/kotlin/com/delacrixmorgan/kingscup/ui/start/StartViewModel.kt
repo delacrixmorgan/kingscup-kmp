@@ -20,13 +20,15 @@ class StartViewModel(
     private val preferencesRepository: PreferencesRepository
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(StartUiState())
+    // Starts with the current language, as the screen applies selectedLocale before the saved one has loaded.
+    private val initialState = StartUiState(selectedLocale = preferencesRepository.systemLocale)
+    private val _state = MutableStateFlow(initialState)
     val state = _state
         .onStart { observeData() }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
-            initialValue = StartUiState()
+            initialValue = initialState
         )
 
     private fun observeData() {

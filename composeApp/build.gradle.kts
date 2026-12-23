@@ -41,6 +41,7 @@ kotlin {
             implementation(libs.confetti.kit)
 
             // Firebase
+            implementation(libs.gitlive.firebase.analytics)
             implementation(libs.gitlive.firebase.crashlytics)
 
             // Compose
@@ -88,12 +89,15 @@ android {
     }
     buildTypes {
         // Crashlytics collection is read from the manifest on first launch; the runtime toggle only applies from the next launch.
+        // Analytics starts before the runtime toggle runs, so it is set here as well.
         getByName("debug") {
             manifestPlaceholders["crashlyticsEnabled"] = false
+            manifestPlaceholders["analyticsEnabled"] = false
         }
         getByName("release") {
             isMinifyEnabled = false
             manifestPlaceholders["crashlyticsEnabled"] = true
+            manifestPlaceholders["analyticsEnabled"] = true
         }
     }
     compileOptions {

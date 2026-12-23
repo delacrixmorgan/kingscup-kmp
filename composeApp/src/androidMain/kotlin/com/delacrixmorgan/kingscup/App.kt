@@ -9,6 +9,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         configureCrashlytics()
+        configureAnalytics()
         initKoin {
             androidContext(this@App)
             androidLogger()

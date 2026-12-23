@@ -105,7 +105,7 @@ enum class LocalePreference(
         contributorName = "Yukiko Kimura",
     ),
     Korean(
-        code = "kr",
+        code = "ko",
         emoji = "\uD83C\uDDF0\uD83C\uDDF7",
         localisedName = "Korean",
     ),
@@ -171,5 +171,16 @@ enum class LocalePreference(
 
     companion object {
         val Default = English
+
+        /**
+         * Finds the translation for a BCP 47 language tag, e.g. "de-AT" -> German, "zh-Hans-CN" -> Chinese.
+         * Codes with a region ("pt-BR") only match that region, the same way their resource folder does.
+         */
+        fun fromLanguageTag(tag: String): LocalePreference? {
+            val subtags = tag.split("-").takeWhile { it.length > 1 } // A single character starts the extensions, e.g. "-u-mu-celsius"
+            val language = subtags.firstOrNull() ?: return null
+            val region = subtags.drop(1).firstOrNull { it.length == 2 }
+            return entries.firstOrNull { it.code == "$language-$region" } ?: entries.firstOrNull { it.code == language }
+        }
     }
 }

@@ -18,6 +18,7 @@ class PreferencesRepository(
 ) : KoinComponent {
     companion object {
         private val KEY_LOCALE = stringPreferencesKey("GoqLZdFnasfFBnsgfQfm")
+        private const val LEGACY_KOREAN_CODE = "kr" // Saved by versions up to 2026.5
         private val KEY_SKIN = stringPreferencesKey("BBiGXoLNpdXefpYqHRQq")
         private val KEY_THEME = stringPreferencesKey("hzYuGtNdgwJTBrCPspAP")
         private val KEY_JOKER_ENABLED = booleanPreferencesKey("ffhrUNfmCXujeNiwVrPH")
@@ -34,6 +35,7 @@ class PreferencesRepository(
             }
             .map { preferences ->
                 val code = preferences[KEY_LOCALE] ?: systemLocale.code
+                if (code == LEGACY_KOREAN_CODE) return@map LocalePreference.Korean
                 LocalePreference.entries.firstOrNull { it.code == code } ?: LocalePreference.Default
             }
 
