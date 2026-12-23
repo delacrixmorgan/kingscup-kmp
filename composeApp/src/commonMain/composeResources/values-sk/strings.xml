@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Vyberte jazyk</string>
     <string name="locale_bannerVolunteerTitle">Nemôžete nájsť, čo hľadáte?</string>
     <string name="locale_bannerVolunteerDescription">Napíš mi správu!</string>
+    <string name="start_bannerWebTitle">Teraz aj na webe!</string>
+    <string name="start_bannerWebDescription">Hrajte v ľubovoľnom prehliadači, bez inštalácie</string>
     <string name="setup_title">Nastavenie</string>
     <string name="setup_jokersLabel">Žolíky</string>
     <string name="setup_jokersDescription">Trochu okoreňte veci</string>

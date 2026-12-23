@@ -2,6 +2,7 @@ package com.delacrixmorgan.kingscup.ui.start
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -32,6 +33,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SmallFloatingActionButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,6 +42,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -54,9 +60,13 @@ import com.delacrixmorgan.kingscup.ui.component.BoxBackground
 import kingscup.composeapp.generated.resources.Res
 import kingscup.composeapp.generated.resources.app_name
 import kingscup.composeapp.generated.resources.ic_arrow_forward
+import kingscup.composeapp.generated.resources.ic_chevron_right
+import kingscup.composeapp.generated.resources.ic_devices
 import kingscup.composeapp.generated.resources.ic_favorite
 import kingscup.composeapp.generated.resources.ic_public
 import kingscup.composeapp.generated.resources.img_logo
+import kingscup.composeapp.generated.resources.start_bannerWebDescription
+import kingscup.composeapp.generated.resources.start_bannerWebTitle
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -100,6 +110,12 @@ fun StartScreen(
             onAction(StartAction.OpenContactUs(open = false))
         }
     }
+    LaunchedEffect(state.openWebVersion, lifecycleOwner) {
+        if (state.openWebVersion) {
+            uriHandler.openUri(WebVersionUrl)
+            onAction(StartAction.OpenWebVersion(open = false))
+        }
+    }
     LaunchedEffect(state.openAppSettings, lifecycleOwner) {
         if (state.openAppSettings) {
             localeHelper.openAppSettings()
@@ -107,6 +123,8 @@ fun StartScreen(
         }
     }
 }
+
+private const val WebVersionUrl = "https://delacrixmorgan.github.io/kingscup-kmp/"
 
 /** BoxBackground splits the screen 2.12 : 1, so the colour boundary sits this share of the height above the bottom. */
 private const val BackgroundBoundaryFraction = 1F / 3.12F
@@ -144,7 +162,13 @@ private fun BoxScope.StartContent(onAction: (StartAction) -> Unit) {
                     )
                 },
                 second = {
-                    StartActions(onAction, Modifier.align(Alignment.BottomCenter).padding(bottom = actionsBottomSpace))
+                    Column(
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        StartActions(onAction)
+                        StartFooter(isShortWindow, actionsBottomSpace, bottomInset, onAction)
+                    }
                 }
             )
         } else {
@@ -160,7 +184,7 @@ private fun BoxScope.StartContent(onAction: (StartAction) -> Unit) {
                 StartHeader(compact = isShortWindow)
                 Spacer(Modifier.height(24.dp))
                 StartActions(onAction)
-                Spacer(Modifier.height(actionsBottomSpace))
+                StartFooter(isShortWindow, actionsBottomSpace, bottomInset, onAction)
             }
         }
     }
@@ -240,6 +264,75 @@ private fun StartActions(onAction: (StartAction) -> Unit, modifier: Modifier = M
             Icon(
                 painter = painterResource(Res.drawable.ic_public),
                 contentDescription = "Change Language"
+            )
+        }
+    }
+}
+
+/** Fills the space below the buttons, and only grows past [minHeight] when the banner needs more room. */
+@Composable
+private fun StartFooter(compact: Boolean, minHeight: Dp, bottomInset: Dp, onAction: (StartAction) -> Unit) {
+    Box(
+        modifier = Modifier.heightIn(min = minHeight),
+        contentAlignment = Alignment.BottomCenter
+    ) {
+        WebVersionBanner(
+            compact = compact,
+            onClick = { onAction(StartAction.OpenWebVersion(open = true)) },
+            modifier = Modifier.padding(
+                start = 20.dp,
+                end = 20.dp,
+                top = if (compact) 8.dp else 24.dp,
+                bottom = bottomInset + if (compact) 8.dp else 16.dp
+            )
+        )
+    }
+}
+
+@Composable
+private fun WebVersionBanner(compact: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier
+            .widthIn(max = 400.dp)
+            .fillMaxWidth()
+            .semantics { role = Role.Button },
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        // Same tone as the floating action buttons above it.
+        tonalElevation = 6.dp
+    ) {
+        Row(
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                modifier = Modifier.size(if (compact) 24.dp else 32.dp),
+                painter = painterResource(Res.drawable.ic_devices),
+                contentDescription = null
+            )
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1F)) {
+                Text(
+                    text = stringResource(Res.string.start_bannerWebTitle),
+                    style = MaterialTheme.typography.labelLarge
+                )
+                // Short windows only have room for one line.
+                if (!compact) {
+                    Text(
+                        text = stringResource(Res.string.start_bannerWebDescription),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+            Spacer(Modifier.width(16.dp))
+            Icon(
+                modifier = Modifier.size(24.dp),
+                painter = painterResource(Res.drawable.ic_chevron_right),
+                contentDescription = null
             )
         }
     }

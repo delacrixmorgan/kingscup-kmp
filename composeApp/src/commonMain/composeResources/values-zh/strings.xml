@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">选择语言</string>
     <string name="locale_bannerVolunteerTitle">找不到您想要的内容？</string>
     <string name="locale_bannerVolunteerDescription">给我留言！</string>
+    <string name="start_bannerWebTitle">网页版上线啦！</string>
+    <string name="start_bannerWebDescription">任意浏览器即可畅玩，无需安装</string>
     <string name="setup_title">设置</string>
     <string name="setup_jokersLabel">百搭牌</string>
     <string name="setup_jokersDescription">增添趣味</string>

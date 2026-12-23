@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">언어 선택</string>
     <string name="locale_bannerVolunteerTitle">찾으시는 것이 없나요?</string>
     <string name="locale_bannerVolunteerDescription">메시지를 보내주세요!</string>
+    <string name="start_bannerWebTitle">이제 웹에서도 만나요!</string>
+    <string name="start_bannerWebDescription">설치 없이 어떤 브라우저에서든 플레이하세요</string>
     <string name="setup_title">설정</string>
     <string name="setup_jokersLabel">조커</string>
     <string name="setup_jokersDescription">좀 더 재미있게</string>

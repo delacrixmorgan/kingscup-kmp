@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Pilih bahasa</string>
     <string name="locale_bannerVolunteerTitle">Tidak menemukan yang Anda cari?</string>
     <string name="locale_bannerVolunteerDescription">Kirimkan pesan kepadaku!</string>
+    <string name="start_bannerWebTitle">Kini hadir di web!</string>
+    <string name="start_bannerWebDescription">Main di browser apa pun, tanpa perlu instal</string>
     <string name="setup_title">Pengaturan</string>
     <string name="setup_jokersLabel">Joker</string>
     <string name="setup_jokersDescription">Tambahkan sedikit bumbu</string>

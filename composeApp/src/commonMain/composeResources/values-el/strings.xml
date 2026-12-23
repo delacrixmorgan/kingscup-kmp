@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Επιλογή γλώσσας</string>
     <string name="locale_bannerVolunteerTitle">Δεν μπορείτε να βρείτε αυτό που ψάχνετε;</string>
     <string name="locale_bannerVolunteerDescription">Στείλτε μου ένα μήνυμα!</string>
+    <string name="start_bannerWebTitle">Τώρα και στο web!</string>
+    <string name="start_bannerWebDescription">Παίξτε σε οποιοδήποτε πρόγραμμα περιήγησης, χωρίς εγκατάσταση</string>
     <string name="setup_title">Ρύθμιση</string>
     <string name="setup_jokersLabel">Τζόκερ</string>
     <string name="setup_jokersDescription">Δώστε λίγο περισσότερο χρώμα στα πράγματα</string>

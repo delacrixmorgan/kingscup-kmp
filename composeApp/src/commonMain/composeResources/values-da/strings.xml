@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Vælg sprog</string>
     <string name="locale_bannerVolunteerTitle">Kan du ikke finde det, du leder efter?</string>
     <string name="locale_bannerVolunteerDescription">Send mig en besked!</string>
+    <string name="start_bannerWebTitle">Nu også på nettet!</string>
+    <string name="start_bannerWebDescription">Spil i enhver browser, uden installation</string>
     <string name="setup_title">Opsætning</string>
     <string name="setup_jokersLabel">Jokere</string>
     <string name="setup_jokersDescription">Krydr tingene lidt op</string>

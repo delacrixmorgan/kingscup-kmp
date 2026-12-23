@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Pumili ng wika</string>
     <string name="locale_bannerVolunteerTitle">Hindi mo mahanap ang hinahanap mo?</string>
     <string name="locale_bannerVolunteerDescription">Padalhan mo ako ng mensahe!</string>
+    <string name="start_bannerWebTitle">Nasa web na!</string>
+    <string name="start_bannerWebDescription">Maglaro sa kahit anong browser, hindi kailangang mag-install</string>
     <string name="setup_title">Pag-setup</string>
     <string name="setup_jokersLabel">Mga Joker</string>
     <string name="setup_jokersDescription">Dagdagan ng kaunting lasa ang mga bagay-bagay</string>

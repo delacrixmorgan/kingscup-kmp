@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">言語を選択</string>
     <string name="locale_bannerVolunteerTitle">お探しのものが見つかりませんか？</string>
     <string name="locale_bannerVolunteerDescription">メッセージを送ってください！</string>
+    <string name="start_bannerWebTitle">Web版が登場！</string>
+    <string name="start_bannerWebDescription">インストール不要、どのブラウザでも遊べます</string>
     <string name="setup_title">設定</string>
     <string name="setup_jokersLabel">ジョーカーズ</string>
     <string name="setup_jokersDescription">少し刺激を加えてみよう</string>

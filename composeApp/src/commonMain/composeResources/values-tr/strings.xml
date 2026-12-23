@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Dil seçin</string>
     <string name="locale_bannerVolunteerTitle">Aradığınızı bulamadınız mı?</string>
     <string name="locale_bannerVolunteerDescription">Bana bir mesaj gönder!</string>
+    <string name="start_bannerWebTitle">Artık web'de!</string>
+    <string name="start_bannerWebDescription">Herhangi bir tarayıcıda oynayın, kurulum gerekmez</string>
     <string name="setup_title">Kurmak</string>
     <string name="setup_jokersLabel">Jokerler</string>
     <string name="setup_jokersDescription">Biraz heyecan katalım.</string>

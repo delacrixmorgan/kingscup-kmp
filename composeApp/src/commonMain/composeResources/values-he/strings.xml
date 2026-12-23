@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">בחר שפה</string>
     <string name="locale_bannerVolunteerTitle">לא מוצאים את מה שאתם מחפשים?</string>
     <string name="locale_bannerVolunteerDescription">שלחו לי הודעה!</string>
+    <string name="start_bannerWebTitle">עכשיו גם באינטרנט!</string>
+    <string name="start_bannerWebDescription">שחקו בכל דפדפן, ללא צורך בהתקנה</string>
     <string name="setup_title">התקנה</string>
     <string name="setup_jokersLabel">ג'וקרים</string>
     <string name="setup_jokersDescription">קצת לתבל את העניינים</string>

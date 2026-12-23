@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">ເລືອກພາສາ</string>
     <string name="locale_bannerVolunteerTitle">ບໍ່ພົບສິ່ງທີ່ທ່ານກຳລັງຊອກຫາບໍ?</string>
     <string name="locale_bannerVolunteerDescription">ສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ!</string>
+    <string name="start_bannerWebTitle">ຕອນນີ້ມີໃນເວັບແລ້ວ!</string>
+    <string name="start_bannerWebDescription">ຫຼິ້ນໄດ້ໃນທຸກບຣາວເຊີ ໂດຍບໍ່ຕ້ອງຕິດຕັ້ງ</string>
     <string name="setup_title">ຕັ້ງຄ່າ</string>
     <string name="setup_jokersLabel">ໂຈ໊ກເກີ</string>
     <string name="setup_jokersDescription">ເພີ່ມຄວາມແຊບຂຶ້ນໜ້ອຍໜຶ່ງ</string>

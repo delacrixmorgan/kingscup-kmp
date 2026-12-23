@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Selectați limba</string>
     <string name="locale_bannerVolunteerTitle">Nu găsești ceea ce cauți?</string>
     <string name="locale_bannerVolunteerDescription">Trimite-mi un mesaj!</string>
+    <string name="start_bannerWebTitle">Acum și pe web!</string>
+    <string name="start_bannerWebDescription">Joacă în orice browser, fără instalare</string>
     <string name="setup_title">Înființat</string>
     <string name="setup_jokersLabel">Jokeri</string>
     <string name="setup_jokersDescription">Condimentează puțin lucrurile</string>

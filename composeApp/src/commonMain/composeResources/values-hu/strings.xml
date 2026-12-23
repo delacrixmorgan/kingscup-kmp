@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Nyelv kiválasztása</string>
     <string name="locale_bannerVolunteerTitle">Nem találja, amit keres?</string>
     <string name="locale_bannerVolunteerDescription">Írj egy üzenetet!</string>
+    <string name="start_bannerWebTitle">Már a weben is!</string>
+    <string name="start_bannerWebDescription">Játssz bármelyik böngészőben, telepítés nélkül</string>
     <string name="setup_title">Beállítás</string>
     <string name="setup_jokersLabel">Jokerek</string>
     <string name="setup_jokersDescription">Dobd fel egy kicsit a dolgokat</string>

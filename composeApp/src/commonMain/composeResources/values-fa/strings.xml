@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">انتخاب زبان</string>
     <string name="locale_bannerVolunteerTitle">چیزی که دنبالش هستید را پیدا نمی‌کنید؟</string>
     <string name="locale_bannerVolunteerDescription">یه پیام برام بذار!</string>
+    <string name="start_bannerWebTitle">حالا در وب هم در دسترس است!</string>
+    <string name="start_bannerWebDescription">در هر مرورگری بازی کنید، بدون نیاز به نصب</string>
     <string name="setup_title">راه‌اندازی</string>
     <string name="setup_jokersLabel">جوکرها</string>
     <string name="setup_jokersDescription">کمی چاشنی چاشنی بزنید</string>

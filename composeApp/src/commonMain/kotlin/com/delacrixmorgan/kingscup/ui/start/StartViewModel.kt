@@ -71,6 +71,9 @@ class StartViewModel(
             is StartAction.OpenContactUs -> {
                 _state.update { it.copy(openContactUs = action.open) }
             }
+            is StartAction.OpenWebVersion -> {
+                _state.update { it.copy(openWebVersion = action.open) }
+            }
             StartAction.OnSupportClicked -> {
                 navHostController.navigate(Routes.Support)
             }
@@ -87,6 +90,7 @@ data class StartUiState(
     val showLocalisationBottomSheet: Boolean = false,
     val openAppSettings: Boolean = false,
     val openContactUs: Boolean = false,
+    val openWebVersion: Boolean = false,
 )
 
 sealed interface StartAction {
@@ -97,6 +101,8 @@ sealed interface StartAction {
     data object OnLocalisationBottomSheetDismissed : StartAction
     data object OnLocalisationAppSettingsOpened : StartAction
     data class OpenContactUs(val open: Boolean) : StartAction
+
+    data class OpenWebVersion(val open: Boolean) : StartAction
 
     data object OnSupportClicked : StartAction
 

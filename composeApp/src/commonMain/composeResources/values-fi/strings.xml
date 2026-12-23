@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Valitse kieli</string>
     <string name="locale_bannerVolunteerTitle">Etkö löydä etsimääsi?</string>
     <string name="locale_bannerVolunteerDescription">Laita minulle viesti!</string>
+    <string name="start_bannerWebTitle">Nyt myös verkossa!</string>
+    <string name="start_bannerWebDescription">Pelaa millä tahansa selaimella ilman asennusta</string>
     <string name="setup_title">Asennus</string>
     <string name="setup_jokersLabel">Jokerit</string>
     <string name="setup_jokersDescription">Piristä asioita hieman</string>

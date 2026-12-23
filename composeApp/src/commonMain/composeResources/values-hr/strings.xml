@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Odaberite jezik</string>
     <string name="locale_bannerVolunteerTitle">Ne možete pronaći što tražite?</string>
     <string name="locale_bannerVolunteerDescription">Pošalji mi poruku!</string>
+    <string name="start_bannerWebTitle">Sada i na webu!</string>
+    <string name="start_bannerWebDescription">Igraj u bilo kojem pregledniku, bez instalacije</string>
     <string name="setup_title">Postavljanje</string>
     <string name="setup_jokersLabel">Džokeri</string>
     <string name="setup_jokersDescription">Začini malo stvari</string>

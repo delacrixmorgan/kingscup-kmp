@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Chọn ngôn ngữ</string>
     <string name="locale_bannerVolunteerTitle">Không tìm thấy thứ bạn đang tìm kiếm?</string>
     <string name="locale_bannerVolunteerDescription">Hãy nhắn tin cho tôi nhé!</string>
+    <string name="start_bannerWebTitle">Đã có trên web!</string>
+    <string name="start_bannerWebDescription">Chơi trên mọi trình duyệt, không cần cài đặt</string>
     <string name="setup_title">Cài đặt</string>
     <string name="setup_jokersLabel">Những kẻ hề</string>
     <string name="setup_jokersDescription">Hãy làm cho mọi thứ thêm phần thú vị một chút</string>

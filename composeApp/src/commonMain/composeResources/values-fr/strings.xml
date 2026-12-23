@@ -5,6 +5,8 @@
     <string name="locale_selectTitle">Sélectionnez la langue</string>
     <string name="locale_bannerVolunteerTitle">Vous ne trouvez pas ce que vous cherchez ?</string>
     <string name="locale_bannerVolunteerDescription">Envoyez-moi un message !</string>
+    <string name="start_bannerWebTitle">Maintenant sur le web !</string>
+    <string name="start_bannerWebDescription">Jouez dans n'importe quel navigateur, sans installation</string>
     <string name="setup_title">Installation</string>
     <string name="setup_jokersLabel">Jokers</string>
     <string name="setup_jokersDescription">Pimentez un peu les choses.</string>
