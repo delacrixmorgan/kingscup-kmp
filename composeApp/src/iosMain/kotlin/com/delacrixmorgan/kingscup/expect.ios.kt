@@ -19,10 +19,18 @@ actual val platform: Platform by lazy { Platform.iOS }
 
 actual val environment: Environment by lazy { if (NSBundle.mainBundle.infoDictionary?.get("Configuration")?.toString() == "Debug") Environment.Debug else Environment.Release }
 
-actual val rateUsStoreLink: String by lazy { "https://github.com/delacrixmorgan/kingscup-kmp" }
+/** TODO: The number in the app's address in the App Store. The settings leave out "Rate us" until it is here. */
+private const val APP_STORE_ID = ""
+
+actual val rateUsStoreLink: String? by lazy {
+    APP_STORE_ID.takeIf { it.isNotEmpty() }?.let { "https://apps.apple.com/app/id$it?action=write-review" }
+}
+
+actual val canCountVisits: Boolean = false
 
 actual fun platformModule(): Module = module {
     single(named(LocalDataStore.Preferences.name)) { dataStore(LocalDataStore.Preferences.path) }
+    single(named(LocalDataStore.Game.name)) { dataStore(LocalDataStore.Game.path) }
 }
 
 @OptIn(ExperimentalForeignApi::class)

@@ -6,14 +6,18 @@ android-compileSdkMinor = "1"
 android-minSdk = "24"
 android-targetSdk = "37"
 
+androidx-appcompat = "1.8.0" # https://developer.android.com/jetpack/androidx/releases/appcompat
 androidx-lifecycle = "2.11.0"
 androidx-datastore-preference = "1.3.0" # https://developer.android.com/jetpack/androidx/releases/datastore
-androidx-navigation-compose = "2.10.0" # https://mvnrepository.com/artifact/org.jetbrains.androidx.navigation/navigation-compose-uikitarm64
+androidx-navigation3 = "1.2.0" # Listed with each release of compose-multiplatform
 androidx-navigationevent = "1.1.0" # https://mvnrepository.com/artifact/org.jetbrains.androidx.navigationevent/navigationevent-compose
 
 compose-multiplatform = "1.13.0" # https://github.com/JetBrains/compose-multiplatform/releases
 composeBoM = "2026.12.00" # https://developer.android.com/develop/ui/compose/bom/bom-mapping
-composables-core = "1.49.9"
+
+kotlinx-serialization = "1.13.0" # https://github.com/Kotlin/kotlinx.serialization/releases
+kotlinx-browser = "0.6.1" # https://github.com/Kotlin/kotlinx-browser/releases
+kotlinx-coroutines = "1.11.0" # https://github.com/Kotlin/kotlinx.coroutines/releases
 
 koinBoM = "4.2.2" # https://github.com/InsertKoinIO/koin/releases
 compottie = "2.4.0"
@@ -25,13 +29,22 @@ gitliveFirebase = "3.0.0" # https://github.com/GitLiveApp/firebase-kotlin-sdk/re
 google-services = "4.6.0" # https://developers.google.com/android/guides/releases
 firebase-crashlytics-plugin = "3.0.8" # https://firebase.google.com/support/release-notes/android
 
+benchmark = "1.5.0" # https://developer.android.com/jetpack/androidx/releases/benchmark
+androidx-test-junit = "1.3.0" # https://developer.android.com/jetpack/androidx/releases/test
+uiautomator = "2.4.1" # https://developer.android.com/jetpack/androidx/releases/test-uiautomator
+robolectric = "4.18.1" # https://github.com/robolectric/robolectric/releases
+
+npm-lato = "3.0.0" # https://www.npmjs.com/package/lato-font, which is Lato 2 with the letters of more languages
+npm-subsetFont = "2.10.0" # https://www.npmjs.com/package/subset-font
+
 [libraries]
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
 androidx-datastore-preference = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidx-datastore-preference" }
 androidx-lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
+androidx-lifecycle-viewmodel-navigation3 = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
-androidx-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "androidx-navigation-compose" }
+androidx-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "androidx-navigation3" }
 androidx-navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "androidx-navigationevent" }
-composables-core = { module = "com.composables:core", version.ref = "composables-core" }
 
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBoM" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
@@ -49,15 +62,28 @@ compottie = { module = "io.github.alexzhirkevich:compottie", version.ref = "comp
 confetti-kit = { module = "io.github.vinceglb:confettikit", version.ref = "confetti-kit" }
 material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
 material3-adaptive = { module = "org.jetbrains.compose.material3.adaptive:adaptive", version.ref = "material3-adaptive" }
-material3-adaptive-navigation-suite = { module = "org.jetbrains.compose.material3:material3-adaptive-navigation-suite", version.ref = "material3" }
 
 gitlive-firebase-analytics = { module = "dev.gitlive:firebase-analytics", version.ref = "gitliveFirebase" }
 gitlive-firebase-crashlytics = { module = "dev.gitlive:firebase-crashlytics", version.ref = "gitliveFirebase" }
 
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version.ref = "kotlinx-browser" }
+
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" } # Version from the compose-bom
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+
+androidx-benchmark-macro = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "benchmark" }
+androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-test-junit" }
+androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+android-test = { id = "com.android.test", version.ref = "agp" }
 android-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

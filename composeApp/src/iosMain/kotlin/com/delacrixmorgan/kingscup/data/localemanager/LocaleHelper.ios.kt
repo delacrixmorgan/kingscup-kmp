@@ -11,7 +11,9 @@ import platform.UIKit.UIApplicationOpenSettingsURLString
 
 @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
 actual class LocaleHelper {
-    // Not Available
+    actual val canSetLanguage: Boolean = false
+
+    // Not available
     actual fun setLanguage(languageCode: String) = Unit
 
     actual fun getSystemLanguage(): LocalePreference {
