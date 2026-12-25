@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.TestExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -5,7 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
-android {
+configure<TestExtension> {
     namespace = "com.delacrixmorgan.kingscup.macrobenchmark"
     compileSdk {
         version = release(libs.versions.android.compileSdk.get().toInt()) {

@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.ApplicationExtension
 import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
@@ -52,8 +53,8 @@ abstract class WriteWebVersion : DefaultTask() {
 }
 
 val writeWebVersion = tasks.register<WriteWebVersion>("writeWebVersion") {
-    versionCode = provider { android.defaultConfig.versionCode }
-    versionName = provider { android.defaultConfig.versionName }
+    versionCode = provider { project.the<ApplicationExtension>().defaultConfig.versionCode }
+    versionName = provider { project.the<ApplicationExtension>().defaultConfig.versionName }
     outputDirectory = layout.buildDirectory.dir("generated/webVersion")
 }
 
@@ -397,7 +398,7 @@ kotlin {
     }
 }
 
-android {
+configure<ApplicationExtension> {
     namespace = "com.delacrixmorgan.kingscup"
     compileSdk {
         version = release(libs.versions.android.compileSdk.get().toInt()) {
