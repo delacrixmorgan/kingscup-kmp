@@ -409,8 +409,8 @@ android {
         applicationId = "com.delacrixmorgan.kingscup"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 83
-        versionName = "2026.7"
+        versionCode = 84
+        versionName = "2026.8"
     }
     // Without this the build looks in src/main, and leaves the profiles out without a word.
     sourceSets.getByName("main").baselineProfiles.directories.add("src/androidMain/baselineProfiles")
