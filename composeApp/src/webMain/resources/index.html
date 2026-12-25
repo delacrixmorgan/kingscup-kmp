@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<!-- The page goes under the notch, and the game keeps clear of it by itself -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>King's Cup Online – Free Drinking Card Game (Ring of Fire)</title>
+<meta name="description" content="Play King's Cup, also known as Ring of Fire, free in your browser. Pull a card, follow the rule, and whoever pulls the last King drinks the cup. No sign-up, works offline.">
+<link rel="canonical" href="https://delacrixmorgan.github.io/kingscup-kmp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="King's Cup">
+<meta property="og:url" content="https://delacrixmorgan.github.io/kingscup-kmp/">
+<meta property="og:title" content="King's Cup - No Beverages Included!">
+<meta property="og:description" content="Pull a card, follow the rule. Whoever pulls the last King finishes the cup. Free, no sign-up, works offline.">
+<meta property="og:image" content="https://delacrixmorgan.github.io/kingscup-kmp/assets/icons/og-image.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="King's Cup logo, a golden crown on a red cup">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "King's Cup",
+  "alternateName": ["Ring of Fire", "Kings", "Circle of Death"],
+  "url": "https://delacrixmorgan.github.io/kingscup-kmp/",
+  "description": "The party drinking card game. Pull a card, follow the rule, and whoever pulls the last King drinks the cup.",
+  "image": "https://delacrixmorgan.github.io/kingscup-kmp/assets/icons/og-image.png",
+  "applicationCategory": "GameApplication",
+  "genre": "Party drinking game",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Delacrix Morgan", "url": "https://github.com/delacrixmorgan" },
+  "sameAs": ["https://play.google.com/store/apps/details?id=com.delacrixmorgan.kingscup"]
+}
+</script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="King's Cup">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<style>
+:root { color-scheme: light; --top: #FFFFFF; --bottom: #ECEFFE; --text: #0F1539; }
+:root[data-dark] { color-scheme: dark; --top: #0F1539; --bottom: #161D4D; --text: #FFFFFF; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--top); }
+#app { width: 100%; height: 100%; }
+/* Under the game, which is a picture that search engines can't read */
+#about { position: absolute; inset: 0; z-index: -1; overflow: hidden; padding: 24px; color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+#loading {
+  position: fixed; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  background: var(--top);
+  color: var(--text); font: 700 18px/1.4 system-ui, sans-serif; text-align: center;
+  transition: opacity .2s;
+}
+/* The same split as on the table, which takes its place */
+#loading::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--bottom); clip-path: polygon(0 58%, 100% 42%, 100% 100%, 0 100%);
+}
+#loading.ready { opacity: 0; pointer-events: none; }
+#loading svg { width: 96px; height: auto; }
+#loading p { margin: 0 24px; }
+#drink { animation: fill 2.4s cubic-bezier(.4, 0, .4, 1) infinite alternate; }
+@keyframes fill { from { transform: translateY(290px); } to { transform: translateY(70px); } }
+@media (prefers-reduced-motion: reduce) {
+  #drink { animation: none; transform: translateY(180px); }
+  #loading { transition: none; }
+}
+</style>
+<script>
+// Before anything shows, so the loading screen has the colours of the game. The game calls these two, see LoadingScreen.kt
+(function () {
+  var key = 'kingscup.theme', saved = '', dark = matchMedia('(prefers-color-scheme: dark)');
+  try { saved = localStorage.getItem(key) || ''; } catch (e) {}
+  function show() {
+    var isDark = saved ? saved === 'dark' : dark.matches;
+    document.documentElement.toggleAttribute('data-dark', isDark);
+    document.querySelector('meta[name=theme-color]').content = isDark ? '#0F1539' : '#FFFFFF';
+  }
+  dark.addEventListener('change', show);
+  show();
+  window.kingsCupTheme = function (theme) {
+    saved = theme;
+    try { theme ? localStorage.setItem(key, theme) : localStorage.removeItem(key); } catch (e) {}
+    show();
+  };
+  window.kingsCupIsReady = function () {
+    var loading = document.getElementById('loading');
+    if (!loading) return;
+    loading.classList.add('ready');
+    document.getElementById('about').inert = true; // A screen reader has the game from now on
+    if (window.kingsCupOffline) window.kingsCupOffline();
+    setTimeout(function () { loading.remove(); }, 300);
+  };
+  window.kingsCupFailed = function () {
+    var message = document.getElementById('message');
+    if (message) message.textContent = "King's Cup didn't load. Check your connection and open the page again.";
+  };
+})();
+</script>
+<script>
+// Makes the game work without a connection, see sw.js
+(function () {
+  // The first web version saved these. Nobody plays it any more once this page is open
+  try { ['kingscup.game.v1', 'kingscup.settings.v1'].forEach(function (key) { localStorage.removeItem(key); }); } catch (e) {}
+
+  var worker = navigator.serviceWorker;
+  if (!worker || !window.isSecureContext) return;
+  var isReady = false, isUpdating = false;
+
+  // It wasn't there yet when the page loaded these on a first visit
+  function shareFiles() {
+    if (!isReady || !worker.controller) return;
+    var loaded = performance.getEntriesByType('resource').map(function (it) { return it.name; });
+    worker.controller.postMessage({ loaded: loaded });
+  }
+
+  worker.addEventListener('controllerchange', function () {
+    if (isUpdating) location.reload(); else shareFiles();
+  });
+  // A new version that came in during the last visit. Only now, because it can't be mixed with the old one during a game
+  worker.getRegistration().then(function (registration) {
+    if (!registration || !registration.waiting || isReady) return;
+    isUpdating = true;
+    registration.waiting.postMessage('use-new-version');
+  }).catch(function () {});
+
+  // After the game is there, so it doesn't have to wait for this
+  window.kingsCupOffline = function () {
+    isReady = true;
+    worker.register('sw.js').catch(function () {});
+    shareFiles();
+  };
+})();
+</script>
+<script>
+// Safari 27.2, and every browser on an iPhone with iOS 27.2, shows an empty page without this. There a 0 or 1 gets lost on the way
+// from the game to Skia, which draws it: https://bugs.webkit.org/show_bug.cgi?id=329421. One more function in between avoids that.
+// Can go once hardly anyone has 27.2 any more. Must not be in strict mode
+(function () {
+  if (!/AppleWebKit/.test(navigator.userAgent) || /Chrome\//.test(navigator.userAgent) || !window.WebAssembly) return;
+  ['instantiate', 'instantiateStreaming'].forEach(function (name) {
+    var original = WebAssembly[name];
+    if (!original) return;
+    WebAssembly[name] = function (source, imports) {
+      var skia = imports && imports['./skiko.mjs'];
+      if (!skia) return original.apply(WebAssembly, arguments);
+      var wrapped = {};
+      Object.keys(skia).forEach(function (key) {
+        var value = skia[key];
+        wrapped[key] = typeof value === 'function' ? function () { return value.apply(this, arguments); } : value;
+      });
+      return original.call(WebAssembly, source, Object.assign({}, imports, { './skiko.mjs': wrapped }));
+    };
+  });
+})();
+</script>
+<script src="composeApp.js" defer onerror="kingsCupFailed()"></script>
+</head>
+<body>
+<div id="app"></div>
+<main id="about">
+  <h1>King's Cup</h1>
+  <p>King's Cup is a drinking game for parties, also known as Ring of Fire, Kings or Circle of Death. Play it free in your browser, on a phone in the middle of the table or on a big screen. Drinks are not included.</p>
+  <h2>How to play</h2>
+  <p>Sit around the table and take turns pulling a card. Every card has a rule: follow it, or make someone else drink. Whoever pulls a King sets a new rule and fills the King's Cup. Whoever pulls the last King finishes the cup.</p>
+  <p>You can change every rule and make your own decks. The game speaks 29 languages, works without a connection and needs no account.</p>
+</main>
+<div id="loading">
+  <svg viewBox="0 0 461 603" role="img" aria-label="King's Cup">
+    <defs><clipPath id="cup"><path d="M89 300Q230 274 372 300L302 603H159Z"/></clipPath></defs>
+    <path fill="#FCC70A" d="M0 50 76 103 62 150Q101 178 140 150L104 103 150 0 212 77 183 128Q230 162 278 128L249 77 311 0 357 103 321 150Q360 178 399 150L385 103 461 50 386 258Q230 228 75 258Z"/>
+    <path fill="#FCC70A" d="M77 268Q230 238 384 268L379 288Q230 260 82 288Z"/>
+    <path fill="#D24D43" d="M89 300Q230 274 372 300L302 603H159Z"/>
+    <g clip-path="url(#cup)"><path id="drink" fill="#FF8A5C" d="M60 300Q145 270 230 300T400 300V700H60Z"/></g>
+  </svg>
+  <p id="message" role="status"></p>
+  <noscript><p>King's Cup needs JavaScript. Turn it on in your browser to play.</p></noscript>
+</div>
+</body>
+</html>

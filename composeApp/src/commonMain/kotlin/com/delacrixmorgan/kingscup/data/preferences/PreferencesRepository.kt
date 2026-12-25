@@ -6,49 +6,21 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.delacrixmorgan.kingscup.data.preferences.model.LocalePreference
-import com.delacrixmorgan.kingscup.data.preferences.model.SkinPreference
 import com.delacrixmorgan.kingscup.data.preferences.model.ThemePreference
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
-import org.koin.core.component.KoinComponent
 
+/** The language isn't here, because the system keeps it. See LocaleHelper. */
 class PreferencesRepository(
     private val dataStore: DataStore<Preferences>
-) : KoinComponent {
+) {
     companion object {
-        private val KEY_LOCALE = stringPreferencesKey("GoqLZdFnasfFBnsgfQfm")
-        private const val LEGACY_KOREAN_CODE = "kr" // Saved by versions up to 2026.5
-        private val KEY_SKIN = stringPreferencesKey("BBiGXoLNpdXefpYqHRQq")
+        private val KEY_OLD_LANGUAGE = stringPreferencesKey("GoqLZdFnasfFBnsgfQfm")
+        private const val OLD_KOREAN_CODE = "kr" // Saved by versions up to 2026.5
         private val KEY_THEME = stringPreferencesKey("hzYuGtNdgwJTBrCPspAP")
         private val KEY_JOKER_ENABLED = booleanPreferencesKey("ffhrUNfmCXujeNiwVrPH")
-    }
-
-    var systemLocale: LocalePreference = LocalePreference.Default
-
-    val localeFlow: Flow<LocalePreference>
-        get() = dataStore.data
-            .onEach { preferences ->
-                if (!preferences.contains(KEY_LOCALE)) {
-                    dataStore.edit { it[KEY_LOCALE] = systemLocale.code }
-                }
-            }
-            .map { preferences ->
-                val code = preferences[KEY_LOCALE] ?: systemLocale.code
-                if (code == LEGACY_KOREAN_CODE) return@map LocalePreference.Korean
-                LocalePreference.entries.firstOrNull { it.code == code } ?: LocalePreference.Default
-            }
-
-    suspend fun saveLocale(value: LocalePreference) {
-        dataStore.edit { it[KEY_LOCALE] = value.code }
-    }
-
-    val skinFlow: Flow<SkinPreference>
-        get() = dataStore.data
-            .map { SkinPreference.valueOf(it[KEY_SKIN] ?: SkinPreference.Default.name) }
-
-    suspend fun saveSkin(value: SkinPreference) {
-        dataStore.edit { it[KEY_SKIN] = value.name }
+        private val KEY_COUNTS_VISITS = booleanPreferencesKey("counts_visits")
     }
 
     val themeFlow: Flow<ThemePreference>
@@ -61,13 +33,28 @@ class PreferencesRepository(
 
     val jokerEnabledFlow: Flow<Boolean>
         get() = dataStore.data
-            .map { it[KEY_JOKER_ENABLED] ?: false }
+            .map { it[KEY_JOKER_ENABLED] ?: true }
 
     suspend fun saveJokerEnabled(value: Boolean) {
         dataStore.edit { it[KEY_JOKER_ENABLED] = value }
     }
 
-    suspend fun clear() {
-        dataStore.edit { it.clear() }
+    /** Whether visits to the web version may be counted. Null as long as nobody answered. */
+    val countsVisitsFlow: Flow<Boolean?>
+        get() = dataStore.data
+            .map { it[KEY_COUNTS_VISITS] }
+
+    suspend fun saveCountsVisits(value: Boolean) {
+        dataStore.edit { it[KEY_COUNTS_VISITS] = value }
+    }
+
+    /** Versions up to 2026.6 kept the language here. Null when there is none, and after [forgetOldLanguage]. */
+    suspend fun oldLanguage(): LocalePreference? {
+        val code = dataStore.data.first()[KEY_OLD_LANGUAGE]
+        return if (code == OLD_KOREAN_CODE) LocalePreference.Korean else LocalePreference.entries.firstOrNull { it.code == code }
+    }
+
+    suspend fun forgetOldLanguage() {
+        dataStore.edit { it.remove(KEY_OLD_LANGUAGE) }
     }
 }

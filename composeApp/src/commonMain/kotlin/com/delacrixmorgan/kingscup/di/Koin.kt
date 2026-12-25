@@ -1,24 +1,26 @@
 package com.delacrixmorgan.kingscup.di
 
+import com.delacrixmorgan.kingscup.canCountVisits
 import com.delacrixmorgan.kingscup.core.local.LocalDataStore
-import com.delacrixmorgan.kingscup.data.card.CardRepository
+import com.delacrixmorgan.kingscup.data.deck.DeckRepository
+import com.delacrixmorgan.kingscup.data.game.GameRepository
 import com.delacrixmorgan.kingscup.data.preferences.PreferencesRepository
 import com.delacrixmorgan.kingscup.platformModule
-import com.delacrixmorgan.kingscup.ui.appinfo.AppInfoViewModel
-import com.delacrixmorgan.kingscup.ui.board.BoardViewModel
-import com.delacrixmorgan.kingscup.ui.card.CardViewModel
-import com.delacrixmorgan.kingscup.ui.loading.LoadingViewModel
-import com.delacrixmorgan.kingscup.ui.rules.RulesViewModel
-import com.delacrixmorgan.kingscup.ui.setup.SetupViewModel
-import com.delacrixmorgan.kingscup.ui.start.StartViewModel
+import com.delacrixmorgan.kingscup.ui.decks.DecksViewModel
+import com.delacrixmorgan.kingscup.ui.settings.SettingsViewModel
 import com.delacrixmorgan.kingscup.ui.styleguide.theme.ThemeViewModel
-import com.delacrixmorgan.kingscup.ui.support.SupportViewModel
-import com.delacrixmorgan.kingscup.usecase.BuildCardDeckUseCase
+import com.delacrixmorgan.kingscup.ui.table.TableViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.module
+
+/** Lives as long as the app, for work that has to finish after a screen is gone. */
+private const val APPLICATION_SCOPE = "ApplicationScope"
 
 fun initKoin(appDeclaration: KoinAppDeclaration = {}) =
     startKoin {
@@ -26,29 +28,20 @@ fun initKoin(appDeclaration: KoinAppDeclaration = {}) =
         modules(
             platformModule(),
             viewModelModule(),
-            useCaseModule(),
             repositoryModule(),
         )
     }
 
 fun viewModelModule() = module {
-    viewModel { StartViewModel(get()) }
-    viewModel { SupportViewModel() }
+    viewModel { TableViewModel(get(), get(), get()) }
+    viewModel { DecksViewModel(get(), get(), get(), get()) }
+    viewModel { SettingsViewModel(get(), get(), canCountVisits) }
     viewModel { ThemeViewModel(get()) }
-    viewModel { AppInfoViewModel() }
-
-    viewModel { SetupViewModel(get()) }
-    viewModel { LoadingViewModel(get()) }
-    viewModel { RulesViewModel() }
-    viewModel { BoardViewModel(get()) }
-    viewModel { CardViewModel(get()) }
-}
-
-fun useCaseModule() = module {
-    single<BuildCardDeckUseCase> { BuildCardDeckUseCase(get(), get()) }
 }
 
 fun repositoryModule() = module {
-    single<CardRepository> { CardRepository() }
     single<PreferencesRepository> { PreferencesRepository(get(qualifier = named(LocalDataStore.Preferences.name))) }
+    single<CoroutineScope>(named(APPLICATION_SCOPE)) { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
+    single<GameRepository> { GameRepository(get(named(LocalDataStore.Game.name)), get(named(APPLICATION_SCOPE))) }
+    single<DeckRepository> { DeckRepository(get(named(LocalDataStore.Game.name)), get(named(APPLICATION_SCOPE)), Dispatchers.Default) }
 }

@@ -18,16 +18,33 @@ Link to privacy policy of third party service providers used by the app
 
 *   [Google Play Services](https://www.google.com/policies/privacy/)
 *   [Firebase Analytics](https://firebase.google.com/policies/analytics)
+*   [Firebase Crashlytics](https://firebase.google.com/support/privacy)
+*   [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites)
+
+**The Web Version**
+
+You can also play King's Cup in a browser, at [delacrixmorgan.github.io/kingscup-kmp](https://delacrixmorgan.github.io/kingscup-kmp/). This part is only about that version.
+
+*   Your game, your decks and your settings are saved in your own browser. They are not sent to me.
+*   The first time you play, you are asked whether your visit may be counted. Until you say yes, nothing is sent to Google. If you say no or don't answer, it stays that way, and the game works the same.
+*   If you say yes, Google Analytics for Firebase counts your visits. It uses cookies and other storage in your browser to recognise the browser on your next visit. Google receives what a browser sends with every request, such as your IP address and the type of browser and device, together with the language of the game and the language of your browser. I use this to see how many people play and in which languages.
+*   It is not used for advertising. The names of your decks and the texts you write on cards are never sent.
+*   You can change your answer at any time with **Count my visits** in the settings of the game. Turning it off stops the counting and deletes those cookies from your browser.
+*   The website is hosted on GitHub Pages. GitHub receives the IP address of everyone who opens it, as described in the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 **Log Data**
 
 I want to inform you that whenever you use my Service, in a case of an error in the app I collect data and information (through third party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing my Service, the time and date of your use of the Service, and other statistics.
 
+The phone apps use Firebase Crashlytics, a service from Google, for this. When the app crashes, Crashlytics sends Google a report with what the app was doing at that moment, the type of device, the version of the operating system and of the app, and random IDs that belong to this installation of the app. I use these reports to find and fix crashes. The web version does not use Crashlytics.
+
 **Cookies**
 
 Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.
 
-This Service does not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+The web version only uses cookies after you agree to have your visits counted, as described under The Web Version. You can refuse them and still use all of it.
+
+The phone apps do not use these “cookies” explicitly. However, the app may use third party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
 
 **Service Providers**
 

@@ -3,216 +3,195 @@ package com.delacrixmorgan.kingscup.data.card.model
 import kingscup.composeapp.generated.resources.Res
 import kingscup.composeapp.generated.resources.rules_categoriesDescription
 import kingscup.composeapp.generated.resources.rules_categoriesEmoji
-import kingscup.composeapp.generated.resources.rules_categoriesInfo
 import kingscup.composeapp.generated.resources.rules_categoriesLabel
 import kingscup.composeapp.generated.resources.rules_chicksDescription
 import kingscup.composeapp.generated.resources.rules_chicksEmoji
-import kingscup.composeapp.generated.resources.rules_chicksInfo
 import kingscup.composeapp.generated.resources.rules_chicksLabel
 import kingscup.composeapp.generated.resources.rules_countdownDescription
 import kingscup.composeapp.generated.resources.rules_countdownEmoji
-import kingscup.composeapp.generated.resources.rules_countdownInfo
 import kingscup.composeapp.generated.resources.rules_countdownLabel
 import kingscup.composeapp.generated.resources.rules_dudesDescription
 import kingscup.composeapp.generated.resources.rules_dudesEmoji
-import kingscup.composeapp.generated.resources.rules_dudesInfo
 import kingscup.composeapp.generated.resources.rules_dudesLabel
+import kingscup.composeapp.generated.resources.rules_floorDescription
+import kingscup.composeapp.generated.resources.rules_floorEmoji
+import kingscup.composeapp.generated.resources.rules_floorLabel
 import kingscup.composeapp.generated.resources.rules_heavenDescription
 import kingscup.composeapp.generated.resources.rules_heavenEmoji
-import kingscup.composeapp.generated.resources.rules_heavenInfo
 import kingscup.composeapp.generated.resources.rules_heavenLabel
 import kingscup.composeapp.generated.resources.rules_kingDescription
 import kingscup.composeapp.generated.resources.rules_kingEmoji
-import kingscup.composeapp.generated.resources.rules_kingInfo
 import kingscup.composeapp.generated.resources.rules_kingLabel
+import kingscup.composeapp.generated.resources.rules_makeARuleDescription
+import kingscup.composeapp.generated.resources.rules_makeARuleEmoji
+import kingscup.composeapp.generated.resources.rules_makeARuleLabel
 import kingscup.composeapp.generated.resources.rules_mateDescription
 import kingscup.composeapp.generated.resources.rules_mateEmoji
-import kingscup.composeapp.generated.resources.rules_mateInfo
 import kingscup.composeapp.generated.resources.rules_mateLabel
 import kingscup.composeapp.generated.resources.rules_meDescription
 import kingscup.composeapp.generated.resources.rules_meEmoji
-import kingscup.composeapp.generated.resources.rules_meInfo
 import kingscup.composeapp.generated.resources.rules_meLabel
 import kingscup.composeapp.generated.resources.rules_neverHaveIEverDescription
 import kingscup.composeapp.generated.resources.rules_neverHaveIEverEmoji
-import kingscup.composeapp.generated.resources.rules_neverHaveIEverInfo
 import kingscup.composeapp.generated.resources.rules_neverHaveIEverLabel
 import kingscup.composeapp.generated.resources.rules_questionMasterDescription
 import kingscup.composeapp.generated.resources.rules_questionMasterEmoji
-import kingscup.composeapp.generated.resources.rules_questionMasterInfo
 import kingscup.composeapp.generated.resources.rules_questionMasterLabel
 import kingscup.composeapp.generated.resources.rules_rhymeDescription
 import kingscup.composeapp.generated.resources.rules_rhymeEmoji
-import kingscup.composeapp.generated.resources.rules_rhymeInfo
 import kingscup.composeapp.generated.resources.rules_rhymeLabel
 import kingscup.composeapp.generated.resources.rules_snakeEyesDescription
 import kingscup.composeapp.generated.resources.rules_snakeEyesEmoji
-import kingscup.composeapp.generated.resources.rules_snakeEyesInfo
 import kingscup.composeapp.generated.resources.rules_snakeEyesLabel
 import kingscup.composeapp.generated.resources.rules_swapCupsDescription
 import kingscup.composeapp.generated.resources.rules_swapCupsEmoji
-import kingscup.composeapp.generated.resources.rules_swapCupsInfo
 import kingscup.composeapp.generated.resources.rules_swapCupsLabel
 import kingscup.composeapp.generated.resources.rules_tellAJokeDescription
 import kingscup.composeapp.generated.resources.rules_tellAJokeEmoji
-import kingscup.composeapp.generated.resources.rules_tellAJokeInfo
 import kingscup.composeapp.generated.resources.rules_tellAJokeLabel
 import kingscup.composeapp.generated.resources.rules_thumbMasterDescription
 import kingscup.composeapp.generated.resources.rules_thumbMasterEmoji
-import kingscup.composeapp.generated.resources.rules_thumbMasterInfo
 import kingscup.composeapp.generated.resources.rules_thumbMasterLabel
 import kingscup.composeapp.generated.resources.rules_waterfallDescription
 import kingscup.composeapp.generated.resources.rules_waterfallEmoji
-import kingscup.composeapp.generated.resources.rules_waterfallInfo
 import kingscup.composeapp.generated.resources.rules_waterfallLabel
 import kingscup.composeapp.generated.resources.rules_youDescription
 import kingscup.composeapp.generated.resources.rules_youEmoji
-import kingscup.composeapp.generated.resources.rules_youInfo
 import kingscup.composeapp.generated.resources.rules_youLabel
-import org.jetbrains.compose.resources.StringResource
 
-sealed class Normal(
-    id: String,
-    emoji: StringResource,
-    label: StringResource,
-    description: StringResource,
-    info: StringResource
-) : Rule(id, emoji, label, description, info) {
+object Normal {
 
-    data object King : Rule(
-        id = King::class.simpleName.toString(),
+    data object King : BuiltInRule(
+        id = "King",
         emoji = Res.string.rules_kingEmoji,
         label = Res.string.rules_kingLabel,
-        description = Res.string.rules_kingDescription,
-        info = Res.string.rules_kingInfo
+        description = Res.string.rules_kingDescription
     )
 
-    data object QuestionMaster : Rule(
-        id = QuestionMaster::class.simpleName.toString(),
+    data object QuestionMaster : BuiltInRule(
+        id = "QuestionMaster",
         emoji = Res.string.rules_questionMasterEmoji,
         label = Res.string.rules_questionMasterLabel,
-        description = Res.string.rules_questionMasterDescription,
-        info = Res.string.rules_questionMasterInfo
+        description = Res.string.rules_questionMasterDescription
     )
 
-    data object NeverHaveIEver : Rule(
-        id = NeverHaveIEver::class.simpleName.toString(),
+    data object NeverHaveIEver : BuiltInRule(
+        id = "NeverHaveIEver",
         emoji = Res.string.rules_neverHaveIEverEmoji,
         label = Res.string.rules_neverHaveIEverLabel,
-        description = Res.string.rules_neverHaveIEverDescription,
-        info = Res.string.rules_neverHaveIEverInfo
+        description = Res.string.rules_neverHaveIEverDescription
     )
 
-    data object Categories : Rule(
-        id = Categories::class.simpleName.toString(),
+    data object Categories : BuiltInRule(
+        id = "Categories",
         emoji = Res.string.rules_categoriesEmoji,
         label = Res.string.rules_categoriesLabel,
-        description = Res.string.rules_categoriesDescription,
-        info = Res.string.rules_categoriesInfo
+        description = Res.string.rules_categoriesDescription
     )
 
-    data object SnakeEyes : Rule(
-        id = SnakeEyes::class.simpleName.toString(),
+    data object SnakeEyes : BuiltInRule(
+        id = "SnakeEyes",
         emoji = Res.string.rules_snakeEyesEmoji,
         label = Res.string.rules_snakeEyesLabel,
-        description = Res.string.rules_snakeEyesDescription,
-        info = Res.string.rules_snakeEyesInfo
+        description = Res.string.rules_snakeEyesDescription
     )
 
-    data object Mate : Rule(
-        id = Mate::class.simpleName.toString(),
+    data object Mate : BuiltInRule(
+        id = "Mate",
         emoji = Res.string.rules_mateEmoji,
         label = Res.string.rules_mateLabel,
-        description = Res.string.rules_mateDescription,
-        info = Res.string.rules_mateInfo
+        description = Res.string.rules_mateDescription
     )
 
-    data object Heaven : Rule(
-        id = Heaven::class.simpleName.toString(),
+    data object Heaven : BuiltInRule(
+        id = "Heaven",
         emoji = Res.string.rules_heavenEmoji,
         label = Res.string.rules_heavenLabel,
-        description = Res.string.rules_heavenDescription,
-        info = Res.string.rules_heavenInfo
+        description = Res.string.rules_heavenDescription
     )
 
-    data object Chicks : Rule(
-        id = Chicks::class.simpleName.toString(),
+    data object Chicks : BuiltInRule(
+        id = "Chicks",
         emoji = Res.string.rules_chicksEmoji,
         label = Res.string.rules_chicksLabel,
-        description = Res.string.rules_chicksDescription,
-        info = Res.string.rules_chicksInfo
+        description = Res.string.rules_chicksDescription
     )
 
-    data object Dudes : Rule(
-        id = Dudes::class.simpleName.toString(),
+    data object Dudes : BuiltInRule(
+        id = "Dudes",
         emoji = Res.string.rules_dudesEmoji,
         label = Res.string.rules_dudesLabel,
-        description = Res.string.rules_dudesDescription,
-        info = Res.string.rules_dudesInfo
+        description = Res.string.rules_dudesDescription
     )
 
-    data object ThumbMaster : Rule(
-        id = ThumbMaster::class.simpleName.toString(),
+    data object ThumbMaster : BuiltInRule(
+        id = "ThumbMaster",
         emoji = Res.string.rules_thumbMasterEmoji,
         label = Res.string.rules_thumbMasterLabel,
-        description = Res.string.rules_thumbMasterDescription,
-        info = Res.string.rules_thumbMasterInfo
+        description = Res.string.rules_thumbMasterDescription
     )
 
-    data object Me : Rule(
-        id = Me::class.simpleName.toString(),
+    data object Me : BuiltInRule(
+        id = "Me",
         emoji = Res.string.rules_meEmoji,
         label = Res.string.rules_meLabel,
-        description = Res.string.rules_meDescription,
-        info = Res.string.rules_meInfo
+        description = Res.string.rules_meDescription
     )
 
-    data object You : Rule(
-        id = You::class.simpleName.toString(),
+    data object You : BuiltInRule(
+        id = "You",
         emoji = Res.string.rules_youEmoji,
         label = Res.string.rules_youLabel,
-        description = Res.string.rules_youDescription,
-        info = Res.string.rules_youInfo
+        description = Res.string.rules_youDescription
     )
 
-    data object Waterfall : Rule(
-        id = Waterfall::class.simpleName.toString(),
+    data object Waterfall : BuiltInRule(
+        id = "Waterfall",
         emoji = Res.string.rules_waterfallEmoji,
         label = Res.string.rules_waterfallLabel,
-        description = Res.string.rules_waterfallDescription,
-        info = Res.string.rules_waterfallInfo
+        description = Res.string.rules_waterfallDescription
     )
 
     // Variants
-    data object Countdown : Rule(
-        id = Countdown::class.simpleName.toString(),
+    data object Floor : BuiltInRule(
+        id = "Floor",
+        emoji = Res.string.rules_floorEmoji,
+        label = Res.string.rules_floorLabel,
+        description = Res.string.rules_floorDescription
+    )
+
+    data object MakeARule : BuiltInRule(
+        id = "MakeARule",
+        emoji = Res.string.rules_makeARuleEmoji,
+        label = Res.string.rules_makeARuleLabel,
+        description = Res.string.rules_makeARuleDescription
+    )
+
+    data object Countdown : BuiltInRule(
+        id = "Countdown",
         emoji = Res.string.rules_countdownEmoji,
         label = Res.string.rules_countdownLabel,
-        description = Res.string.rules_countdownDescription,
-        info = Res.string.rules_countdownInfo
+        description = Res.string.rules_countdownDescription
     )
 
-    data object Rhyme : Rule(
-        id = Rhyme::class.simpleName.toString(),
+    data object Rhyme : BuiltInRule(
+        id = "Rhyme",
         emoji = Res.string.rules_rhymeEmoji,
         label = Res.string.rules_rhymeLabel,
-        description = Res.string.rules_rhymeDescription,
-        info = Res.string.rules_rhymeInfo
+        description = Res.string.rules_rhymeDescription
     )
 
-    data object SwapCups : Rule(
-        id = SwapCups::class.simpleName.toString(),
+    data object SwapCups : BuiltInRule(
+        id = "SwapCups",
         emoji = Res.string.rules_swapCupsEmoji,
         label = Res.string.rules_swapCupsLabel,
-        description = Res.string.rules_swapCupsDescription,
-        info = Res.string.rules_swapCupsInfo
+        description = Res.string.rules_swapCupsDescription
     )
 
-    data object TellAJoke : Rule(
-        id = TellAJoke::class.simpleName.toString(),
+    data object TellAJoke : BuiltInRule(
+        id = "TellAJoke",
         emoji = Res.string.rules_tellAJokeEmoji,
         label = Res.string.rules_tellAJokeLabel,
-        description = Res.string.rules_tellAJokeDescription,
-        info = Res.string.rules_tellAJokeInfo
+        description = Res.string.rules_tellAJokeDescription
     )
 }

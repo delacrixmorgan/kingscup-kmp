@@ -1,11 +1,7 @@
 package com.delacrixmorgan.kingscup.data.card.model
 
-data class Card(
-    val uuid: String,
-    val suit: SuitType,
-    val rank: RankType,
-    val rule: Rule
-) {
+/** What every card is made of. See GameCard for a card on the table. */
+object Card {
     enum class SuitType {
         Spade,
         Heart,

@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "King's Cup",
+  "short_name": "King's Cup",
+  "description": "The party drinking game. Pull a card, follow the rule, and whoever pulls the last King finishes the cup.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F1539",
+  "theme_color": "#0F1539",
+  "categories": ["games", "entertainment"],
+  "launch_handler": { "client_mode": "focus-existing" },
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "assets/screenshots/1_desktop.jpg", "sizes": "1440x900", "type": "image/jpeg", "form_factor": "wide", "label": "The cards around the King's Cup" },
+    { "src": "assets/screenshots/2_desktop_card.jpg", "sizes": "1440x900", "type": "image/jpeg", "form_factor": "wide", "label": "A pulled card and its rule" },
+    { "src": "assets/screenshots/3_mobile.jpg", "sizes": "585x1266", "type": "image/jpeg", "form_factor": "narrow", "label": "The cards around the King's Cup" },
+    { "src": "assets/screenshots/4_mobile_card.jpg", "sizes": "585x1266", "type": "image/jpeg", "form_factor": "narrow", "label": "A pulled card and its rule" }
+  ]
+}

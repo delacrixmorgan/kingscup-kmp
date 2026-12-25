@@ -1,0 +1,10 @@
+# The fonts that subset.mjs cuts down for the website. All of them have the Open Font License.
+# SHA-256, then where to download it. The build stops if a file is different from what it was when it was added.
+bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf
+63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf
+7ef36a2c3593758cdb622e1bdef4f84523e92fbc3ccc667438dd80ff54c2de88 https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanshebrew/NotoSansHebrew%5Bwdth%2Cwght%5D.ttf
+c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf
+194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252 https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf
+9608b94603a82d09a8038946f9775242f99e3b3459b7f1e4d5b335b578cd7ab3 https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanslao/NotoSansLao%5Bwdth%2Cwght%5D.ttf
+a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf
+5a1c559bb539583c8a1fd99d1c5b9491e5e14478c9cd2bd0970d5c3096cc9ef8 https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansthai/NotoSansThai%5Bwdth%2Cwght%5D.ttf
