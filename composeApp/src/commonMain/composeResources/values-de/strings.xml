@@ -158,7 +158,6 @@
     <string name="card_clubs">Kreuz</string>
     <string name="card_diamonds">Karo</string>
     <string name="card_buttonGameOver">Spiel vorbei</string>
-    <string name="card_buttonUndo">Diese Karte zurücklegen</string>
     <string name="card_buttonEdit">Diese Regel ändern</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Endgültiger Countdown</string>

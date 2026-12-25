@@ -132,7 +132,7 @@ All new code follows [Google's architecture recommendations](https://developer.a
 - Arrange the cards around the edge with the prototype's formula. It works for any size, so phase 7 reuses it.
 - Keep the camera and rounded corners clear from the start, since cards sit exactly where cameras are.
 - Table and card become one screen. The card grows out of the table, which today's separate Board and Card screens can't do.
-- Pull any card, tap the cup for a random one, tap a gap for the nearest card, undo from the card or the table, read a Joker again.
+- Pull any card, tap the cup for a random one, tap a gap for the nearest card, undo from the table, read a Joker again.
 - The card faces whoever pulled it, and again for the person opposite.
 - Back puts an open card away. On the table, back leaves the app with the game saved.
 - The app opens here. The old screens stay in the code until phase 6, out of reach.
@@ -161,6 +161,7 @@ All new code follows [Google's architecture recommendations](https://developer.a
 
 - The phone's status bar is hidden, because the cards and crowns sit where the clock and battery are.
 - The bottom cards stay clear of the navigation bar, also when that is only the line of gesture navigation.
+- An open card has a close button and no undo. Undo is only on the table. (Changed after the redesign: the card had undo first.)
 - The book button and the pencil are left out until phase 5, as they would open nothing.
 - After the fourth King there is a plain One More Game button, until phase 4 brings the real ending.
 

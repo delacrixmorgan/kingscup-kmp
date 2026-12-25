@@ -158,7 +158,6 @@
     <string name="card_clubs">ດອກຈິກ</string>
     <string name="card_diamonds">ເຂົ້າຫຼາມຕັດ</string>
     <string name="card_buttonGameOver">ເກມໂອເວີ</string>
-    <string name="card_buttonUndo">ເອົາໄພ້ໃບນີ້ຄືນ</string>
     <string name="card_buttonEdit">ປ່ຽນກົດນີ້</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">ນັບຖອຍຫຼັງສຸດທ້າຍ</string>

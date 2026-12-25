@@ -277,7 +277,9 @@ abstract class BuildWebsite @Inject constructor(private val files: FileSystemOpe
     private fun hashOf(content: ByteArray) = MessageDigest.getInstance("SHA-256").digest(content).joinToString("") { "%02x".format(it) }
 
     private companion object {
-        val pageFiles = setOf("index.html", "composeApp.js", "manifest.webmanifest", "assets/icons/favicon.svg", "assets/icons/icon-192.png")
+        val pageFiles = setOf(
+            "index.html", "composeApp.js", "shaders.json", "manifest.webmanifest", "assets/icons/favicon.svg", "assets/icons/icon-192.png",
+        )
 
         /** Only for others, such as app stores and search engines, or never asked for by the page. */
         val notInTheGame = setOf("sw.js", "sitemap.xml", "composeApp.js.LICENSE.txt", "assets/icons/og-image.png")

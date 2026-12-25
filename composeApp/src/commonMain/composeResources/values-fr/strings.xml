@@ -158,7 +158,6 @@
     <string name="card_clubs">trèfle</string>
     <string name="card_diamonds">carreau</string>
     <string name="card_buttonGameOver">Jeu terminé</string>
-    <string name="card_buttonUndo">Remettre cette carte</string>
     <string name="card_buttonEdit">Modifier cette règle</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Compte à rebours final</string>

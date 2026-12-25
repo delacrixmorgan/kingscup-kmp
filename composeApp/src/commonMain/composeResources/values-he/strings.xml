@@ -158,7 +158,6 @@
     <string name="card_clubs">תלתן</string>
     <string name="card_diamonds">יהלום</string>
     <string name="card_buttonGameOver">המשחק נגמר</string>
-    <string name="card_buttonUndo">החזרת הקלף הזה</string>
     <string name="card_buttonEdit">שינוי הכלל הזה</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">ספירה לאחור סופית</string>

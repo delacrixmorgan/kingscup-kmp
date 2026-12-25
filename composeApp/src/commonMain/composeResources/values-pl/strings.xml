@@ -158,7 +158,6 @@
     <string name="card_clubs">trefl</string>
     <string name="card_diamonds">karo</string>
     <string name="card_buttonGameOver">Koniec gry</string>
-    <string name="card_buttonUndo">Odłóż tę kartę z powrotem</string>
     <string name="card_buttonEdit">Zmień tę zasadę</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Ostateczne odliczanie</string>

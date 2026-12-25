@@ -158,7 +158,6 @@
     <string name="card_clubs">fiori</string>
     <string name="card_diamonds">quadri</string>
     <string name="card_buttonGameOver">Game Over</string>
-    <string name="card_buttonUndo">Rimetti a posto questa carta</string>
     <string name="card_buttonEdit">Modifica questa regola</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Conto alla rovescia finale</string>

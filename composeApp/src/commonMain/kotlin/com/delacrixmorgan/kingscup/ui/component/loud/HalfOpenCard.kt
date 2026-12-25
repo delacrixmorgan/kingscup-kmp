@@ -36,7 +36,7 @@ internal fun HalfOpenCardFace(
     screen: DpSize,
     insets: ScreenInsets,
     fold: Fold,
-    onUndo: (() -> Unit)?,
+    onClose: (() -> Unit)?,
     onEdit: (() -> Unit)?,
 ) {
     val standing = DpSize(screen.width, fold.top - insets.top)
@@ -54,7 +54,7 @@ internal fun HalfOpenCardFace(
         Box(Modifier.absoluteOffset(y = fold.bottom / scale).size(flat / scale)) {
             HalfOpenRule(rule, colors, width = flat.width / scale, height = flat.height / scale)
             val touchSize = maxOf(48.dp, 48.dp / scale)
-            if (onUndo != null) CardUndoButton(colors, onUndo, touchSize, Modifier.align(Alignment.BottomStart).padding(start = ButtonSide, bottom = ButtonBottom))
+            if (onClose != null) CardCloseButton(colors, onClose, touchSize, Modifier.align(Alignment.BottomStart).padding(start = ButtonSide, bottom = ButtonBottom))
             if (onEdit != null) CardEditButton(colors, onEdit, touchSize, Modifier.align(Alignment.BottomEnd).padding(end = ButtonSide, bottom = ButtonBottom))
         }
     }

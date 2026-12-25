@@ -158,7 +158,6 @@
     <string name="card_clubs">گشنیز</string>
     <string name="card_diamonds">خشت</string>
     <string name="card_buttonGameOver">بازی تمام شد</string>
-    <string name="card_buttonUndo">برگرداندن این کارت</string>
     <string name="card_buttonEdit">تغییر این قانون</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">شمارش معکوس نهایی</string>

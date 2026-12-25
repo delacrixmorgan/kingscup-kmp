@@ -158,7 +158,6 @@
     <string name="card_clubs">keriting</string>
     <string name="card_diamonds">wajik</string>
     <string name="card_buttonGameOver">Permainan Berakhir</string>
-    <string name="card_buttonUndo">Kembalikan kartu ini</string>
     <string name="card_buttonEdit">Ubah aturan ini</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Hitung Mundur Terakhir</string>

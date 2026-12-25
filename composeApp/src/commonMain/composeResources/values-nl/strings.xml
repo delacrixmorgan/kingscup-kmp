@@ -158,7 +158,6 @@
     <string name="card_clubs">klaveren</string>
     <string name="card_diamonds">ruiten</string>
     <string name="card_buttonGameOver">Spel voorbij</string>
-    <string name="card_buttonUndo">Deze kaart terugleggen</string>
     <string name="card_buttonEdit">Deze regel wijzigen</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Laatste aftelling</string>

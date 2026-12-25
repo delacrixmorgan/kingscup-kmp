@@ -40,7 +40,6 @@ internal fun FlyingLoudCard(
     insets: ScreenInsets,
     onArrived: (FlyingCard, CardMove) -> Unit,
     onPutAway: () -> Unit,
-    onUndo: () -> Unit,
     onEditCard: (GameCard) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -90,8 +89,9 @@ internal fun FlyingLoudCard(
                 facing = facing,
                 geometry = geometry,
                 insets = insets,
-                onUndo = onUndo,
-                onEditCard = { if (card.isOpen && card.isReadable) onEditCard(it) }, // Not while it flies away
+                // Not while it flies away
+                onClose = { if (card.isOpen && card.isReadable) onPutAway() },
+                onEditCard = { if (card.isOpen && card.isReadable) onEditCard(it) },
                 modifier = Modifier.graphicsLayer { alpha = if (card.turn < 0.5F) 1F else 0F },
             )
         }
@@ -105,7 +105,7 @@ private fun Face(
     facing: CardFacing,
     geometry: TableGeometry,
     insets: ScreenInsets,
-    onUndo: () -> Unit,
+    onClose: () -> Unit,
     onEditCard: (GameCard) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -123,7 +123,7 @@ private fun Face(
         cornerRadius = geometry.screenCornerRadius,
         insets = insets,
         fold = geometry.fold,
-        onUndo = if (card.position != null) onUndo else null,
+        onClose = onClose,
         onEdit = if (card.position != null && !card.isLastKing) ({ onEditCard(card.card) }) else null,
     )
 }

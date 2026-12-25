@@ -158,7 +158,6 @@
     <string name="card_clubs">Clubs</string>
     <string name="card_diamonds">Diamonds</string>
     <string name="card_buttonGameOver">Tapos na ang Laro</string>
-    <string name="card_buttonUndo">Ibalik ang card na ito</string>
     <string name="card_buttonEdit">Baguhin ang tuntunang ito</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Huling Pagbibilang</string>

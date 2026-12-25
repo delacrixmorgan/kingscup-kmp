@@ -158,7 +158,6 @@
     <string name="card_clubs">梅花</string>
     <string name="card_diamonds">方块</string>
     <string name="card_buttonGameOver">游戏结束</string>
-    <string name="card_buttonUndo">放回这张牌</string>
     <string name="card_buttonEdit">更改这条规则</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">最后倒计时</string>

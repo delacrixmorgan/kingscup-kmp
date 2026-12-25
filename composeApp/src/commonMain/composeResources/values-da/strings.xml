@@ -158,7 +158,6 @@
     <string name="card_clubs">klør</string>
     <string name="card_diamonds">ruder</string>
     <string name="card_buttonGameOver">Spil slut</string>
-    <string name="card_buttonUndo">Læg dette kort tilbage</string>
     <string name="card_buttonEdit">Ret denne regel</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Endelig nedtælling</string>

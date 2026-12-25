@@ -158,7 +158,6 @@
     <string name="card_clubs">クラブ</string>
     <string name="card_diamonds">ダイヤ</string>
     <string name="card_buttonGameOver">ゲームオーバー</string>
-    <string name="card_buttonUndo">このカードを戻す</string>
     <string name="card_buttonEdit">このルールを変更</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">ファイナルカウントダウン</string>

@@ -41,10 +41,11 @@ class TableBenchmark {
     }
 
     @Test
-    fun undo() = measureFrames {
+    fun undoingCards() = measureFrames {
         repeat(TURNS) {
             pullRandomCard()
-            undoOpenCard()
+            putAway()
+            undo()
         }
     }
 

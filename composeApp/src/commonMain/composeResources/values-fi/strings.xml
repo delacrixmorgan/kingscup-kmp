@@ -158,7 +158,6 @@
     <string name="card_clubs">risti</string>
     <string name="card_diamonds">ruutu</string>
     <string name="card_buttonGameOver">Peli päättyi</string>
-    <string name="card_buttonUndo">Palauta tämä kortti</string>
     <string name="card_buttonEdit">Muuta tätä sääntöä</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Loppulaskenta</string>

@@ -30,7 +30,6 @@ import com.delacrixmorgan.kingscup.data.game.GameRepository
 import com.delacrixmorgan.kingscup.data.preferences.model.LocalePreference
 import com.delacrixmorgan.kingscup.ui.settings.SettingsLinks
 import kingscup.composeapp.generated.resources.Res
-import kingscup.composeapp.generated.resources.card_buttonUndo
 import kingscup.composeapp.generated.resources.deck_applyDiscard
 import kingscup.composeapp.generated.resources.deck_applyTitle
 import kingscup.composeapp.generated.resources.deck_buttonApply
@@ -69,6 +68,7 @@ import kingscup.composeapp.generated.resources.styleGuide_themeColors
 import kingscup.composeapp.generated.resources.styleGuide_title
 import kingscup.composeapp.generated.resources.styleGuide_type
 import kingscup.composeapp.generated.resources.table_buttonRandomCard
+import kingscup.composeapp.generated.resources.table_buttonUndo
 import kingscup.composeapp.generated.resources.table_card
 import kingscup.composeapp.generated.resources.table_cardsLeft
 import kingscup.composeapp.generated.resources.table_kingsPulled
@@ -209,7 +209,7 @@ class EveryScreenTest {
             Res.string.settings_rateUsLabel to assertNotNull(SettingsLinks.RATE_US),
             Res.string.settings_privacyPolicyLabel to SettingsLinks.PRIVACY_POLICY,
         )
-        app.onNodeWithText(text(Res.string.settings_version, getVersionName())).performScrollTo()
+        app.onNodeWithText(text(Res.string.settings_version, "${getVersionName()} (${getVersionCode()})")).performScrollTo()
 
         openAppInfo()
         assertOpens(
@@ -374,11 +374,28 @@ class EveryScreenTest {
         app.onNodeWithContentDescription(text(Res.string.table_buttonRandomCard)).assertDoesNotExist()
         // The card opposite says the same, but only one of them is spoken
         app.onAllNodes(hasText(runBlocking { getString(game().openCard!!.classicRule.label) }.trim())).assertCountEquals(1)
-        app.onNodeWithContentDescription(text(Res.string.card_buttonUndo)).assertExists()
+        app.onNodeWithContentDescription(text(Res.string.deck_buttonClose)).assertExists()
 
         goBack()
         waitForTable(cardsLeft = 55)
         assertEquals(55, cardsOnTheTable())
+    }
+
+    @Test
+    fun anOpenCardCanOnlyBeClosedAndTheTableHasUndo() {
+        waitForTable()
+        tapButton(Res.string.table_buttonRandomCard)
+        app.waitUntil(TIMEOUT) { game().openCard != null }
+        app.waitForIdle()
+        app.onNodeWithContentDescription(text(Res.string.table_buttonUndo)).assertDoesNotExist()
+
+        tapButton(Res.string.deck_buttonClose)
+        waitForTable(cardsLeft = 55)
+        assertEquals(1, game().pulled.size)
+
+        tapButton(Res.string.table_buttonUndo)
+        waitForTable()
+        assertEquals(0, game().pulled.size)
     }
 
     private fun game() = assertNotNull(KoinPlatform.getKoin().get<GameRepository>().game.value)

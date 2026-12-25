@@ -176,7 +176,7 @@ private fun Table(
 
         motion.flying.forEach { card ->
             key(card) {
-                FlyingLoudCard(card, geometry, insets, motion::onArrived, onPutAway, onUndo, onEditCard)
+                FlyingLoudCard(card, geometry, insets, motion::onArrived, onPutAway, onEditCard)
             }
         }
         motion.confetti?.let { show -> key(show) { LoudConfetti(show, screen, motion::onConfettiLanded) } }

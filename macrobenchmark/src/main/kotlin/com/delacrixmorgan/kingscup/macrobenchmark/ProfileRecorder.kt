@@ -44,7 +44,8 @@ class ProfileRecorder {
             putAway()
         }
         pullRandomCard()
-        undoOpenCard()
+        putAway()
+        undo()
         openAndCloseDecks()
     }
 

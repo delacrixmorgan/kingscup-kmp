@@ -158,7 +158,6 @@
     <string name="card_clubs">클로버</string>
     <string name="card_diamonds">다이아몬드</string>
     <string name="card_buttonGameOver">게임 오버</string>
-    <string name="card_buttonUndo">이 카드 되돌리기</string>
     <string name="card_buttonEdit">이 규칙 바꾸기</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">파이널 카운트다운</string>

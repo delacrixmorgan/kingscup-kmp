@@ -158,7 +158,6 @@
     <string name="card_clubs">σπαθί</string>
     <string name="card_diamonds">καρό</string>
     <string name="card_buttonGameOver">Τέλος παιχνιδιού</string>
-    <string name="card_buttonUndo">Επιστροφή αυτού του χαρτιού</string>
     <string name="card_buttonEdit">Αλλαγή αυτού του κανόνα</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Τελική αντίστροφη μέτρηση</string>

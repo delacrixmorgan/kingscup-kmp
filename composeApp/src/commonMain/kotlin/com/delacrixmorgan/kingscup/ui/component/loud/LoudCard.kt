@@ -57,9 +57,9 @@ import com.delacrixmorgan.kingscup.ui.adaptive.Fold
 import com.delacrixmorgan.kingscup.ui.component.AnimatedEmoji
 import kingscup.composeapp.generated.resources.Res
 import kingscup.composeapp.generated.resources.card_buttonEdit
-import kingscup.composeapp.generated.resources.card_buttonUndo
+import kingscup.composeapp.generated.resources.deck_buttonClose
+import kingscup.composeapp.generated.resources.ic_close
 import kingscup.composeapp.generated.resources.ic_edit
-import kingscup.composeapp.generated.resources.ic_undo
 import kingscup.composeapp.generated.resources.table_cardsLeft
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.max
@@ -75,7 +75,7 @@ import kotlin.math.max
  * @param insets The parts of the screen with a camera, which the buttons stay clear of.
  * @param fold On a half-open phone, the number goes above it and the rule below. Everyone sees those the same way up, so
  * they are there once, and [facing] makes no difference.
- * @param onUndo Null when the card can't be put back.
+ * @param onClose Puts the card away. It stays pulled, because only the table has undo. Null when there is nothing to close.
  * @param onEdit Null when the rule can't be changed.
  */
 @Composable
@@ -91,7 +91,7 @@ fun LoudCard(
     cornerRadius: Dp = 44.dp,
     insets: ScreenInsets = ScreenInsets.None,
     fold: Fold? = null,
-    onUndo: (() -> Unit)? = null,
+    onClose: (() -> Unit)? = null,
     onEdit: (() -> Unit)? = null,
 ) {
     val colors = MaterialTheme.loudColors.forCard(card)
@@ -112,10 +112,10 @@ fun LoudCard(
                     else -> if (layout.isWide) 104.dp else 130.dp
                 }
                 CardEmoji(card, rule.emoji, emojiSize, isLastKing, Modifier.align(Alignment.Center))
-                CardButtons(colors, layout, facing, insets, onUndo, onEdit)
+                CardButtons(colors, layout, facing, insets, onClose, onEdit)
             }
         } else {
-            HalfOpenCardFace(card, rule, colors, isLastKing, screen, insets, fold, onUndo, onEdit)
+            HalfOpenCardFace(card, rule, colors, isLastKing, screen, insets, fold, onClose, onEdit)
         }
         SpokenEdge(cardsLeft = deckSize - pulled.size, kingsPulled)
     }
@@ -286,14 +286,14 @@ private fun BoxScope.CardButtons(
     layout: LoudCardLayout,
     facing: CardFacing,
     insets: ScreenInsets,
-    onUndo: (() -> Unit)?,
+    onClose: (() -> Unit)?,
     onEdit: (() -> Unit)?,
 ) {
     // Small screens scale the card down, but fingers stay the same size.
     val touchSize = maxOf(48.dp, 48.dp / layout.scale)
     fun margin(inset: Dp) = maxOf(43.dp, inset / layout.scale + 28.dp) - touchSize / 2
-    if (onUndo != null) {
-        CardUndoButton(colors, onUndo, touchSize, Modifier.align(Alignment.CenterStart).padding(start = margin(insets.leftOf(facing))))
+    if (onClose != null) {
+        CardCloseButton(colors, onClose, touchSize, Modifier.align(Alignment.CenterStart).padding(start = margin(insets.leftOf(facing))))
     }
     if (onEdit != null) {
         CardEditButton(colors, onEdit, touchSize, Modifier.align(Alignment.CenterEnd).padding(end = margin(insets.rightOf(facing))))
@@ -301,10 +301,10 @@ private fun BoxScope.CardButtons(
 }
 
 @Composable
-internal fun CardUndoButton(colors: CardColors, onClick: () -> Unit, touchSize: Dp, modifier: Modifier = Modifier) {
+internal fun CardCloseButton(colors: CardColors, onClick: () -> Unit, touchSize: Dp, modifier: Modifier = Modifier) {
     RoundIconButton(
-        icon = Res.drawable.ic_undo,
-        contentDescription = stringResource(Res.string.card_buttonUndo),
+        icon = Res.drawable.ic_close,
+        contentDescription = stringResource(Res.string.deck_buttonClose),
         containerColor = colors.button,
         contentColor = colors.content,
         onClick = onClick,

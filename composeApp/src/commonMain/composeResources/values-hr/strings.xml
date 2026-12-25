@@ -158,7 +158,6 @@
     <string name="card_clubs">tref</string>
     <string name="card_diamonds">karo</string>
     <string name="card_buttonGameOver">Kraj igre</string>
-    <string name="card_buttonUndo">Vrati ovu kartu</string>
     <string name="card_buttonEdit">Promijeni ovo pravilo</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Konačno odbrojavanje</string>

@@ -158,7 +158,6 @@
     <string name="card_clubs">sinek</string>
     <string name="card_diamonds">karo</string>
     <string name="card_buttonGameOver">Oyun bitti</string>
-    <string name="card_buttonUndo">Bu kartı geri koy</string>
     <string name="card_buttonEdit">Bu kuralı değiştir</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Son Geri Sayım</string>

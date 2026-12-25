@@ -48,7 +48,7 @@ class TableViewModel(
         if (jokerReadAgain.value != null) jokerReadAgain.value = null else updateGame { it.putAway() }
     }
 
-    /** Puts the last pulled card back on the table, whether it is still open or not. */
+    /** Puts the last pulled card back on the table. */
     fun undo() {
         jokerReadAgain.value = null
         updateGame { it.undo() }

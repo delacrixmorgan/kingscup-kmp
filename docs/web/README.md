@@ -24,6 +24,20 @@ The page keeps itself in the browser to work without a connection. After buildin
 
 This needs Chrome, or the path to a Chromium in `CHROME_BIN`.
 
+## Keep new cards smooth
+
+A browser compiles a shader when the game first draws with it, and the game stands still until that is done. The page therefore compiles them all while the game loads, from a list in `shaders.json`. After an update of Compose, or a change in what the cards look like, record that list again:
+
+```bash
+./gradlew :composeApp:buildWebsite
+```
+
+```bash
+node composeApp/webShaders/record.mjs
+```
+
+It plays four games in Chrome, which takes a minute. `CHROME_BIN` works here as well. An old list does no harm, but new cards get stuck for a moment while they open.
+
 ## Publish it
 
 **Actions → Deploy web to GitHub Pages → Run workflow**, on `main`. It runs the tests, builds the website and publishes it. Pushing to `main` does **not** publish anything.
@@ -55,5 +69,7 @@ Only https://delacrixmorgan.github.io counts, and only for people who said yes.
 | `composeApp/src/webMain/resources/index.html` | The page: loading screen, title and description, and the text for search engines |
 | `composeApp/src/webMain/resources/sw.js` | Keeps the game in the browser, so it plays without a connection |
 | `composeApp/src/webMain/resources/manifest.webmanifest` | Name, icons and pictures for installing it as an app |
+| `composeApp/src/webMain/resources/shaders.json` | The shaders that the page compiles while the game loads |
+| `composeApp/webShaders/` | Records `shaders.json` |
 | `composeApp/webFonts/` | Cuts the fonts down to the letters of each language |
 | `composeApp/build/website/` | The finished website, after `buildWebsite` |

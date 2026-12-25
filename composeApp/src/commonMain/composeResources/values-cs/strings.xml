@@ -158,7 +158,6 @@
     <string name="card_clubs">kříže</string>
     <string name="card_diamonds">káry</string>
     <string name="card_buttonGameOver">Konec hry</string>
-    <string name="card_buttonUndo">Vrátit tuto kartu</string>
     <string name="card_buttonEdit">Změnit toto pravidlo</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Konečné odpočítávání</string>

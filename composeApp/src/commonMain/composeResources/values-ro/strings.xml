@@ -158,7 +158,6 @@
     <string name="card_clubs">treflă</string>
     <string name="card_diamonds">caro</string>
     <string name="card_buttonGameOver">Joc încheiat</string>
-    <string name="card_buttonUndo">Pune înapoi această carte</string>
     <string name="card_buttonEdit">Schimbă această regulă</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Numărătoare inversă finală</string>

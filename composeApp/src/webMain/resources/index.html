@@ -159,6 +159,43 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-
   });
 })();
 </script>
+<script>
+// A browser compiles a shader when the game first draws with it, and the game stands still until that is done. The cards need more than
+// a hundred, so new ones got stuck while they opened. This compiles them next to each other while the game loads. The browser remembers
+// them, so the game gets them at once. The list is from webShaders/record.mjs, and the game also works without it
+(function () {
+  if (!window.fetch || !window.WebGL2RenderingContext) return;
+  fetch('shaders.json').then(function (response) { return response.ok ? response.json() : null; }).then(function (list) {
+    var gl = list && document.createElement('canvas').getContext('webgl2');
+    var parallel = gl && gl.getExtension('KHR_parallel_shader_compile');
+    if (!parallel) return; // The page would have to wait for them
+    function compile(type) {
+      return function (text) {
+        var shader = gl.createShader(type);
+        gl.shaderSource(shader, text);
+        gl.compileShader(shader);
+        return shader;
+      };
+    }
+    var vertex = list.vertex.map(compile(gl.VERTEX_SHADER)), fragment = list.fragment.map(compile(gl.FRAGMENT_SHADER));
+    var programs = list.programs.map(function (it) {
+      var program = gl.createProgram();
+      gl.attachShader(program, vertex[it[0]]);
+      gl.attachShader(program, fragment[it[1]]);
+      it[2].forEach(function (attribute) { gl.bindAttribLocation(program, attribute[0], attribute[1]); });
+      gl.linkProgram(program);
+      return program;
+    });
+    gl.flush();
+    (function freeWhenDone() {
+      var isDone = gl.isContextLost() || programs.every(function (it) { return gl.getProgramParameter(it, parallel.COMPLETION_STATUS_KHR); });
+      if (!isDone) return setTimeout(freeWhenDone, 200);
+      var context = gl.getExtension('WEBGL_lose_context');
+      if (context) context.loseContext();
+    })();
+  }).catch(function () {});
+})();
+</script>
 <script src="composeApp.js" defer onerror="kingsCupFailed()"></script>
 </head>
 <body>

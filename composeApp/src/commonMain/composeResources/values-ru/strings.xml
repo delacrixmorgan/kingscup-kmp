@@ -158,7 +158,6 @@
     <string name="card_clubs">треф</string>
     <string name="card_diamonds">бубен</string>
     <string name="card_buttonGameOver">Игра закончена</string>
-    <string name="card_buttonUndo">Вернуть эту карту</string>
     <string name="card_buttonEdit">Изменить это правило</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Финальный обратный отсчет</string>

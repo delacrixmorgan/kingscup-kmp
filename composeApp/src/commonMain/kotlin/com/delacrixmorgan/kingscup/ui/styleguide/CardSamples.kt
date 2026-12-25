@@ -69,7 +69,7 @@ internal fun FacingChips(facing: CardFacing, onSelect: (CardFacing) -> Unit) {
 @Composable
 internal fun SampleCardTile(sample: SampleCard, facing: CardFacing, onOpen: () -> Unit) {
     Titled(sample.title) {
-        PhoneSized(Modifier.clickable(onClickLabel = "Open full screen", onClick = onOpen)) { SampleLoudCard(sample, facing) }
+        PhoneSized(Modifier.clickable(onClickLabel = "Open full screen", onClick = onOpen)) { SampleLoudCard(sample, facing, onClose = {}) }
     }
 }
 
@@ -85,12 +85,12 @@ internal fun CardBackTile() {
 @Composable
 internal fun SampleCardDialog(sample: SampleCard, facing: CardFacing, onClose: () -> Unit) {
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        SampleLoudCard(sample, facing, Modifier.fillMaxSize().clickable(onClickLabel = "Close", onClick = onClose))
+        SampleLoudCard(sample, facing, onClose, Modifier.fillMaxSize().clickable(onClickLabel = "Close", onClick = onClose))
     }
 }
 
 @Composable
-private fun SampleLoudCard(sample: SampleCard, facing: CardFacing, modifier: Modifier = Modifier) {
+private fun SampleLoudCard(sample: SampleCard, facing: CardFacing, onClose: () -> Unit, modifier: Modifier = Modifier) {
     val rule = sample.card.classicRule
     LoudCard(
         card = sample.card,
@@ -101,7 +101,7 @@ private fun SampleLoudCard(sample: SampleCard, facing: CardFacing, modifier: Mod
         modifier = modifier,
         facing = facing,
         isLastKing = sample.isLastKing,
-        onUndo = {},
+        onClose = onClose,
         onEdit = if (sample.isLastKing) null else ({}),
     )
 }

@@ -158,7 +158,6 @@
     <string name="card_clubs">paus</string>
     <string name="card_diamonds">ouros</string>
     <string name="card_buttonGameOver">Game Over</string>
-    <string name="card_buttonUndo">Devolver esta carta</string>
     <string name="card_buttonEdit">Mudar esta regra</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Contagem regressiva final</string>

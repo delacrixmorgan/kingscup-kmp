@@ -158,7 +158,6 @@
     <string name="card_clubs">treff</string>
     <string name="card_diamonds">káró</string>
     <string name="card_buttonGameOver">Játék vége</string>
-    <string name="card_buttonUndo">Kártya visszatétele</string>
     <string name="card_buttonEdit">Szabály módosítása</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Végső visszaszámlálás</string>

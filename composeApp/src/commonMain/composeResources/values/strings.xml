@@ -158,7 +158,6 @@
     <string name="card_clubs">Clubs</string>
     <string name="card_diamonds">Diamonds</string>
     <string name="card_buttonGameOver">Game Over</string>
-    <string name="card_buttonUndo">Put this card back</string>
     <string name="card_buttonEdit">Change this rule</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Final Countdown</string>

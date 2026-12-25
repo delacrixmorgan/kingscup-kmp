@@ -158,7 +158,6 @@
     <string name="card_clubs">chuồn</string>
     <string name="card_diamonds">rô</string>
     <string name="card_buttonGameOver">Trò chơi kết thúc</string>
-    <string name="card_buttonUndo">Trả lại lá bài này</string>
     <string name="card_buttonEdit">Đổi luật này</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">Đếm ngược cuối cùng</string>

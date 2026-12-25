@@ -158,7 +158,6 @@
     <string name="card_clubs">ดอกจิก</string>
     <string name="card_diamonds">ข้าวหลามตัด</string>
     <string name="card_buttonGameOver">เกมโอเวอร์</string>
-    <string name="card_buttonUndo">คืนไพ่ใบนี้</string>
     <string name="card_buttonEdit">เปลี่ยนกฎนี้</string>
     <string name="rules_countdownEmoji">⏰</string>
     <string name="rules_countdownLabel">นับถอยหลังครั้งสุดท้าย</string>
