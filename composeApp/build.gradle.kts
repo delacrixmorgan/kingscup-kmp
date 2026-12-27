@@ -410,8 +410,8 @@ configure<ApplicationExtension> {
         applicationId = "com.delacrixmorgan.kingscup"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 84
-        versionName = "2026.8"
+        versionCode = 85
+        versionName = "2026.9"
     }
     // Without this the build looks in src/main, and leaves the profiles out without a word.
     sourceSets.getByName("main").baselineProfiles.directories.add("src/androidMain/baselineProfiles")
