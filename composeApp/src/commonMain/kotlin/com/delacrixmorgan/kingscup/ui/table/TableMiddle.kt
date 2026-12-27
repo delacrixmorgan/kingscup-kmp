@@ -246,6 +246,7 @@ internal fun BoxScope.ForBothSides(content: @Composable BoxScope.(isUpsideDown: 
  */
 @Composable
 internal fun ScaledInside(bounds: DpRect, scale: Float, size: DpSize, content: @Composable () -> Unit) {
+    if (!(scale > 0F)) return // No space left, and fitting text at a scale of 0 never ends
     val density = LocalDensity.current
     Box(
         Modifier.absoluteOffset(bounds.left, bounds.top).size(bounds.width, bounds.height),

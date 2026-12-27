@@ -60,6 +60,18 @@ class TableLayoutTest {
     }
 
     @Test
+    fun withoutSpaceSizesAreStillNumbers() {
+        listOf(0 to 0, 0 to 740, 360 to 0, 1 to 1, 6 to 6, -10 to -10, -24 to 300).forEach { (width, height) ->
+            val layout = layout(width, height)
+            assertTrue(layout.cardSize.width > 0.dp && layout.cardSize.height > 0.dp, "${layout.cardSize} on $width × $height")
+            layout.slots.forEach { slot ->
+                val numbers = listOf(slot.center.x.value, slot.center.y.value, slot.degrees)
+                assertTrue(numbers.all { it.isFinite() }, "$slot on $width × $height")
+            }
+        }
+    }
+
+    @Test
     fun cardsStayInsideTheRoundCornersOfThePhone() {
         val layout = layout(402, 874)
         val radius = 62F // iPhone 17

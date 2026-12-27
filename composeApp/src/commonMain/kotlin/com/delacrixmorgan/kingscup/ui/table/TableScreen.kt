@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.delacrixmorgan.kingscup.data.deck.Deck
 import com.delacrixmorgan.kingscup.data.game.Game
@@ -116,6 +117,8 @@ private fun Table(
     val screenCornerRadius = rememberScreenCornerRadius()
     BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = AbsoluteAlignment.TopLeft) {
         val screen = DpSize(maxWidth, maxHeight)
+        // Android can measure a window before it has a size. There is nothing to see then, and all sizes here are shares of it.
+        if (screen.width <= 0.dp || screen.height <= 0.dp) return@BoxWithConstraints
         val cardCount = state.game.cards.size
         val geometry = remember(screen, insets, screenCornerRadius, cardCount, fold) {
             TableGeometry.of(screen, insets, screenCornerRadius, cardCount, fold)

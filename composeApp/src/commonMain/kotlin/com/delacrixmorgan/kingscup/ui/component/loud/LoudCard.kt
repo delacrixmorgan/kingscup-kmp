@@ -291,7 +291,7 @@ private fun BoxScope.CardButtons(
 ) {
     // Small screens scale the card down, but fingers stay the same size.
     val touchSize = maxOf(48.dp, 48.dp / layout.scale)
-    fun margin(inset: Dp) = maxOf(43.dp, inset / layout.scale + 28.dp) - touchSize / 2
+    fun margin(inset: Dp) = (maxOf(43.dp, inset / layout.scale + 28.dp) - touchSize / 2).coerceAtLeast(0.dp)
     if (onClose != null) {
         CardCloseButton(colors, onClose, touchSize, Modifier.align(Alignment.CenterStart).padding(start = margin(insets.leftOf(facing))))
     }

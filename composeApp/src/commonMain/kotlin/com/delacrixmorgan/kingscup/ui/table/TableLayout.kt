@@ -85,10 +85,13 @@ internal class TableLayout private constructor(
         private val InnerMargin = 12.dp
         private val TapMargin = 8.dp
 
+        /** With less space than this, for example none at all, cards would get a size below 0 or one that isn't a number. */
+        private val MinSize = 12.dp
+
         /** @param tapsFrom Taps above this are not for the cards. */
         fun of(bounds: DpRect, cardCount: Int, tapsFrom: Dp = 0.dp): TableLayout {
-            val width = bounds.width.value
-            val height = bounds.height.value
+            val width = maxOf(bounds.width, MinSize).value
+            val height = maxOf(bounds.height, MinSize).value
             val ratio = (maxOf(width, height) / minOf(width, height)).coerceIn(1.42F, 2.06F)
 
             // Bigger cards make the path shorter, which makes the cards smaller, so this closes in on the right size.
