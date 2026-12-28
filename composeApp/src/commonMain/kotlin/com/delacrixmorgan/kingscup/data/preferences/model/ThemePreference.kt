@@ -6,6 +6,7 @@ enum class ThemePreference {
     Dark;
 
     companion object {
-        val Default = System
+        /** For anyone who never chose a theme. The page of the web version has the same one, see index.html. */
+        val Default = Dark
     }
 }

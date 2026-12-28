@@ -53,9 +53,9 @@ class SettingsViewModelTest {
     fun theChosenThemeIsStillThereAfterARestart() = runTest {
         val settings = Settings(this)
         assertEquals(ThemePreference.Default, settings.state.theme)
-        settings.viewModel.setTheme(ThemePreference.Dark)
-        assertEquals(ThemePreference.Dark, settings.state.theme)
-        assertEquals(ThemePreference.Dark, Settings(this).state.theme)
+        settings.viewModel.setTheme(ThemePreference.Light)
+        assertEquals(ThemePreference.Light, settings.state.theme)
+        assertEquals(ThemePreference.Light, Settings(this).state.theme)
     }
 
     @Test
@@ -100,13 +100,13 @@ class SettingsViewModelTest {
     fun aThemeThatCannotBeSavedIsReportedUntilTheNextTry() = runTest {
         val settings = Settings(this)
         preferencesStore.isFull = true
-        settings.viewModel.setTheme(ThemePreference.Dark)
+        settings.viewModel.setTheme(ThemePreference.Light)
         assertTrue(settings.state.hasSaveFailed)
         assertEquals(ThemePreference.Default, settings.state.theme)
 
         preferencesStore.isFull = false
-        settings.viewModel.setTheme(ThemePreference.Dark)
+        settings.viewModel.setTheme(ThemePreference.Light)
         assertFalse(settings.state.hasSaveFailed)
-        assertEquals(ThemePreference.Dark, settings.state.theme)
+        assertEquals(ThemePreference.Light, settings.state.theme)
     }
 }

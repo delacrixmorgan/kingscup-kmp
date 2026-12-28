@@ -43,15 +43,18 @@ class MainActivity : AppCompatActivity(), KoinComponent {
         window.hideStatusBar() // The clock and the battery would lie over the crowns in the corners
         lifecycleScope.launch { restoreOldLanguage(this@MainActivity, preferencesRepository) }
         setContent {
-            val theme = remember { mutableStateOf(ThemePreference.Default) }
+            val theme = remember { mutableStateOf<ThemePreference?>(null) }
 
-            AppTheme(theme.value) {
-                // Each screen pads itself with WindowInsets.safeDrawing (system bars and display cutouts),
-                // so backgrounds still draw edge to edge.
-                Surface(color = MaterialTheme.colorScheme.background) { App() }
+            // Not before the theme is known, so the game never starts in the wrong colours
+            theme.value?.let {
+                AppTheme(it) {
+                    // Each screen pads itself with WindowInsets.safeDrawing (system bars and display cutouts),
+                    // so backgrounds still draw edge to edge.
+                    Surface(color = MaterialTheme.colorScheme.background) { App() }
+                }
             }
             val isDark = when (theme.value) {
-                ThemePreference.System -> isSystemInDarkTheme()
+                null, ThemePreference.System -> isSystemInDarkTheme()
                 ThemePreference.Light -> false
                 ThemePreference.Dark -> true
             }

@@ -54,7 +54,7 @@ internal fun hideLoadingScreen(): Unit = js("window.kingsCupIsReady()")
 /** Colours the page around the game, and the loading screen of the next visit. */
 internal fun describeTheme(theme: ThemePreference): Unit = setPageTheme(
     when (theme) {
-        ThemePreference.System -> ""
+        ThemePreference.System -> "system"
         ThemePreference.Light -> "light"
         ThemePreference.Dark -> "dark"
     }

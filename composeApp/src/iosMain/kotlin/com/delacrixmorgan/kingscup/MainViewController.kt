@@ -20,12 +20,15 @@ fun MainViewController() = ComposeUIViewController(
     configure = { onFocusBehavior = OnFocusBehavior.DoNothing } // The screens make room for the keyboard themselves
 ) {
     val preferencesRepository = KoinHelper.get<PreferencesRepository>()
-    val theme = remember { mutableStateOf(ThemePreference.Default) }
+    val theme = remember { mutableStateOf<ThemePreference?>(null) }
 
-    AppTheme(theme.value) {
-        // Each screen pads itself with WindowInsets.safeDrawing (system bars and display cutouts),
-        // so backgrounds still draw edge to edge.
-        Surface(color = MaterialTheme.colorScheme.background) { App() }
+    // Not before the theme is known, so the game never starts in the wrong colours
+    theme.value?.let {
+        AppTheme(it) {
+            // Each screen pads itself with WindowInsets.safeDrawing (system bars and display cutouts),
+            // so backgrounds still draw edge to edge.
+            Surface(color = MaterialTheme.colorScheme.background) { App() }
+        }
     }
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(LocalLifecycleOwner.current) {

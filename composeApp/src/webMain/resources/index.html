@@ -75,9 +75,9 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-
 // Before anything shows, so the loading screen has the colours of the game. The game calls these two, see LoadingScreen.kt
 (function () {
   var key = 'kingscup.theme', saved = '', dark = matchMedia('(prefers-color-scheme: dark)');
-  try { saved = localStorage.getItem(key) || ''; } catch (e) {}
+  try { saved = localStorage.getItem(key) || ''; } catch (e) {} // Empty when nobody chose a theme, which is dark
   function show() {
-    var isDark = saved ? saved === 'dark' : dark.matches;
+    var isDark = saved === 'system' ? dark.matches : saved !== 'light';
     document.documentElement.toggleAttribute('data-dark', isDark);
     document.querySelector('meta[name=theme-color]').content = isDark ? '#0F1539' : '#FFFFFF';
   }
@@ -85,7 +85,7 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-
   show();
   window.kingsCupTheme = function (theme) {
     saved = theme;
-    try { theme ? localStorage.setItem(key, theme) : localStorage.removeItem(key); } catch (e) {}
+    try { localStorage.setItem(key, theme); } catch (e) {}
     show();
   };
   window.kingsCupIsReady = function () {

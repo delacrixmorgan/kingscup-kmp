@@ -22,9 +22,9 @@ class BrowserDataStoreTest {
 
     @Test
     fun savesWhereItStaysAfterTheTabIsClosed() = runTest {
-        PreferencesRepository(createDataStore(name)).saveTheme(ThemePreference.Dark)
+        PreferencesRepository(createDataStore(name)).saveTheme(ThemePreference.Light)
         assertNotNull(localStorage.getItem(name))
-        assertEquals(ThemePreference.Dark, PreferencesRepository(createDataStore(name)).themeFlow.first())
+        assertEquals(ThemePreference.Light, PreferencesRepository(createDataStore(name)).themeFlow.first())
     }
 
     @Test
@@ -32,8 +32,8 @@ class BrowserDataStoreTest {
         localStorage.setItem(name, "This is not a preferences file")
         val repository = PreferencesRepository(createDataStore(name))
         assertTrue(repository.jokerEnabledFlow.first())
-        repository.saveTheme(ThemePreference.Dark)
-        assertEquals(ThemePreference.Dark, repository.themeFlow.first())
+        repository.saveTheme(ThemePreference.Light)
+        assertEquals(ThemePreference.Light, repository.themeFlow.first())
     }
 
     /** The app expects an [IOException], and the browser throws something of its own. */
@@ -41,7 +41,7 @@ class BrowserDataStoreTest {
     fun fullStorageCountsAsASaveThatFailed() = runTest {
         val repository = PreferencesRepository(createDataStore(name))
         fillLocalStorage()
-        assertFailsWith<IOException> { repository.saveTheme(ThemePreference.Dark) }
+        assertFailsWith<IOException> { repository.saveTheme(ThemePreference.Light) }
         assertEquals(ThemePreference.Default, repository.themeFlow.first())
     }
 

@@ -22,8 +22,8 @@ class PhoneDataStoreTest {
         try {
             val repository = PreferencesRepository(createDataStore { path.toString() })
             assertTrue(repository.jokerEnabledFlow.first())
-            repository.saveTheme(ThemePreference.Dark)
-            assertEquals(ThemePreference.Dark, repository.themeFlow.first())
+            repository.saveTheme(ThemePreference.Light)
+            assertEquals(ThemePreference.Light, repository.themeFlow.first())
         } finally {
             FileSystem.SYSTEM.delete(path)
         }
