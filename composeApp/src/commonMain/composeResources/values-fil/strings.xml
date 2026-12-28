@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Magsimula ng bagong laro?</string>
     <string name="settings_newGameConfirmDescription">Matatapos ang kasalukuyang laro at hindi mo na ito maibabalik.</string>
     <string name="settings_newGameCancel">Ituloy ang laro</string>
+    <string name="settings_shuffleLabel">Balasahin ang mga card</string>
+    <string name="settings_shuffleDescription">Parehong mga card, bagong ayos</string>
+    <string name="settings_shuffleConfirmTitle">Balasahin ang mga card?</string>
+    <string name="settings_shuffleConfirmDescription">Pareho pa rin ang mga card, pero bago ang ayos.</string>
+    <string name="settings_shuffleCancel">Panatilihin ang ayos</string>
     <string name="table_buttonNewGame">Isa Pang Laro</string>
     <string name="table_gameOver">Inumin Mo Na!</string>
     <string name="table_pullAnyCard">Bumunot ng card</string>

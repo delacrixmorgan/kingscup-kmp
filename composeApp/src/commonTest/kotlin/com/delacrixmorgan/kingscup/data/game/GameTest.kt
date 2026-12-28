@@ -41,6 +41,22 @@ class GameTest {
     }
 
     @Test
+    fun shufflingKeepsTheSameCardsAndJokers() {
+        val shuffled = game.shuffled(Random(2))
+        assertNotEquals(game.cards, shuffled.cards)
+        assertEquals(game.cards.toSet(), shuffled.cards.toSet())
+        assertEquals(56, shuffled.cards.size)
+        assertFalse(shuffled.isStarted)
+    }
+
+    @Test
+    fun aGameThatHasStartedIsNotShuffled() {
+        val started = game.pullAndPutAway(0)
+        assertEquals(started, started.shuffled())
+        assertEquals(game.pullKings(4), game.pullKings(4).shuffled())
+    }
+
+    @Test
     fun pullingOpensTheCardAndCountsItStraightAway() {
         val pulled = game.pull(7)
         assertEquals(game.cards[7], pulled.openCard)

@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Új játékot indítasz?</string>
     <string name="settings_newGameConfirmDescription">Ezzel véget ér a mostani játék, és nem tudod visszahozni.</string>
     <string name="settings_newGameCancel">Játék folytatása</string>
+    <string name="settings_shuffleLabel">Kártyák megkeverése</string>
+    <string name="settings_shuffleDescription">Ugyanazok a kártyák, új sorrendben</string>
+    <string name="settings_shuffleConfirmTitle">Megkevered a kártyákat?</string>
+    <string name="settings_shuffleConfirmDescription">A kártyák ugyanazok maradnak, csak új sorrendben.</string>
+    <string name="settings_shuffleCancel">Maradjon ez a sorrend</string>
     <string name="table_buttonNewGame">Még egy játék</string>
     <string name="table_gameOver">Idd meg!</string>
     <string name="table_pullAnyCard">Húzz egy kártyát</string>

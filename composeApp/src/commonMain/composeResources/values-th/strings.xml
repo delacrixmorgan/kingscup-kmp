@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">เริ่มเกมใหม่ไหม</string>
     <string name="settings_newGameConfirmDescription">เกมที่เล่นอยู่จะจบลง และเรียกคืนไม่ได้</string>
     <string name="settings_newGameCancel">เล่นต่อ</string>
+    <string name="settings_shuffleLabel">สับไพ่</string>
+    <string name="settings_shuffleDescription">ไพ่ชุดเดิม ลำดับใหม่</string>
+    <string name="settings_shuffleConfirmTitle">สับไพ่ไหม</string>
+    <string name="settings_shuffleConfirmDescription">ไพ่ยังเป็นชุดเดิม เปลี่ยนแค่ลำดับ</string>
+    <string name="settings_shuffleCancel">ใช้ลำดับนี้ต่อ</string>
     <string name="table_buttonNewGame">อีกเกม</string>
     <string name="table_gameOver">ดื่มเลย!</string>
     <string name="table_pullAnyCard">จั่วไพ่ใบไหนก็ได้</string>

@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Neues Spiel starten?</string>
     <string name="settings_newGameConfirmDescription">Damit endet das laufende Spiel, und du kannst es nicht zurückholen.</string>
     <string name="settings_newGameCancel">Weiterspielen</string>
+    <string name="settings_shuffleLabel">Karten mischen</string>
+    <string name="settings_shuffleDescription">Gleiche Karten, neue Reihenfolge</string>
+    <string name="settings_shuffleConfirmTitle">Karten mischen?</string>
+    <string name="settings_shuffleConfirmDescription">Die Karten bleiben gleich, nur die Reihenfolge ist neu.</string>
+    <string name="settings_shuffleCancel">Reihenfolge behalten</string>
     <string name="table_buttonNewGame">Noch ein Spiel</string>
     <string name="table_gameOver">Prost!</string>
     <string name="table_pullAnyCard">Zieh eine Karte</string>

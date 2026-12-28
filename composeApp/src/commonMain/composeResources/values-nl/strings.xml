@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Nieuw spel starten?</string>
     <string name="settings_newGameConfirmDescription">Het huidige spel stopt dan en je kunt het niet terughalen.</string>
     <string name="settings_newGameCancel">Verder spelen</string>
+    <string name="settings_shuffleLabel">Kaarten schudden</string>
+    <string name="settings_shuffleDescription">Dezelfde kaarten, nieuwe volgorde</string>
+    <string name="settings_shuffleConfirmTitle">Kaarten schudden?</string>
+    <string name="settings_shuffleConfirmDescription">Je houdt dezelfde kaarten, in een nieuwe volgorde.</string>
+    <string name="settings_shuffleCancel">Deze volgorde houden</string>
     <string name="table_buttonNewGame">Nog een spel</string>
     <string name="table_gameOver">Drink het op!</string>
     <string name="table_pullAnyCard">Trek een kaart</string>

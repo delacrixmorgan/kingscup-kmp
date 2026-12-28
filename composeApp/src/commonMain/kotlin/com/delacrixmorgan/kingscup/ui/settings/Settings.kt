@@ -64,6 +64,7 @@ internal fun SettingsRoot(
     onBack: () -> Unit,
     onClose: () -> Unit,
     onStartNewGame: () -> Unit,
+    onShuffleCards: () -> Unit,
     onOpenLanguages: () -> Unit,
     onOpenStyleGuide: () -> Unit,
 ) {
@@ -78,6 +79,7 @@ internal fun SettingsRoot(
             onBack = onBack,
             onClose = onClose,
             onStartNewGame = onStartNewGame,
+            onShuffleCards = onShuffleCards,
             onChangeLanguage = { if (localeHelper.canSetLanguage) onOpenLanguages() else localeHelper.openAppSettings() },
             onSetTheme = viewModel::setTheme,
             onSetCountsVisits = viewModel::setCountsVisits,
@@ -97,6 +99,7 @@ internal fun Settings(
     onBack: () -> Unit,
     onClose: () -> Unit,
     onStartNewGame: () -> Unit,
+    onShuffleCards: () -> Unit,
     onChangeLanguage: () -> Unit,
     onSetTheme: (ThemePreference) -> Unit,
     onSetCountsVisits: (Boolean) -> Unit,
@@ -106,9 +109,14 @@ internal fun Settings(
     val colors = MaterialTheme.loudColors
     var isStartingAgain by remember { mutableStateOf(false) } // Keeps the banner in place while the sheet goes away
     var isConfirmingNewGame by rememberSaveable { mutableStateOf(false) }
+    var isConfirmingShuffle by rememberSaveable { mutableStateOf(false) }
     var isAppInfoOpen by rememberSaveable { mutableStateOf(false) }
     val preferences: @Composable () -> Unit = {
-        if (uiState.isGameInProgress || isStartingAgain) NewGameBanner(onClick = { isConfirmingNewGame = true })
+        if (uiState.isGameInProgress || isStartingAgain) {
+            NewGameBanner(onClick = { isConfirmingNewGame = true })
+        } else if (uiState.isDeckNew) {
+            ShuffleBanner(onClick = { isConfirmingShuffle = true })
+        }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = stringResource(Res.string.settings_themeLabel),
@@ -196,6 +204,15 @@ internal fun Settings(
             },
         )
     }
+    if (isConfirmingShuffle) {
+        ShuffleDialog(
+            onKeepOrder = { isConfirmingShuffle = false },
+            onShuffle = {
+                isConfirmingShuffle = false
+                onShuffleCards()
+            },
+        )
+    }
     if (isAppInfoOpen) {
         AppInfoSheet(
             onClose = { isAppInfoOpen = false },
@@ -221,6 +238,7 @@ private fun Preview() {
                 onBack = {},
                 onClose = {},
                 onStartNewGame = {},
+                onShuffleCards = {},
                 onChangeLanguage = {},
                 onSetTheme = {},
                 onSetCountsVisits = {},

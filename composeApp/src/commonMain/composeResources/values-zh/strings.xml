@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">开始新游戏？</string>
     <string name="settings_newGameConfirmDescription">当前的游戏会结束，而且无法恢复。</string>
     <string name="settings_newGameCancel">继续玩</string>
+    <string name="settings_shuffleLabel">洗牌</string>
+    <string name="settings_shuffleDescription">同样的牌，新的顺序</string>
+    <string name="settings_shuffleConfirmTitle">要洗牌吗？</string>
+    <string name="settings_shuffleConfirmDescription">牌不变，只是顺序会变。</string>
+    <string name="settings_shuffleCancel">保持当前顺序</string>
     <string name="table_buttonNewGame">再来一场</string>
     <string name="table_gameOver">一人灌给它完!</string>
     <string name="table_pullAnyCard">随便抽一张</string>

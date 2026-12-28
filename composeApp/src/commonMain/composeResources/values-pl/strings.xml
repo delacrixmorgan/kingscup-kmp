@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Zacząć nową grę?</string>
     <string name="settings_newGameConfirmDescription">To zakończy obecną grę i nie będzie można jej odzyskać.</string>
     <string name="settings_newGameCancel">Graj dalej</string>
+    <string name="settings_shuffleLabel">Potasuj karty</string>
+    <string name="settings_shuffleDescription">Te same karty, nowa kolejność</string>
+    <string name="settings_shuffleConfirmTitle">Potasować karty?</string>
+    <string name="settings_shuffleConfirmDescription">Karty zostaną te same, tylko w nowej kolejności.</string>
+    <string name="settings_shuffleCancel">Zostaw tę kolejność</string>
     <string name="table_buttonNewGame">Jeszcze jedna gra</string>
     <string name="table_gameOver">Wypij to!</string>
     <string name="table_pullAnyCard">Wyciągnij kartę</string>

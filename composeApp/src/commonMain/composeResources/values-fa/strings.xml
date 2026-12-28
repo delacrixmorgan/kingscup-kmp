@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">بازی جدید شروع شود؟</string>
     <string name="settings_newGameConfirmDescription">بازی فعلی تمام می‌شود و نمی‌توانید آن را برگردانید.</string>
     <string name="settings_newGameCancel">ادامهٔ بازی</string>
+    <string name="settings_shuffleLabel">بُر زدن کارت‌ها</string>
+    <string name="settings_shuffleDescription">همان کارت‌ها، با ترتیب جدید</string>
+    <string name="settings_shuffleConfirmTitle">کارت‌ها بُر بخورند؟</string>
+    <string name="settings_shuffleConfirmDescription">کارت‌ها همان می‌مانند، فقط ترتیبشان عوض می‌شود.</string>
+    <string name="settings_shuffleCancel">حفظ همین ترتیب</string>
     <string name="table_buttonNewGame">یک بازی دیگر</string>
     <string name="table_gameOver">بنوش!</string>
     <string name="table_pullAnyCard">یک کارت بکشید</string>

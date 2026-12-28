@@ -36,7 +36,7 @@ All work happens on one `redesign` branch, so `main` can still ship fixes to tod
 - Changing the rules, the deck or the Jokers switch during a game needs a new game. Apply changes asks first: start a new game, or discard the changes.
 - Text people type themselves stays as typed. Everything else follows the app's language.
 - The last King's message can't be edited.
-- Restarting lives in Settings, as Start new game. It asks first.
+- Restarting lives in Settings, as Start new game. It asks first. Before the first card is pulled, Shuffle the cards is in its place, which keeps the same cards and asks first too.
 - On iPhone the language row opens iPhone Settings, because iOS doesn't let an app switch its own language.
 - Android and iOS are released together. The web version stays as it is.
 
@@ -257,7 +257,7 @@ All new code follows [Google's architecture recommendations](https://developer.a
 
 **Goal:** everything from the old screens has a new home, and the old ones are gone.
 
-- Settings, in this order: Start new game (only during a game, and asks first), theme, Select language, web version, App Info with the version, Send Feedback, Rate Us, Privacy Policy. App Info opens a bottom sheet with the developer, source code and style guide.
+- Settings, in this order: Start new game (only during a game, and asks first) or Shuffle the cards (only before the first card, and asks first), theme, Select language, web version, App Info with the version, Send Feedback, Rate Us, Privacy Policy. App Info opens a bottom sheet with the developer, source code and style guide.
 - Language list with your translators credited.
 - Remove Start, Setup, Loading, Rules, Board, Card, Support and App Info, along with their unused text and components.
 - Move the few screens that are left to Navigation 3, after checking that its iOS version is stable.

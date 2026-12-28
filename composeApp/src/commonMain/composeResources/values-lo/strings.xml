@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">ເລີ່ມເກມໃໝ່ບໍ?</string>
     <string name="settings_newGameConfirmDescription">ເກມທີ່ກຳລັງຫຼິ້ນຢູ່ຈະຈົບລົງ ແລະ ເອົາຄືນບໍ່ໄດ້.</string>
     <string name="settings_newGameCancel">ຫຼິ້ນຕໍ່</string>
+    <string name="settings_shuffleLabel">ສັບໄພ້</string>
+    <string name="settings_shuffleDescription">ໄພ້ຊຸດເດີມ, ລຳດັບໃໝ່</string>
+    <string name="settings_shuffleConfirmTitle">ສັບໄພ້ບໍ?</string>
+    <string name="settings_shuffleConfirmDescription">ໄພ້ຍັງເປັນຊຸດເດີມ, ມີແຕ່ລຳດັບທີ່ປ່ຽນ.</string>
+    <string name="settings_shuffleCancel">ຮັກສາລຳດັບນີ້</string>
     <string name="table_buttonNewGame">ອີກເກມ</string>
     <string name="table_gameOver">ດື່ມມັນ!</string>
     <string name="table_pullAnyCard">ຈົກໄພ້ໃບໃດກໍໄດ້</string>

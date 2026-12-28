@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Începi un joc nou?</string>
     <string name="settings_newGameConfirmDescription">Jocul în curs se va încheia și nu îl vei putea recupera.</string>
     <string name="settings_newGameCancel">Continuă jocul</string>
+    <string name="settings_shuffleLabel">Amestecă cărțile</string>
+    <string name="settings_shuffleDescription">Aceleași cărți, altă ordine</string>
+    <string name="settings_shuffleConfirmTitle">Amesteci cărțile?</string>
+    <string name="settings_shuffleConfirmDescription">Cărțile rămân aceleași, doar ordinea se schimbă.</string>
+    <string name="settings_shuffleCancel">Păstrează ordinea</string>
     <string name="table_buttonNewGame">Încă un joc</string>
     <string name="table_gameOver">Bea-l!</string>
     <string name="table_pullAnyCard">Trage o carte</string>

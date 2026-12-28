@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">להתחיל משחק חדש?</string>
     <string name="settings_newGameConfirmDescription">המשחק הנוכחי יסתיים, ולא תוכלו להחזיר אותו.</string>
     <string name="settings_newGameCancel">להמשיך לשחק</string>
+    <string name="settings_shuffleLabel">ערבוב הקלפים</string>
+    <string name="settings_shuffleDescription">אותם קלפים, סדר חדש</string>
+    <string name="settings_shuffleConfirmTitle">לערבב את הקלפים?</string>
+    <string name="settings_shuffleConfirmDescription">הקלפים נשארים אותם קלפים, רק בסדר חדש.</string>
+    <string name="settings_shuffleCancel">להשאיר את הסדר הזה</string>
     <string name="table_buttonNewGame">עוד משחק אחד</string>
     <string name="table_gameOver">שתה את זה!</string>
     <string name="table_pullAnyCard">שלפו קלף</string>

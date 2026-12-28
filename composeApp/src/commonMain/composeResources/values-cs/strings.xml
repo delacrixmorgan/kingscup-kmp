@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Začít novou hru?</string>
     <string name="settings_newGameConfirmDescription">Tím skončí současná hra a nepůjde ji vrátit.</string>
     <string name="settings_newGameCancel">Hrát dál</string>
+    <string name="settings_shuffleLabel">Zamíchat karty</string>
+    <string name="settings_shuffleDescription">Stejné karty, nové pořadí</string>
+    <string name="settings_shuffleConfirmTitle">Zamíchat karty?</string>
+    <string name="settings_shuffleConfirmDescription">Karty zůstanou stejné, jen v novém pořadí.</string>
+    <string name="settings_shuffleCancel">Nechat toto pořadí</string>
     <string name="table_buttonNewGame">Ještě jedna hra</string>
     <string name="table_gameOver">Vypij to!</string>
     <string name="table_pullAnyCard">Vytáhni si kartu</string>

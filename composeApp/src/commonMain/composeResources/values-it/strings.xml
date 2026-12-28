@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Iniziare una nuova partita?</string>
     <string name="settings_newGameConfirmDescription">La partita in corso finirà e non potrai recuperarla.</string>
     <string name="settings_newGameCancel">Continua a giocare</string>
+    <string name="settings_shuffleLabel">Mescola le carte</string>
+    <string name="settings_shuffleDescription">Stesse carte, nuovo ordine</string>
+    <string name="settings_shuffleConfirmTitle">Mescolare le carte?</string>
+    <string name="settings_shuffleConfirmDescription">Le carte restano le stesse, in un nuovo ordine.</string>
+    <string name="settings_shuffleCancel">Mantieni quest'ordine</string>
     <string name="table_buttonNewGame">Un'altra partita</string>
     <string name="table_gameOver">Bevilo tutto d'un fiato!</string>
     <string name="table_pullAnyCard">Pesca una carta</string>

@@ -113,7 +113,7 @@ class TempShotsTest(private val shape: String, private val w: Int, private val h
                                 else -> null
                             }
                             DecksScreen(DecksUiState(sheet, decks = if (screen == "own") Deck.builtIn + Deck("mine", "My rules") else Deck.builtIn, selectedDeck = when (screen) { "apply" -> Deck.RingOfFire; "own" -> Deck("mine", "My rules"); else -> Deck.Classic }, deckInPlayId = if (screen == "own") "mine" else Deck.Classic.id, hasChanges = screen == "apply" || screen == "ask", isAskingAboutChanges = screen == "ask"), {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {},
-                                settings = { Settings(SettingsUiState(theme, true), LocalePreference.English, false, it, {}, {}, {}, {}, {}, {}, {}, {}) },
+                                settings = { Settings(SettingsUiState(theme, true), LocalePreference.English, false, it, {}, {}, {}, {}, {}, {}, {}, {}, {}) },
                                 languages = { Languages(LocalePreference.English, it, {}, {}, {}, {}) },
                                 fold = fold)
                         }

@@ -72,9 +72,27 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun shufflingIsOnlyOfferedBeforeTheFirstCard() = runTest {
+        val settings = Settings(this)
+        assertFalse(settings.state.isDeckNew) // Not loaded yet
+
+        settings.games.load(jokersEnabled = true)
+        assertTrue(settings.state.isDeckNew)
+        settings.games.update { it.pull(0) }
+        assertFalse(settings.state.isDeckNew)
+        settings.games.update { it.undo() }
+        assertTrue(settings.state.isDeckNew)
+
+        settings.games.update { game -> game.copy(pulled = game.cards.indices.filter { game.cards[it].isKing }) }
+        assertFalse(settings.state.isDeckNew)
+        assertFalse(settings.state.isGameInProgress)
+    }
+
+    @Test
     fun theGameIsKnownFromTheStart() = runTest {
         val games = GameRepository(gameStore, externalScope)
         games.load(jokersEnabled = true)
+        assertTrue(SettingsViewModel(games, PreferencesRepository(preferencesStore), canCountVisits = false).uiState.value.isDeckNew)
         games.update { it.pull(0) }
         runCurrent()
         assertTrue(SettingsViewModel(games, PreferencesRepository(preferencesStore), canCountVisits = false).uiState.value.isGameInProgress)

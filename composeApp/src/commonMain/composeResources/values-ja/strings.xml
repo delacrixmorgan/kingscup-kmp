@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">新しいゲームを始めますか？</string>
     <string name="settings_newGameConfirmDescription">今のゲームは終わり、元には戻せません。</string>
     <string name="settings_newGameCancel">ゲームを続ける</string>
+    <string name="settings_shuffleLabel">カードを切る</string>
+    <string name="settings_shuffleDescription">同じカードを新しい順番に</string>
+    <string name="settings_shuffleConfirmTitle">カードを切りますか？</string>
+    <string name="settings_shuffleConfirmDescription">カードはそのままで、順番だけが変わります。</string>
+    <string name="settings_shuffleCancel">この順番のまま</string>
     <string name="table_buttonNewGame">もう1ゲーム</string>
     <string name="table_gameOver">飲み干せ！</string>
     <string name="table_pullAnyCard">カードを引いて</string>

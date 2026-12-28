@@ -55,6 +55,9 @@ data class Game(
         return if (isStarted || hasJokers == enabled) this else deal(enabled, random)
     }
 
+    /** The same cards in another order, so also the same Jokers. Only before the first card is pulled. */
+    fun shuffled(random: Random = Random): Game = if (isStarted) this else copy(cards = cards.shuffled(random))
+
     /** False for a save that can be read but isn't a game that could have been played. */
     internal val isValid: Boolean
         get() {

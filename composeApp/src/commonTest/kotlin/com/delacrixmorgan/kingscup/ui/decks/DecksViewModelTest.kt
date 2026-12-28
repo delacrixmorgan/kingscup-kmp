@@ -27,6 +27,8 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -441,6 +443,20 @@ class DecksViewModelTest {
         assertNull(sheets.state.sheet)
         assertEquals(Deck.Classic, sheets.savedDeck())
         assertEquals(56, sheets.games.game.value?.cardsLeft)
+    }
+
+    @Test
+    fun shufflingKeepsTheCardsAndGoesToTheTable() = runTest {
+        val sheets = Sheets(this)
+        sheets.games.load(jokersEnabled = true)
+        val before = assertNotNull(sheets.games.game.value).cards
+        sheets.viewModel.openSettings()
+        sheets.viewModel.shuffleCards()
+        assertNull(sheets.state.sheet)
+
+        val after = assertNotNull(sheets.games.game.value).cards
+        assertNotEquals(before, after)
+        assertEquals(before.toSet(), after.toSet())
     }
 
     /** With a deck of their own, and its name open above the cards. */

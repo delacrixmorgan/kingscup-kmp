@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Почати нову гру?</string>
     <string name="settings_newGameConfirmDescription">Поточна гра закінчиться, і повернути її не вийде.</string>
     <string name="settings_newGameCancel">Грати далі</string>
+    <string name="settings_shuffleLabel">Перетасувати карти</string>
+    <string name="settings_shuffleDescription">Ті самі карти, новий порядок</string>
+    <string name="settings_shuffleConfirmTitle">Перетасувати карти?</string>
+    <string name="settings_shuffleConfirmDescription">Карти залишаться ті самі, зміниться лише порядок.</string>
+    <string name="settings_shuffleCancel">Залишити цей порядок</string>
     <string name="table_buttonNewGame">Ще одна гра</string>
     <string name="table_gameOver">Випий це!</string>
     <string name="table_pullAnyCard">Тягніть карту</string>

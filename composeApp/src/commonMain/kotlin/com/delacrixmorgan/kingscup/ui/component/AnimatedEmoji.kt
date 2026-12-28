@@ -20,8 +20,8 @@ import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import io.github.alexzhirkevich.compottie.rememberLottiePainter
 import kingscup.composeapp.generated.resources.Res
 
-/** The emoji that have an animation, in the order in which people choose from them. */
-val animatedEmoji: List<String> get() = lottieFiles.keys.toList()
+/** The emoji that people choose from for a card, in this order. All of them have an animation. */
+val animatedEmoji: List<String> get() = lottieFiles.keys.filterNot { it in notForCards }
 
 private val lottieFiles = mapOf(
     "\uD83C\uDF1F" to "glowing_star", // 🌟
@@ -54,7 +54,11 @@ private val lottieFiles = mapOf(
     "\uD83D\uDC0D" to "snake", // 🐍
     "\uD83E\uDD96" to "t_rex", // 🦖
     "\u2623\uFE0F" to "biohazard", // ☣️
+    "\uD83E\uDEE3" to "peeking_eye", // 🫣, ends a frame earlier than the original, which has nothing in its last one
 )
+
+/** Only for messages of the app itself. */
+private val notForCards = setOf("\uD83E\uDEE3") // 🫣
 
 /** To rest on a complete picture. The others are complete a little past the middle, where some of them have only just appeared. */
 private val completeAtTheStart = setOf("ocean", "palm_down", "biohazard")

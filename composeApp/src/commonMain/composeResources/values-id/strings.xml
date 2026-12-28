@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Mulai permainan baru?</string>
     <string name="settings_newGameConfirmDescription">Permainan ini akan berakhir dan tidak bisa dikembalikan.</string>
     <string name="settings_newGameCancel">Lanjut main</string>
+    <string name="settings_shuffleLabel">Kocok kartu</string>
+    <string name="settings_shuffleDescription">Kartu yang sama, urutan baru</string>
+    <string name="settings_shuffleConfirmTitle">Kocok kartunya?</string>
+    <string name="settings_shuffleConfirmDescription">Kartunya tetap sama, hanya urutannya yang baru.</string>
+    <string name="settings_shuffleCancel">Biarkan urutan ini</string>
     <string name="table_buttonNewGame">Satu Permainan Lagi</string>
     <string name="table_gameOver">Minumlah sampai habis!</string>
     <string name="table_pullAnyCard">Ambil satu kartu</string>

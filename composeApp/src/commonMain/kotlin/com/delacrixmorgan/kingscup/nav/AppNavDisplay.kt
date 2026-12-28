@@ -49,6 +49,7 @@ private fun TableWithSheets(onOpenStyleGuide: () -> Unit) {
                 onBack = decksViewModel::goBack,
                 onClose = decksViewModel::close,
                 onStartNewGame = decksViewModel::startNewGame,
+                onShuffleCards = decksViewModel::shuffleCards,
                 onOpenLanguages = decksViewModel::openLanguages,
                 onOpenStyleGuide = onOpenStyleGuide,
             )

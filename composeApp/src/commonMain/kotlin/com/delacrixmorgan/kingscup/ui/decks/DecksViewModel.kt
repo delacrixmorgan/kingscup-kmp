@@ -153,6 +153,14 @@ class DecksViewModel(
         }
     }
 
+    /** For a game that hasn't started. Goes to the table, where the cards are dealt again. */
+    fun shuffleCards() {
+        viewModelScope.launch {
+            gameRepository.update { it.shuffled() }
+            show(null)
+        }
+    }
+
     /** Closes what was opened last, which can be only a part of the sheet. */
     fun goBack() {
         when (val sheet = savedSheet.value?.toSheet()) {

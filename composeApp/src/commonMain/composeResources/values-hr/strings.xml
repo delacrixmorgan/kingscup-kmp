@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Započeti novu igru?</string>
     <string name="settings_newGameConfirmDescription">Time završava trenutačna igra i ne možeš je vratiti.</string>
     <string name="settings_newGameCancel">Nastavi igrati</string>
+    <string name="settings_shuffleLabel">Promiješaj karte</string>
+    <string name="settings_shuffleDescription">Iste karte, novi redoslijed</string>
+    <string name="settings_shuffleConfirmTitle">Promiješati karte?</string>
+    <string name="settings_shuffleConfirmDescription">Karte ostaju iste, samo u novom redoslijedu.</string>
+    <string name="settings_shuffleCancel">Zadrži ovaj redoslijed</string>
     <string name="table_buttonNewGame">Još jedna igra</string>
     <string name="table_gameOver">Popij to!</string>
     <string name="table_pullAnyCard">Izvuci kartu</string>

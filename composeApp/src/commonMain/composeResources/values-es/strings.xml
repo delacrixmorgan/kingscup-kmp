@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">¿Empezar otra partida?</string>
     <string name="settings_newGameConfirmDescription">La partida actual terminará y no podrás recuperarla.</string>
     <string name="settings_newGameCancel">Seguir jugando</string>
+    <string name="settings_shuffleLabel">Barajar las cartas</string>
+    <string name="settings_shuffleDescription">Las mismas cartas, en otro orden</string>
+    <string name="settings_shuffleConfirmTitle">¿Barajar las cartas?</string>
+    <string name="settings_shuffleConfirmDescription">Las cartas son las mismas, pero en otro orden.</string>
+    <string name="settings_shuffleCancel">Dejar este orden</string>
     <string name="table_buttonNewGame">Otra partida</string>
     <string name="table_gameOver">¡Bébelo!</string>
     <string name="table_pullAnyCard">Saca una carta</string>

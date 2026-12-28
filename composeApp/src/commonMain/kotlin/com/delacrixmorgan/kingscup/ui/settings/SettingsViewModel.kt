@@ -32,6 +32,7 @@ class SettingsViewModel(
             SettingsUiState(
                 theme = theme,
                 isGameInProgress = game?.isInProgress == true,
+                isDeckNew = game?.isStarted == false,
                 countsVisits = if (canCountVisits) countsVisits == true else null,
                 hasSaveFailed = hasSaveFailed,
             )
@@ -39,7 +40,10 @@ class SettingsViewModel(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             // The game is known already, so its part of the settings doesn't appear a moment later than the rest
-            initialValue = SettingsUiState(isGameInProgress = gameRepository.game.value?.isInProgress == true),
+            initialValue = SettingsUiState(
+                isGameInProgress = gameRepository.game.value?.isInProgress == true,
+                isDeckNew = gameRepository.game.value?.isStarted == false,
+            ),
         )
 
     fun setTheme(theme: ThemePreference) = save { preferencesRepository.saveTheme(theme) }
@@ -61,6 +65,7 @@ class SettingsViewModel(
 /**
  * @property theme Null until it has been read.
  * @property isGameInProgress There is something to start again.
+ * @property isDeckNew No card is pulled yet, so the cards can still be shuffled. False as well after the last King.
  * @property countsVisits Null where there is nothing to choose, as on phones. False as well when nobody answered yet.
  * @property hasSaveFailed The last change couldn't be written, for example because the phone is full.
  */
@@ -68,6 +73,7 @@ class SettingsViewModel(
 data class SettingsUiState(
     val theme: ThemePreference? = null,
     val isGameInProgress: Boolean = false,
+    val isDeckNew: Boolean = false,
     val countsVisits: Boolean? = null,
     val hasSaveFailed: Boolean = false,
 )

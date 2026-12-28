@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Έναρξη νέου παιχνιδιού;</string>
     <string name="settings_newGameConfirmDescription">Το τωρινό παιχνίδι θα τελειώσει και δεν θα μπορείτε να το επαναφέρετε.</string>
     <string name="settings_newGameCancel">Συνέχεια παιχνιδιού</string>
+    <string name="settings_shuffleLabel">Ανακάτεμα χαρτιών</string>
+    <string name="settings_shuffleDescription">Ίδια χαρτιά, νέα σειρά</string>
+    <string name="settings_shuffleConfirmTitle">Ανακάτεμα των χαρτιών;</string>
+    <string name="settings_shuffleConfirmDescription">Τα χαρτιά μένουν ίδια, αλλά με νέα σειρά.</string>
+    <string name="settings_shuffleCancel">Διατήρηση σειράς</string>
     <string name="table_buttonNewGame">Ένα ακόμα παιχνίδι</string>
     <string name="table_gameOver">Πιες το!</string>
     <string name="table_pullAnyCard">Τραβήξτε ένα χαρτί</string>

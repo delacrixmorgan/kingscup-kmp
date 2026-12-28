@@ -51,6 +51,9 @@ import kingscup.composeapp.generated.resources.settings_noMailAppTitle
 import kingscup.composeapp.generated.resources.settings_privacyPolicyLabel
 import kingscup.composeapp.generated.resources.settings_rateUsLabel
 import kingscup.composeapp.generated.resources.settings_sendFeedbackLabel
+import kingscup.composeapp.generated.resources.settings_shuffleCancel
+import kingscup.composeapp.generated.resources.settings_shuffleConfirmTitle
+import kingscup.composeapp.generated.resources.settings_shuffleLabel
 import kingscup.composeapp.generated.resources.settings_sourceCodeLabel
 import kingscup.composeapp.generated.resources.settings_themeDark
 import kingscup.composeapp.generated.resources.settings_themeLabel
@@ -73,6 +76,7 @@ import kingscup.composeapp.generated.resources.table_card
 import kingscup.composeapp.generated.resources.table_cardsLeft
 import kingscup.composeapp.generated.resources.table_kingsPulled
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.StringResource
@@ -291,6 +295,7 @@ class EveryScreenTest {
         waitForTable()
         openSettings()
         app.onNodeWithText(text(Res.string.settings_newGameLabel)).assertDoesNotExist()
+        app.onNodeWithText(text(Res.string.settings_shuffleLabel)).assertExists()
         tapButton(Res.string.deck_buttonClose)
         waitForTable()
 
@@ -300,6 +305,7 @@ class EveryScreenTest {
         goBack() // Puts the card away
         waitForTable(cardsLeft = 55)
         openSettings()
+        app.onNodeWithText(text(Res.string.settings_shuffleLabel)).assertDoesNotExist()
 
         tapText(Res.string.settings_newGameLabel)
         app.onNodeWithText(text(Res.string.settings_newGameConfirmTitle)).assertExists()
@@ -315,6 +321,25 @@ class EveryScreenTest {
         tapText(Res.string.settings_newGameLabel)
         app.onNode(hasText(text(Res.string.settings_newGameLabel)) and hasAnyAncestor(isDialog())).performClick()
         waitForTable()
+    }
+
+    @Test
+    fun aNewDeckCanBeShuffledAndAsksFirst() {
+        waitForTable()
+        val before = game().cards
+        openSettings()
+
+        tapText(Res.string.settings_shuffleLabel)
+        app.onNodeWithText(text(Res.string.settings_shuffleConfirmTitle)).assertExists()
+        app.onNodeWithText(text(Res.string.settings_shuffleCancel)).performClick()
+        app.onNodeWithText(text(Res.string.settings_shuffleConfirmTitle)).assertDoesNotExist()
+        assertEquals(before, game().cards)
+
+        tapText(Res.string.settings_shuffleLabel)
+        app.onNode(hasText(text(Res.string.settings_shuffleLabel)) and hasAnyAncestor(isDialog())).performClick()
+        waitForTable()
+        assertNotEquals(before, game().cards)
+        assertEquals(before.toSet(), game().cards.toSet())
     }
 
     @Test

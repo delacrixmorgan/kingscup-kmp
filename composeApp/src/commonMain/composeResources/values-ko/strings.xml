@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">새 게임을 시작할까요?</string>
     <string name="settings_newGameConfirmDescription">지금 하던 게임은 끝나고 되돌릴 수 없어요.</string>
     <string name="settings_newGameCancel">계속하기</string>
+    <string name="settings_shuffleLabel">카드 섞기</string>
+    <string name="settings_shuffleDescription">같은 카드, 새로운 순서</string>
+    <string name="settings_shuffleConfirmTitle">카드를 섞을까요?</string>
+    <string name="settings_shuffleConfirmDescription">카드는 그대로이고 순서만 바뀌어요.</string>
+    <string name="settings_shuffleCancel">이 순서 유지하기</string>
     <string name="table_buttonNewGame">한 판 더</string>
     <string name="table_gameOver">원샷!</string>
     <string name="table_pullAnyCard">카드를 뽑으세요</string>

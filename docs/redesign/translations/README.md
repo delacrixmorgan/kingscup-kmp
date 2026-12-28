@@ -8,7 +8,7 @@ One spreadsheet per language. The app already uses the drafts, so nothing has to
 2. When a file comes back, its corrections go into `composeApp/src/commonMain/composeResources/values-xx/strings.xml`. The Code column has the name of each line.
 3. Run `TranslationsTest`. It checks that every line is there, that `%1$s` survived, and that rules aren't too long.
 
-Seven lines are newer than the spreadsheets. Only the web version shows them. Ask for them along with the rest:
+Twelve lines are newer than the spreadsheets. Only the web version shows the first seven. Ask for them along with the rest:
 
 | Code | English |
 |---|---|
@@ -19,6 +19,11 @@ Seven lines are newer than the spreadsheets. Only the web version shows them. As
 | `visits_buttonYes` | Yes |
 | `settings_visitsLabel` | Count my visits |
 | `settings_visitsDescription` | With Google Analytics, which sets cookies |
+| `settings_shuffleLabel` | Shuffle the cards |
+| `settings_shuffleDescription` | Same cards, new order |
+| `settings_shuffleConfirmTitle` | Shuffle the cards? |
+| `settings_shuffleConfirmDescription` | You keep the same cards, in a new order. |
+| `settings_shuffleCancel` | Keep this order |
 
 "New lines" are new or changed in the redesign. "Older lines" were in the app before and looked wrong, so all 208 were replaced as well. That sheet shows the text before and after, so a translator can also ask for the old one back.
 

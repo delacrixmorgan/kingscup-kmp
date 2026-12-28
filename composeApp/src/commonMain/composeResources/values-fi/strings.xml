@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Aloitetaanko uusi peli?</string>
     <string name="settings_newGameConfirmDescription">Käynnissä oleva peli päättyy, etkä voi palauttaa sitä.</string>
     <string name="settings_newGameCancel">Jatka peliä</string>
+    <string name="settings_shuffleLabel">Sekoita kortit</string>
+    <string name="settings_shuffleDescription">Samat kortit, uusi järjestys</string>
+    <string name="settings_shuffleConfirmTitle">Sekoitetaanko kortit?</string>
+    <string name="settings_shuffleConfirmDescription">Kortit pysyvät samoina, mutta järjestys vaihtuu.</string>
+    <string name="settings_shuffleCancel">Pidä tämä järjestys</string>
     <string name="table_buttonNewGame">Vielä yksi peli</string>
     <string name="table_gameOver">Juo se ylös!</string>
     <string name="table_pullAnyCard">Nosta kortti</string>

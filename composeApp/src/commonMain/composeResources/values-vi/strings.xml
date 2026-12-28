@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Bắt đầu ván mới?</string>
     <string name="settings_newGameConfirmDescription">Ván đang chơi sẽ kết thúc và bạn không thể lấy lại.</string>
     <string name="settings_newGameCancel">Chơi tiếp</string>
+    <string name="settings_shuffleLabel">Xáo bài</string>
+    <string name="settings_shuffleDescription">Vẫn những lá bài đó, thứ tự mới</string>
+    <string name="settings_shuffleConfirmTitle">Xáo bài?</string>
+    <string name="settings_shuffleConfirmDescription">Các lá bài vẫn giữ nguyên, chỉ đổi thứ tự.</string>
+    <string name="settings_shuffleCancel">Giữ thứ tự này</string>
     <string name="table_buttonNewGame">Một ván nữa</string>
     <string name="table_gameOver">Uống đi nào!</string>
     <string name="table_pullAnyCard">Rút một lá bài</string>

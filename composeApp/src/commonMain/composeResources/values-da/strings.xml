@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Vil du starte et nyt spil?</string>
     <string name="settings_newGameConfirmDescription">Det slutter det spil, du er i gang med, og du kan ikke få det tilbage.</string>
     <string name="settings_newGameCancel">Spil videre</string>
+    <string name="settings_shuffleLabel">Bland kortene</string>
+    <string name="settings_shuffleDescription">Samme kort, ny rækkefølge</string>
+    <string name="settings_shuffleConfirmTitle">Vil du blande kortene?</string>
+    <string name="settings_shuffleConfirmDescription">Du beholder de samme kort i en ny rækkefølge.</string>
+    <string name="settings_shuffleCancel">Behold rækkefølgen</string>
     <string name="table_buttonNewGame">Endnu et spil</string>
     <string name="table_gameOver">Drik det op!</string>
     <string name="table_pullAnyCard">Træk et kort</string>

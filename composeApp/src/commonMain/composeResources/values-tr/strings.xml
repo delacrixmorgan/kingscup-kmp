@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Yeni oyun başlatılsın mı?</string>
     <string name="settings_newGameConfirmDescription">Şu anki oyununuz biter ve geri getiremezsiniz.</string>
     <string name="settings_newGameCancel">Oynamaya devam et</string>
+    <string name="settings_shuffleLabel">Kartları karıştır</string>
+    <string name="settings_shuffleDescription">Aynı kartlar, yeni sıra</string>
+    <string name="settings_shuffleConfirmTitle">Kartlar karıştırılsın mı?</string>
+    <string name="settings_shuffleConfirmDescription">Kartlar aynı kalır, yalnızca sıraları değişir.</string>
+    <string name="settings_shuffleCancel">Bu sırayı koru</string>
     <string name="table_buttonNewGame">Bir Oyun Daha</string>
     <string name="table_gameOver">İçin gitsin!</string>
     <string name="table_pullAnyCard">Bir kart çekin</string>

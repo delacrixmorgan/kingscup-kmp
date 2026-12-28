@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Start a new game?</string>
     <string name="settings_newGameConfirmDescription">This ends the game you're playing, and you can't get it back.</string>
     <string name="settings_newGameCancel">Keep playing</string>
+    <string name="settings_shuffleLabel">Shuffle the cards</string>
+    <string name="settings_shuffleDescription">Same cards, new order</string>
+    <string name="settings_shuffleConfirmTitle">Shuffle the cards?</string>
+    <string name="settings_shuffleConfirmDescription">You keep the same cards, in a new order.</string>
+    <string name="settings_shuffleCancel">Keep this order</string>
     <string name="table_buttonNewGame">One More Game</string>
     <string name="table_gameOver">Drink It Up!</string>
     <string name="table_pullAnyCard">Pull any card</string>

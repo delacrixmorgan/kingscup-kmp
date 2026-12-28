@@ -110,6 +110,11 @@
     <string name="settings_newGameConfirmTitle">Начать новую игру?</string>
     <string name="settings_newGameConfirmDescription">Текущая игра закончится, и вернуть её не получится.</string>
     <string name="settings_newGameCancel">Играть дальше</string>
+    <string name="settings_shuffleLabel">Перемешать карты</string>
+    <string name="settings_shuffleDescription">Те же карты, новый порядок</string>
+    <string name="settings_shuffleConfirmTitle">Перемешать карты?</string>
+    <string name="settings_shuffleConfirmDescription">Карты останутся теми же, изменится только порядок.</string>
+    <string name="settings_shuffleCancel">Оставить этот порядок</string>
     <string name="table_buttonNewGame">Ещё одна игра</string>
     <string name="table_gameOver">Пейте на здоровье!</string>
     <string name="table_pullAnyCard">Тяните карту</string>
