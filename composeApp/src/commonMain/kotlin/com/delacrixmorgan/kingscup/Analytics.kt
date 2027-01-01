@@ -3,6 +3,7 @@ package com.delacrixmorgan.kingscup
 import com.delacrixmorgan.kingscup.data.platform.Environment
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.analytics.analytics
+import dev.gitlive.firebase.analytics.logEvent
 
 private const val PROPERTY_APP_LOCALE = "app_locale"
 private const val PROPERTY_DEVICE_LOCALE = "device_locale"
@@ -35,6 +36,11 @@ fun logLocale(appLocale: String, deviceLocale: String) {
     // Drops extensions such as "-u-mu-celsius", which would split one language into many values.
     languages = Languages(appLocale, deviceLocale.substringBefore("-u-").take(PROPERTY_VALUE_MAX_LENGTH))
     if (isConfigured) reportLanguages()
+}
+
+/** Does nothing before [configureAnalytics], as there may be no Firebase to report to. */
+internal fun logEvent(name: String, parameters: Map<String, String>) {
+    if (isConfigured) Firebase.analytics.logEvent(name, parameters)
 }
 
 private fun reportLanguages() {

@@ -21,6 +21,16 @@ Link to privacy policy of third party service providers used by the app
 *   [Firebase Crashlytics](https://firebase.google.com/support/privacy)
 *   [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites)
 
+**What the Phone Apps Count**
+
+The phone apps use Firebase Analytics, a service from Google, to count how the game is used.
+
+*   They count when a game starts, with the deck that comes with the app, such as Classic, or only the word "own" for a deck you made yourself. They also count when a game is finished.
+*   They report the language of the app and of your phone.
+*   The names of your decks and the texts you write on cards are never sent.
+*   It is not used for advertising.
+*   The web version does not count games.
+
 **The Web Version**
 
 You can also play King's Cup in a browser, at [delacrixmorgan.github.io/kingscup-kmp](https://delacrixmorgan.github.io/kingscup-kmp/). This part is only about that version.

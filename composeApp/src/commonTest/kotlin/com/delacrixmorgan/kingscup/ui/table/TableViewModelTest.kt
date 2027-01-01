@@ -1,6 +1,7 @@
 package com.delacrixmorgan.kingscup.ui.table
 
 import com.delacrixmorgan.kingscup.data.FakeDataStore
+import com.delacrixmorgan.kingscup.data.analytics.AppEvent
 import com.delacrixmorgan.kingscup.data.card.model.Normal
 import com.delacrixmorgan.kingscup.data.deck.Deck
 import com.delacrixmorgan.kingscup.data.deck.DeckRepository
@@ -33,6 +34,7 @@ import kotlin.test.assertTrue
 class TableViewModelTest {
     private val gameStore = FakeDataStore()
     private val preferences = PreferencesRepository(FakeDataStore())
+    private val events = mutableListOf<AppEvent>()
 
     @BeforeTest
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -43,7 +45,7 @@ class TableViewModelTest {
     private inner class Table(private val scope: TestScope) {
         val games = GameRepository(gameStore, scope.externalScope)
         val decks = DeckRepository(gameStore, scope.externalScope, UnconfinedTestDispatcher(scope.testScheduler))
-        val viewModel = TableViewModel(games, decks, preferences)
+        val viewModel = TableViewModel(games, decks, preferences, events::add)
 
         init {
             scope.backgroundScope.launch(UnconfinedTestDispatcher(scope.testScheduler)) { viewModel.uiState.collect {} }
@@ -216,5 +218,62 @@ class TableViewModelTest {
         repeat(Game.KINGS) { table.pullAndPutAway { it.isKing } }
         table.viewModel.readJokerAgain(table.state.game.jokersInPlay.single(), isUpsideDown = false)
         assertNull(table.state.openCard)
+    }
+
+    @Test
+    fun countsAGameWhenItStartsAndWhenItIsFinished() = runTest {
+        val table = Table(this)
+        assertEquals(emptyList(), table.events())
+
+        table.pullAndPutAway { it.isJoker }
+        table.pullAndPutAway { !it.isKing }
+        assertEquals(listOf<AppEvent>(AppEvent.DeckUsed(Deck.Classic)), table.events())
+
+        repeat(Game.KINGS) { table.pullAndPutAway { it.isKing } }
+        assertEquals(listOf(AppEvent.DeckUsed(Deck.Classic), AppEvent.GameFinished), table.events())
+    }
+
+    @Test
+    fun undoingDoesNotCountAGameTwice() = runTest {
+        val table = Table(this)
+        table.viewModel.pull(7)
+        table.viewModel.undo()
+        repeat(Game.KINGS) { table.pullAndPutAway { it.isKing } }
+        table.viewModel.undo()
+        table.pullAndPutAway { it.isKing }
+        assertEquals(listOf(AppEvent.DeckUsed(Deck.Classic), AppEvent.GameFinished), table.events())
+    }
+
+    @Test
+    fun theNextGameIsCountedWithItsOwnDeck() = runTest {
+        val table = Table(this)
+        table.viewModel.pull(0)
+        runCurrent()
+        table.decks.saveDecks(emptyList(), selectedId = Deck.RingOfFire.id)
+        table.viewModel.startNewGame()
+        table.viewModel.pull(0)
+        assertEquals(listOf<AppEvent>(AppEvent.DeckUsed(Deck.Classic), AppEvent.DeckUsed(Deck.RingOfFire)), table.events())
+    }
+
+    @Test
+    fun aGameThatIsPickedUpAgainIsNotCountedAgain() = runTest {
+        Table(this).pullAndPutAway { it.isKing }
+        runCurrent()
+        events.clear()
+
+        val halfway = Table(this)
+        repeat(Game.KINGS - 1) { halfway.pullAndPutAway { it.isKing } }
+        assertEquals(listOf<AppEvent>(AppEvent.GameFinished), halfway.events())
+        events.clear()
+
+        val ended = Table(this)
+        ended.viewModel.undo()
+        ended.pullAndPutAway { it.isKing }
+        assertEquals(emptyList(), ended.events())
+    }
+
+    private fun Table.events(): List<AppEvent> {
+        state // Lets everything finish first
+        return events.toList()
     }
 }

@@ -3,6 +3,8 @@ package com.delacrixmorgan.kingscup.ui.table
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.delacrixmorgan.kingscup.data.analytics.AppEvent
+import com.delacrixmorgan.kingscup.data.analytics.EventLogger
 import com.delacrixmorgan.kingscup.data.card.model.Rule
 import com.delacrixmorgan.kingscup.data.deck.Deck
 import com.delacrixmorgan.kingscup.data.deck.DeckRepository
@@ -24,15 +26,23 @@ class TableViewModel(
     private val gameRepository: GameRepository,
     private val deckRepository: DeckRepository,
     private val preferencesRepository: PreferencesRepository,
+    private val eventLogger: EventLogger,
 ) : ViewModel() {
 
     private val jokerReadAgain = MutableStateFlow<JokerReadAgain?>(null)
+
+    // The cards tell one game from the next. Undoing and pulling again doesn't count a game twice.
+    private var lastStarted: List<GameCard>? = null
+    private var lastFinished: List<GameCard>? = null
 
     val uiState: StateFlow<TableUiState> =
         combine(gameRepository.game, deckRepository.selectedDeckFlow, jokerReadAgain) { game, deck, joker ->
             if (game == null) TableUiState.Loading else playing(game, deck, joker)
         }
-            .onStart { gameRepository.load(jokersEnabled = preferencesRepository.jokerEnabledFlow.first()) }
+            .onStart {
+                gameRepository.load(jokersEnabled = preferencesRepository.jokerEnabledFlow.first())
+                skipCountingSavedGame()
+            }
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5_000),
@@ -69,7 +79,29 @@ class TableViewModel(
     }
 
     private fun updateGame(change: (Game) -> Game) {
-        viewModelScope.launch { gameRepository.update(change) }
+        viewModelScope.launch {
+            gameRepository.update(change)
+            countGame()
+        }
+    }
+
+    private suspend fun countGame() {
+        val game = gameRepository.game.value ?: return
+        if (game.isStarted && game.cards != lastStarted) {
+            lastStarted = game.cards
+            eventLogger.log(AppEvent.DeckUsed(deckRepository.selectedDeckFlow.first()))
+        }
+        if (game.isOver && game.cards != lastFinished) {
+            lastFinished = game.cards
+            eventLogger.log(AppEvent.GameFinished)
+        }
+    }
+
+    /** A game that was picked up again was counted when it was played. */
+    private fun skipCountingSavedGame() {
+        val game = gameRepository.game.value ?: return
+        if (game.isStarted) lastStarted = game.cards
+        if (game.isOver) lastFinished = game.cards
     }
 
     private fun playing(game: Game, deck: Deck, joker: JokerReadAgain?): TableUiState.Playing {
