@@ -21,3 +21,5 @@ iosApp/iosApp.xcodeproj/project.xcworkspace/
 # Firebase
 composeApp/google-services.json
 iosApp/iosApp/GoogleService-Info.plist
+
+docs/
